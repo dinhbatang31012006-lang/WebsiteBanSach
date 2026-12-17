@@ -27,53 +27,470 @@ public class Giohang extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
+        grpThanhToan = new javax.swing.ButtonGroup();
+        pnlTomTat = new javax.swing.JPanel();
+        pnlThongTinDonHang = new javax.swing.JPanel();
+        lblTomTat = new javax.swing.JLabel();
+        lblSoSanPham = new javax.swing.JLabel();
+        lblTamTinh = new javax.swing.JLabel();
+        lblTienTamTinh = new javax.swing.JLabel();
+        lblVanChuyen = new javax.swing.JLabel();
+        lblTienVanChuyen = new javax.swing.JLabel();
+        lblThue = new javax.swing.JLabel();
+        lblGiamGia = new javax.swing.JLabel();
+        lblTienThue = new javax.swing.JLabel();
+        lblTienGiamGia = new javax.swing.JLabel();
+        sepTongTien = new javax.swing.JSeparator();
+        lblTongCong = new javax.swing.JLabel();
+        lblTongTien = new javax.swing.JLabel();
+        pnlDiaChi = new javax.swing.JPanel();
+        lblDiaChi = new javax.swing.JLabel();
+        btnChinhSuaDiaChi = new javax.swing.JButton();
+        btnLuuDiaChi = new javax.swing.JButton();
+        txtHoTen = new javax.swing.JTextField();
+        txtDiaChi = new javax.swing.JTextField();
+        pnlThanhToan = new javax.swing.JPanel();
+        lblThanhToan = new javax.swing.JLabel();
+        tglThe = new javax.swing.JToggleButton();
+        tglChuyenKhoan = new javax.swing.JToggleButton();
+        tglViDienTu = new javax.swing.JToggleButton();
+        btnMuaSamTiep = new javax.swing.JButton();
+        btnThanhToan = new javax.swing.JButton();
+        pnlMaGiamGia = new javax.swing.JPanel();
+        txtMaGiamGia = new javax.swing.JTextField();
+        btnApDung = new javax.swing.JButton();
+        lblTrangThaiMa = new javax.swing.JLabel();
+        pnlGioHang1 = new javax.swing.JPanel();
+        scrDanhSach = new javax.swing.JScrollPane();
+        pnlDanhSachSP = new javax.swing.JPanel();
+        pnlNutDuoi = new javax.swing.JPanel();
+        btnLuuGioHang = new javax.swing.JButton();
+        btnXoaTatCa = new javax.swing.JButton();
+        pnlTieuDeGioHang = new javax.swing.JPanel();
+        lblDuongDan = new javax.swing.JLabel();
+        lblTieuDe = new javax.swing.JLabel();
+        lblMoTa = new javax.swing.JLabel();
+        btnTiepTucMuaSam = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 626, Short.MAX_VALUE)
+        pnlTomTat.setBackground(new java.awt.Color(255, 255, 255));
+        pnlTomTat.setPreferredSize(new java.awt.Dimension(320, 170));
+
+        pnlThongTinDonHang.setBackground(new java.awt.Color(255, 255, 255));
+
+        lblTomTat.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblTomTat.setText("\tTóm tắt đơn hàng");
+
+        lblSoSanPham.setText("0 sản phẩm");
+
+        lblTamTinh.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblTamTinh.setText("Tạm tính");
+
+        lblTienTamTinh.setText("$0.00");
+
+        lblVanChuyen.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblVanChuyen.setText("Phí vận chuyển");
+
+        lblTienVanChuyen.setText("Miễn phí");
+
+        lblThue.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblThue.setText("Thuế");
+
+        lblGiamGia.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblGiamGia.setForeground(new java.awt.Color(50, 148, 119));
+        lblGiamGia.setText("Mã giảm giá");
+
+        lblTienThue.setText("$0.00");
+
+        lblTienGiamGia.setForeground(new java.awt.Color(50, 148, 119));
+        lblTienGiamGia.setText("-$0.00");
+
+        lblTongCong.setText("\tTổng cộng");
+
+        lblTongTien.setText("$0.00");
+
+        javax.swing.GroupLayout pnlThongTinDonHangLayout = new javax.swing.GroupLayout(pnlThongTinDonHang);
+        pnlThongTinDonHang.setLayout(pnlThongTinDonHangLayout);
+        pnlThongTinDonHangLayout.setHorizontalGroup(
+            pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlThongTinDonHangLayout.createSequentialGroup()
+                .addGap(36, 36, 36)
+                .addGroup(pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblTamTinh, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pnlThongTinDonHangLayout.createSequentialGroup()
+                        .addGroup(pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlThongTinDonHangLayout.createSequentialGroup()
+                                .addGap(19, 19, 19)
+                                .addComponent(lblTomTat, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblVanChuyen, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblThue, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(100, 100, 100)
+                        .addGroup(pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblTienGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblTienTamTinh, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblSoSanPham, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblTienVanChuyen, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblTienThue, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addGroup(pnlThongTinDonHangLayout.createSequentialGroup()
+                            .addGap(14, 14, 14)
+                            .addComponent(lblTongCong, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblTongTien, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(sepTongTien, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(126, Short.MAX_VALUE))
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 565, Short.MAX_VALUE)
-        );
-
-        jLabel1.setText("jLabel1");
-
-        jLabel2.setText("jLabel2");
-
-        jLabel3.setText("jLabel3");
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(231, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addComponent(jLabel1)
+        pnlThongTinDonHangLayout.setVerticalGroup(
+            pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlThongTinDonHangLayout.createSequentialGroup()
+                .addGroup(pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlThongTinDonHangLayout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblTomTat, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblSoSanPham, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblTamTinh)
+                            .addComponent(lblTienTamTinh))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblTienVanChuyen)
+                            .addComponent(lblVanChuyen))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblThue)
+                            .addComponent(lblTienThue))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblTienGiamGia)
+                        .addGap(7, 7, 7))
+                    .addGroup(pnlThongTinDonHangLayout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
-                .addComponent(jLabel2)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel3)
+                .addComponent(sepTongTien, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTongCong, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblTongTien, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
+        );
+
+        pnlDiaChi.setBackground(new java.awt.Color(255, 255, 255));
+
+        lblDiaChi.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblDiaChi.setText("Địa chỉ giao hàng");
+
+        btnChinhSuaDiaChi.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnChinhSuaDiaChi.setText("Chỉnh sửa");
+
+        btnLuuDiaChi.setBackground(new java.awt.Color(30, 30, 30));
+        btnLuuDiaChi.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnLuuDiaChi.setForeground(new java.awt.Color(255, 255, 255));
+        btnLuuDiaChi.setText("Lưu địa chỉ");
+        btnLuuDiaChi.setBorder(null);
+        btnLuuDiaChi.setBorderPainted(false);
+        btnLuuDiaChi.setFocusPainted(false);
+
+        txtHoTen.setBackground(new java.awt.Color(245, 246, 248));
+        txtHoTen.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtHoTen.setForeground(new java.awt.Color(30, 30, 30));
+        txtHoTen.setText("jTextField1");
+
+        txtDiaChi.setBackground(new java.awt.Color(245, 246, 248));
+        txtDiaChi.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtDiaChi.setForeground(new java.awt.Color(30, 30, 30));
+        txtDiaChi.setText("jTextField2");
+
+        javax.swing.GroupLayout pnlDiaChiLayout = new javax.swing.GroupLayout(pnlDiaChi);
+        pnlDiaChi.setLayout(pnlDiaChiLayout);
+        pnlDiaChiLayout.setHorizontalGroup(
+            pnlDiaChiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDiaChiLayout.createSequentialGroup()
+                .addGap(61, 61, 61)
+                .addGroup(pnlDiaChiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlDiaChiLayout.createSequentialGroup()
+                        .addComponent(btnLuuDiaChi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(112, 112, 112))
+                    .addGroup(pnlDiaChiLayout.createSequentialGroup()
+                        .addGroup(pnlDiaChiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(txtDiaChi)
+                            .addComponent(txtHoTen)
+                            .addGroup(pnlDiaChiLayout.createSequentialGroup()
+                                .addGap(23, 23, 23)
+                                .addComponent(lblDiaChi, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 106, Short.MAX_VALUE)
+                                .addComponent(btnChinhSuaDiaChi)))
+                        .addContainerGap(103, Short.MAX_VALUE))))
+        );
+        pnlDiaChiLayout.setVerticalGroup(
+            pnlDiaChiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDiaChiLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlDiaChiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblDiaChi)
+                    .addComponent(btnChinhSuaDiaChi))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtHoTen, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtDiaChi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnLuuDiaChi, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        pnlThanhToan.setBackground(new java.awt.Color(255, 255, 255));
+
+        lblThanhToan.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblThanhToan.setText("Thanh toán");
+
+        tglThe.setBackground(new java.awt.Color(245, 246, 248));
+        tglThe.setForeground(new java.awt.Color(30, 30, 30));
+        tglThe.setSelected(true);
+        tglThe.setText("Thẻ");
+        tglThe.setFocusPainted(false);
+        tglThe.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        tglThe.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+
+        tglChuyenKhoan.setBackground(new java.awt.Color(245, 246, 248));
+        tglChuyenKhoan.setForeground(new java.awt.Color(30, 30, 30));
+        tglChuyenKhoan.setText("Chuyển khoản");
+        tglChuyenKhoan.setFocusPainted(false);
+        tglChuyenKhoan.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        tglChuyenKhoan.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+
+        tglViDienTu.setBackground(new java.awt.Color(245, 246, 248));
+        tglViDienTu.setForeground(new java.awt.Color(30, 30, 30));
+        tglViDienTu.setText("Ví điện tử");
+        tglViDienTu.setFocusPainted(false);
+        tglViDienTu.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        tglViDienTu.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+
+        btnMuaSamTiep.setText("Tiếp tục mua sắm");
+        btnMuaSamTiep.setBorderPainted(false);
+        btnMuaSamTiep.setContentAreaFilled(false);
+        btnMuaSamTiep.setFocusPainted(false);
+
+        btnThanhToan.setBackground(new java.awt.Color(30, 30, 30));
+        btnThanhToan.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnThanhToan.setForeground(new java.awt.Color(255, 255, 255));
+        btnThanhToan.setText("Thanh toán →");
+        btnThanhToan.setBorderPainted(false);
+        btnThanhToan.setFocusPainted(false);
+
+        javax.swing.GroupLayout pnlThanhToanLayout = new javax.swing.GroupLayout(pnlThanhToan);
+        pnlThanhToan.setLayout(pnlThanhToanLayout);
+        pnlThanhToanLayout.setHorizontalGroup(
+            pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlThanhToanLayout.createSequentialGroup()
+                .addGap(42, 42, 42)
+                .addGroup(pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(pnlThanhToanLayout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(tglThe, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(29, 29, 29)
+                        .addComponent(tglChuyenKhoan)
+                        .addGap(44, 44, 44)
+                        .addComponent(tglViDienTu))
+                    .addComponent(lblThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnThanhToan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnMuaSamTiep, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(201, Short.MAX_VALUE))
+        );
+        pnlThanhToanLayout.setVerticalGroup(
+            pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlThanhToanLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(lblThanhToan)
+                .addGap(10, 10, 10)
+                .addGroup(pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(tglViDienTu, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE)
+                    .addComponent(tglChuyenKhoan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(tglThe, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
+                .addComponent(btnThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnMuaSamTiep)
+                .addContainerGap(17, Short.MAX_VALUE))
+        );
+
+        txtMaGiamGia.setBackground(new java.awt.Color(245, 246, 248));
+        txtMaGiamGia.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        txtMaGiamGia.setForeground(new java.awt.Color(30, 30, 30));
+
+        btnApDung.setBackground(new java.awt.Color(30, 30, 30));
+        btnApDung.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnApDung.setForeground(new java.awt.Color(255, 255, 255));
+        btnApDung.setText("Áp dụng");
+
+        javax.swing.GroupLayout pnlMaGiamGiaLayout = new javax.swing.GroupLayout(pnlMaGiamGia);
+        pnlMaGiamGia.setLayout(pnlMaGiamGiaLayout);
+        pnlMaGiamGiaLayout.setHorizontalGroup(
+            pnlMaGiamGiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlMaGiamGiaLayout.createSequentialGroup()
+                .addGap(65, 65, 65)
+                .addGroup(pnlMaGiamGiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlMaGiamGiaLayout.createSequentialGroup()
+                        .addComponent(txtMaGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 281, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnApDung, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblTrangThaiMa, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlMaGiamGiaLayout.setVerticalGroup(
+            pnlMaGiamGiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlMaGiamGiaLayout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(pnlMaGiamGiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtMaGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnApDung, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblTrangThaiMa, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        javax.swing.GroupLayout pnlTomTatLayout = new javax.swing.GroupLayout(pnlTomTat);
+        pnlTomTat.setLayout(pnlTomTatLayout);
+        pnlTomTatLayout.setHorizontalGroup(
+            pnlTomTatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTomTatLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(pnlThongTinDonHang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(27, 27, 27))
+            .addGroup(pnlTomTatLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlTomTatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlTomTatLayout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(pnlDiaChi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(pnlTomTatLayout.createSequentialGroup()
+                        .addGroup(pnlTomTatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(pnlMaGiamGia, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(pnlTomTatLayout.createSequentialGroup()
+                                .addComponent(pnlThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addContainerGap())))
+        );
+        pnlTomTatLayout.setVerticalGroup(
+            pnlTomTatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTomTatLayout.createSequentialGroup()
+                .addComponent(pnlThongTinDonHang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(pnlMaGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(pnlDiaChi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(pnlThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(26, Short.MAX_VALUE))
+        );
+
+        pnlGioHang1.setBackground(new java.awt.Color(255, 255, 255));
+
+        scrDanhSach.setBorder(null);
+        scrDanhSach.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+
+        pnlDanhSachSP.setBackground(new java.awt.Color(255, 255, 255));
+        pnlDanhSachSP.setLayout(new javax.swing.BoxLayout(pnlDanhSachSP, javax.swing.BoxLayout.LINE_AXIS));
+        scrDanhSach.setViewportView(pnlDanhSachSP);
+
+        pnlNutDuoi.setBackground(new java.awt.Color(255, 255, 255));
+        pnlNutDuoi.setToolTipText("55");
+
+        btnLuuGioHang.setBackground(new java.awt.Color(30, 30, 30));
+        btnLuuGioHang.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnLuuGioHang.setForeground(new java.awt.Color(255, 255, 255));
+        btnLuuGioHang.setText("Lưu giỏ hàng");
+
+        btnXoaTatCa.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnXoaTatCa.setForeground(new java.awt.Color(30, 30, 30));
+        btnXoaTatCa.setText("Xóa hết");
+
+        javax.swing.GroupLayout pnlNutDuoiLayout = new javax.swing.GroupLayout(pnlNutDuoi);
+        pnlNutDuoi.setLayout(pnlNutDuoiLayout);
+        pnlNutDuoiLayout.setHorizontalGroup(
+            pnlNutDuoiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlNutDuoiLayout.createSequentialGroup()
+                .addGap(261, 261, 261)
+                .addComponent(btnLuuGioHang)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnXoaTatCa)
+                .addGap(134, 134, 134))
+        );
+        pnlNutDuoiLayout.setVerticalGroup(
+            pnlNutDuoiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlNutDuoiLayout.createSequentialGroup()
+                .addContainerGap(23, Short.MAX_VALUE)
+                .addGroup(pnlNutDuoiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnLuuGioHang)
+                    .addComponent(btnXoaTatCa))
+                .addContainerGap())
+        );
+
+        javax.swing.GroupLayout pnlGioHang1Layout = new javax.swing.GroupLayout(pnlGioHang1);
+        pnlGioHang1.setLayout(pnlGioHang1Layout);
+        pnlGioHang1Layout.setHorizontalGroup(
+            pnlGioHang1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlGioHang1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlGioHang1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrDanhSach)
+                    .addComponent(pnlNutDuoi, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        pnlGioHang1Layout.setVerticalGroup(
+            pnlGioHang1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlGioHang1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(scrDanhSach, javax.swing.GroupLayout.PREFERRED_SIZE, 401, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(pnlNutDuoi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        pnlTieuDeGioHang.setBackground(new java.awt.Color(255, 255, 255));
+
+        lblDuongDan.setText("Trang chủ > Giỏ hàng");
+
+        lblTieuDe.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblTieuDe.setText("Giỏ hàng của bạn");
+
+        lblMoTa.setText("Kiểm tra kỹ thông tin trước khi thanh toán.");
+
+        btnTiepTucMuaSam.setText("Tiếp tục mua sắm");
+
+        javax.swing.GroupLayout pnlTieuDeGioHangLayout = new javax.swing.GroupLayout(pnlTieuDeGioHang);
+        pnlTieuDeGioHang.setLayout(pnlTieuDeGioHangLayout);
+        pnlTieuDeGioHangLayout.setHorizontalGroup(
+            pnlTieuDeGioHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTieuDeGioHangLayout.createSequentialGroup()
+                .addGap(29, 29, 29)
+                .addGroup(pnlTieuDeGioHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlTieuDeGioHangLayout.createSequentialGroup()
+                        .addComponent(lblMoTa, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(pnlTieuDeGioHangLayout.createSequentialGroup()
+                        .addGroup(pnlTieuDeGioHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblDuongDan, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblTieuDe, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnTiepTucMuaSam)
+                        .addGap(66, 66, 66))))
+        );
+        pnlTieuDeGioHangLayout.setVerticalGroup(
+            pnlTieuDeGioHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTieuDeGioHangLayout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(pnlTieuDeGioHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlTieuDeGioHangLayout.createSequentialGroup()
+                        .addComponent(lblDuongDan)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblTieuDe))
+                    .addComponent(btnTiepTucMuaSam))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblMoTa)
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -81,22 +498,21 @@ public class Giohang extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(23, 23, 23)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(31, 31, 31)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlGioHang1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pnlTieuDeGioHang, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(pnlTomTat, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 25, Short.MAX_VALUE)))
-                .addContainerGap())
+                .addGap(14, 14, 14)
+                .addComponent(pnlTieuDeGioHang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(pnlGioHang1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(pnlTomTat, javax.swing.GroupLayout.PREFERRED_SIZE, 650, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -128,10 +544,49 @@ public class Giohang extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
+    private javax.swing.JButton btnApDung;
+    private javax.swing.JButton btnChinhSuaDiaChi;
+    private javax.swing.JButton btnLuuDiaChi;
+    private javax.swing.JButton btnLuuGioHang;
+    private javax.swing.JButton btnMuaSamTiep;
+    private javax.swing.JButton btnThanhToan;
+    private javax.swing.JButton btnTiepTucMuaSam;
+    private javax.swing.JButton btnXoaTatCa;
+    private javax.swing.ButtonGroup grpThanhToan;
+    private javax.swing.JLabel lblDiaChi;
+    private javax.swing.JLabel lblDuongDan;
+    private javax.swing.JLabel lblGiamGia;
+    private javax.swing.JLabel lblMoTa;
+    private javax.swing.JLabel lblSoSanPham;
+    private javax.swing.JLabel lblTamTinh;
+    private javax.swing.JLabel lblThanhToan;
+    private javax.swing.JLabel lblThue;
+    private javax.swing.JLabel lblTienGiamGia;
+    private javax.swing.JLabel lblTienTamTinh;
+    private javax.swing.JLabel lblTienThue;
+    private javax.swing.JLabel lblTienVanChuyen;
+    private javax.swing.JLabel lblTieuDe;
+    private javax.swing.JLabel lblTomTat;
+    private javax.swing.JLabel lblTongCong;
+    private javax.swing.JLabel lblTongTien;
+    private javax.swing.JLabel lblTrangThaiMa;
+    private javax.swing.JLabel lblVanChuyen;
+    private javax.swing.JPanel pnlDanhSachSP;
+    private javax.swing.JPanel pnlDiaChi;
+    private javax.swing.JPanel pnlGioHang1;
+    private javax.swing.JPanel pnlMaGiamGia;
+    private javax.swing.JPanel pnlNutDuoi;
+    private javax.swing.JPanel pnlThanhToan;
+    private javax.swing.JPanel pnlThongTinDonHang;
+    private javax.swing.JPanel pnlTieuDeGioHang;
+    private javax.swing.JPanel pnlTomTat;
+    private javax.swing.JScrollPane scrDanhSach;
+    private javax.swing.JSeparator sepTongTien;
+    private javax.swing.JToggleButton tglChuyenKhoan;
+    private javax.swing.JToggleButton tglThe;
+    private javax.swing.JToggleButton tglViDienTu;
+    private javax.swing.JTextField txtDiaChi;
+    private javax.swing.JTextField txtHoTen;
+    private javax.swing.JTextField txtMaGiamGia;
     // End of variables declaration//GEN-END:variables
 }
