@@ -145,6 +145,7 @@ public class TrangChu extends javax.swing.JFrame {
         jButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton2.setFocusPainted(false);
         jButton2.setName("btnCategories"); // NOI18N
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jButton3.setBackground(new java.awt.Color(16, 37, 27));
         jButton3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -319,6 +320,7 @@ public class TrangChu extends javax.swing.JFrame {
         jButton10.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         jButton10.setText("KHÁM PHÁ SÁCH");
         jButton10.setName("btnKhamPha"); // NOI18N
+        jButton10.addActionListener(this::jButton10ActionPerformed);
 
         jButton11.setBackground(new java.awt.Color(38, 67, 51));
         jButton11.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
@@ -756,6 +758,7 @@ public class TrangChu extends javax.swing.JFrame {
         jButton18.setBorderPainted(false);
         jButton18.setFocusPainted(false);
         jButton18.setName("btnXemTatCa"); // NOI18N
+        jButton18.addActionListener(this::jButton18ActionPerformed);
         panel8.add(jButton18, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 10, 150, 30));
 
         getContentPane().add(panel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 450, 1250, 300));
@@ -820,6 +823,33 @@ public class TrangChu extends javax.swing.JFrame {
     private void jButton27ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton27ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton27ActionPerformed
+
+    private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
+        // TODO add your handling code here:
+        DanhSachSach dss = new DanhSachSach();
+
+    dss.setLocationRelativeTo(null);
+
+    dss.setVisible(true);
+
+    this.dispose();
+    }//GEN-LAST:event_jButton10ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+        DanhSachSach dss = new DanhSachSach();
+    dss.setLocationRelativeTo(null);
+    dss.setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton18ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton18ActionPerformed
+        // TODO add your handling code here:
+        DanhSachSach dss = new DanhSachSach();
+    dss.setLocationRelativeTo(null);
+    dss.setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_jButton18ActionPerformed
 
     /**
      * @param args the command line arguments
