@@ -17,6 +17,7 @@ public class DanhSachSach extends javax.swing.JFrame {
     public DanhSachSach() {
         initComponents();
     }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -31,15 +32,94 @@ public class DanhSachSach extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
+        jButton23 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        jLabel7 = new javax.swing.JLabel();
+        jCheckBox1 = new javax.swing.JCheckBox();
+        jCheckBox2 = new javax.swing.JCheckBox();
+        jCheckBox3 = new javax.swing.JCheckBox();
+        jCheckBox4 = new javax.swing.JCheckBox();
+        jCheckBox5 = new javax.swing.JCheckBox();
+        jCheckBox6 = new javax.swing.JCheckBox();
+        jCheckBox7 = new javax.swing.JCheckBox();
+        jSeparator2 = new javax.swing.JSeparator();
+        jLabel8 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
+        jLabel9 = new javax.swing.JLabel();
+        jComboBox2 = new javax.swing.JComboBox<>();
+        jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        jComboBox3 = new javax.swing.JComboBox<>();
+        jPanel5 = new javax.swing.JPanel();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
+        jLabel15 = new javax.swing.JLabel();
+        jLabel16 = new javax.swing.JLabel();
+        jButton6 = new javax.swing.JButton();
+        jButton7 = new javax.swing.JButton();
+        jPanel6 = new javax.swing.JPanel();
+        jPanel11 = new javax.swing.JPanel();
+        jLabel17 = new javax.swing.JLabel();
+        jLabel18 = new javax.swing.JLabel();
+        jLabel19 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
+        jLabel21 = new javax.swing.JLabel();
+        jButton8 = new javax.swing.JButton();
+        jButton9 = new javax.swing.JButton();
+        jPanel7 = new javax.swing.JPanel();
+        jPanel12 = new javax.swing.JPanel();
+        jLabel22 = new javax.swing.JLabel();
+        jLabel23 = new javax.swing.JLabel();
+        jLabel24 = new javax.swing.JLabel();
+        jLabel25 = new javax.swing.JLabel();
+        jLabel26 = new javax.swing.JLabel();
+        jButton10 = new javax.swing.JButton();
+        jButton11 = new javax.swing.JButton();
+        jPanel8 = new javax.swing.JPanel();
+        jPanel13 = new javax.swing.JPanel();
+        jLabel27 = new javax.swing.JLabel();
+        jLabel28 = new javax.swing.JLabel();
+        jLabel29 = new javax.swing.JLabel();
+        jLabel30 = new javax.swing.JLabel();
+        jLabel31 = new javax.swing.JLabel();
+        jButton12 = new javax.swing.JButton();
+        jButton13 = new javax.swing.JButton();
+        jPanel9 = new javax.swing.JPanel();
+        jPanel14 = new javax.swing.JPanel();
+        jLabel32 = new javax.swing.JLabel();
+        jLabel33 = new javax.swing.JLabel();
+        jLabel34 = new javax.swing.JLabel();
+        jLabel35 = new javax.swing.JLabel();
+        jLabel36 = new javax.swing.JLabel();
+        jButton14 = new javax.swing.JButton();
+        jButton15 = new javax.swing.JButton();
+        jPanel10 = new javax.swing.JPanel();
+        jPanel15 = new javax.swing.JPanel();
+        jLabel37 = new javax.swing.JLabel();
+        jLabel38 = new javax.swing.JLabel();
+        jLabel39 = new javax.swing.JLabel();
+        jLabel40 = new javax.swing.JLabel();
+        jLabel41 = new javax.swing.JLabel();
+        jButton16 = new javax.swing.JButton();
+        jButton17 = new javax.swing.JButton();
+        jButton18 = new javax.swing.JButton();
+        jButton19 = new javax.swing.JButton();
+        jButton20 = new javax.swing.JButton();
+        jButton21 = new javax.swing.JButton();
+        jButton22 = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
+        jLabel42 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(225, 221, 235));
@@ -69,11 +149,6 @@ public class DanhSachSach extends javax.swing.JFrame {
         jLabel4.setName("lblGioiThieu"); // NOI18N
         jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(72, 38, 170, 20));
 
-        jLabel5.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        jLabel5.setText("Trang chủ");
-        jLabel5.setName("btnTrangChu"); // NOI18N
-        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 17, 100, 36));
-
         jTextField1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jTextField1.setText("Nhập tên sách cần tìm...");
         jTextField1.setName("txtTimKiem"); // NOI18N
@@ -101,6 +176,16 @@ public class DanhSachSach extends javax.swing.JFrame {
         jButton3.setContentAreaFilled(false);
         jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 17, 100, 36));
 
+        jButton23.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        jButton23.setForeground(new java.awt.Color(112, 85, 204));
+        jButton23.setText("Trang chủ");
+        jButton23.setBorderPainted(false);
+        jButton23.setContentAreaFilled(false);
+        jButton23.setFocusPainted(false);
+        jButton23.setName("btnTrangChu"); // NOI18N
+        jButton23.addActionListener(this::jButton23ActionPerformed);
+        jPanel1.add(jButton23, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 17, 100, 36));
+
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1250, 70));
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -112,54 +197,587 @@ public class DanhSachSach extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 221, 235)));
         jPanel2.setName("pnlBoLoc"); // NOI18N
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 248, Short.MAX_VALUE)
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 598, Short.MAX_VALUE)
-        );
+        jLabel6.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
+        jLabel6.setText("Bộ Lọc Sách");
+        jLabel6.setName("lblBoLoc"); // NOI18N
+        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 10, 220, 35));
+
+        jSeparator1.setName("sep1"); // NOI18N
+        jPanel2.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 50, 220, 2));
+
+        jLabel7.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        jLabel7.setText("Thể Loại");
+        jLabel7.setName("lblTheLoai"); // NOI18N
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 60, 220, 30));
+
+        jCheckBox1.setBackground(new java.awt.Color(255, 255, 255));
+        jCheckBox1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jCheckBox1.setSelected(true);
+        jCheckBox1.setText("Tất cả");
+        jCheckBox1.setName("chkTatCa"); // NOI18N
+        jPanel2.add(jCheckBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 90, 220, 25));
+
+        jCheckBox2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jCheckBox2.setText("Văn học");
+        jCheckBox2.setName("chkVanHoc"); // NOI18N
+        jCheckBox2.addActionListener(this::jCheckBox2ActionPerformed);
+        jPanel2.add(jCheckBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 120, 220, 25));
+
+        jCheckBox3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jCheckBox3.setText("Kinh tế");
+        jCheckBox3.setName("chkKinhTe"); // NOI18N
+        jPanel2.add(jCheckBox3, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 150, 220, 25));
+
+        jCheckBox4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jCheckBox4.setText("Công nghệ");
+        jCheckBox4.setName("chkCongNghe"); // NOI18N
+        jPanel2.add(jCheckBox4, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 180, 220, 25));
+
+        jCheckBox5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jCheckBox5.setText("Kỹ năng");
+        jCheckBox5.setName("chkKyNang"); // NOI18N
+        jPanel2.add(jCheckBox5, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 210, 220, 25));
+
+        jCheckBox6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jCheckBox6.setText("Thiếu nhi");
+        jCheckBox6.setName("chkThieuNhi"); // NOI18N
+        jPanel2.add(jCheckBox6, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 240, 220, 25));
+
+        jCheckBox7.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jCheckBox7.setText("Lịch sử");
+        jCheckBox7.setName("chkLichSu"); // NOI18N
+        jPanel2.add(jCheckBox7, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 270, 220, 25));
+
+        jSeparator2.setName("sep2"); // NOI18N
+        jPanel2.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 310, 220, 2));
+
+        jLabel8.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        jLabel8.setText("Khoảng Giá");
+        jLabel8.setName("lblKhoangGia"); // NOI18N
+        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 320, 220, 30));
+
+        jComboBox1.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tất cả mức giá", "Dưới 50.000 đ", "50.000 - 100.000 đ", "100.000 - 200.000 đ", "Trên 200.000 đ" }));
+        jComboBox1.setName("cboKhoangGia"); // NOI18N
+        jPanel2.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 350, 220, 35));
+
+        jLabel9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        jLabel9.setText("Nhà Xuất Bản");
+        jLabel9.setName("lblNhaXuatBan"); // NOI18N
+        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 400, 220, 30));
+
+        jComboBox2.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tất cả nhà xuất bản", "NXB Trẻ", "NXB Kim Đồng", "NXB Văn Học", "NXB Giáo Dục", "NXB Tổng Hợp" }));
+        jComboBox2.setName("cboNhaXuatBan"); // NOI18N
+        jPanel2.add(jComboBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 430, 220, 35));
+
+        jButton4.setBackground(new java.awt.Color(112, 85, 204));
+        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton4.setForeground(new java.awt.Color(255, 255, 255));
+        jButton4.setText("Áp Dụng Bộ Lọc");
+        jButton4.setName("btnApDung"); // NOI18N
+        jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 485, 220, 35));
+
+        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton5.setForeground(new java.awt.Color(112, 85, 204));
+        jButton5.setText("Đặt Lại Bộ Lọc");
+        jButton5.setContentAreaFilled(false);
+        jButton5.setName("btnDatLai"); // NOI18N
+        jPanel2.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 530, 220, 35));
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 250, 600));
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setName("pnlDanhSach"); // NOI18N
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 900, Short.MAX_VALUE)
+        jLabel10.setFont(new java.awt.Font("Arial", 1, 25)); // NOI18N
+        jLabel10.setText("Danh Sách");
+        jLabel10.setName("lblDanhSach"); // NOI18N
+        jPanel3.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 400, 40));
+
+        jLabel11.setText("Hiển thị 6 sản phẩm");
+        jLabel11.setName("lblSoLuong"); // NOI18N
+        jPanel3.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 300, 25));
+
+        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Sắp xếp: Mặc định", "Giá thấp đến cao", "Giá cao đến thấp", "Tên sách A - Z", "Tên sách Z - A", "Sách bán chạy", " " }));
+        jComboBox3.setName("cboSapXep"); // NOI18N
+        jPanel3.add(jComboBox3, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 10, 210, 35));
+
+        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 221, 235)));
+        jPanel5.setName("pnlSach1"); // NOI18N
+        jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel12.setFont(new java.awt.Font("Arial", 1, 19)); // NOI18N
+        jLabel12.setForeground(new java.awt.Color(37, 35, 52));
+        jLabel12.setText("jLabel12");
+        jLabel12.setName("lblTenSach1"); // NOI18N
+        jPanel5.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 8, 260, 30));
+
+        jLabel13.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel13.setText("jLabel13");
+        jLabel13.setName("lblTacGia1"); // NOI18N
+        jPanel5.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 38, 260, 25));
+
+        jLabel14.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jLabel14.setText("jLabel14");
+        jLabel14.setName("lblTheLoai1"); // NOI18N
+        jPanel5.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 65, 260, 25));
+
+        jLabel15.setFont(new java.awt.Font("Segoe UI", 0, 23)); // NOI18N
+        jLabel15.setText("jLabel15");
+        jLabel15.setName("lblGia1"); // NOI18N
+        jPanel5.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 120, 260, 35));
+
+        jLabel16.setFont(new java.awt.Font("Dialog", 0, 19)); // NOI18N
+        jLabel16.setText("jLabel16");
+        jLabel16.setName("lblDanhGia1"); // NOI18N
+        jPanel5.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 90, 260, 30));
+
+        jButton6.setBackground(new java.awt.Color(112, 85, 204));
+        jButton6.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jButton6.setForeground(new java.awt.Color(255, 255, 255));
+        jButton6.setText("Thêm vào giỏ hàng");
+        jButton6.setBorderPainted(false);
+        jButton6.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButton6.setFocusPainted(false);
+        jButton6.setName("btnMua1"); // NOI18N
+        jPanel5.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 210, 35));
+
+        jButton7.setFont(new java.awt.Font("Dialog", 0, 23)); // NOI18N
+        jButton7.setText("♡");
+        jButton7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(112, 85, 204)));
+        jButton7.setName("btnYeuThich1"); // NOI18N
+        jPanel5.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(235, 165, 40, 35));
+
+        jPanel3.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 290, 215));
+
+        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 221, 235)));
+        jPanel6.setName("pnlSach2"); // NOI18N
+
+        jPanel11.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel11.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 221, 235)));
+        jPanel11.setName("pnlSach1"); // NOI18N
+        jPanel11.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel17.setFont(new java.awt.Font("Arial", 1, 19)); // NOI18N
+        jLabel17.setForeground(new java.awt.Color(37, 35, 52));
+        jLabel17.setText("jLabel12");
+        jLabel17.setName("lblTenSach2"); // NOI18N
+        jPanel11.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 8, 260, 30));
+
+        jLabel18.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel18.setText("jLabel13");
+        jLabel18.setName("lblTacGia2"); // NOI18N
+        jPanel11.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 38, 260, 25));
+
+        jLabel19.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jLabel19.setText("jLabel14");
+        jLabel19.setName("lblTheLoai2"); // NOI18N
+        jPanel11.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 65, 260, 25));
+
+        jLabel20.setFont(new java.awt.Font("Segoe UI", 0, 23)); // NOI18N
+        jLabel20.setText("jLabel15");
+        jLabel20.setName("lblGia2"); // NOI18N
+        jPanel11.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 120, 260, 35));
+
+        jLabel21.setFont(new java.awt.Font("Dialog", 0, 19)); // NOI18N
+        jLabel21.setText("jLabel16");
+        jLabel21.setName("lblDanhGia2"); // NOI18N
+        jPanel11.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 90, 260, 30));
+
+        jButton8.setBackground(new java.awt.Color(112, 85, 204));
+        jButton8.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jButton8.setForeground(new java.awt.Color(255, 255, 255));
+        jButton8.setText("Thêm vào giỏ hàng");
+        jButton8.setBorderPainted(false);
+        jButton8.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButton8.setFocusPainted(false);
+        jButton8.setName("btnMua2"); // NOI18N
+        jPanel11.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 210, 35));
+
+        jButton9.setFont(new java.awt.Font("Dialog", 0, 23)); // NOI18N
+        jButton9.setText("♡");
+        jButton9.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(112, 85, 204)));
+        jButton9.setName("btnYeuThich2"); // NOI18N
+        jPanel11.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(235, 165, 40, 35));
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 290, Short.MAX_VALUE)
+            .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel6Layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 600, Short.MAX_VALUE)
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 215, Short.MAX_VALUE)
+            .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel6Layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
+
+        jPanel3.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 80, -1, -1));
+
+        jPanel7.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 221, 235)));
+        jPanel7.setName("pnlSach3"); // NOI18N
+
+        jPanel12.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel12.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 221, 235)));
+        jPanel12.setName("pnlSach1"); // NOI18N
+        jPanel12.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel22.setFont(new java.awt.Font("Arial", 1, 19)); // NOI18N
+        jLabel22.setForeground(new java.awt.Color(37, 35, 52));
+        jLabel22.setText("jLabel12");
+        jLabel22.setName("lblTenSach3"); // NOI18N
+        jPanel12.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 8, 260, 30));
+
+        jLabel23.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel23.setText("jLabel13");
+        jLabel23.setName("lblTacGia3"); // NOI18N
+        jPanel12.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 38, 260, 25));
+
+        jLabel24.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jLabel24.setText("jLabel14");
+        jLabel24.setName("lblTheLoai3"); // NOI18N
+        jPanel12.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 65, 260, 25));
+
+        jLabel25.setFont(new java.awt.Font("Segoe UI", 0, 23)); // NOI18N
+        jLabel25.setText("jLabel15");
+        jLabel25.setName("lblGia3"); // NOI18N
+        jPanel12.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 120, 260, 35));
+
+        jLabel26.setFont(new java.awt.Font("Dialog", 0, 19)); // NOI18N
+        jLabel26.setText("jLabel16");
+        jLabel26.setName("lblDanhGia3"); // NOI18N
+        jPanel12.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 90, 260, 30));
+
+        jButton10.setBackground(new java.awt.Color(112, 85, 204));
+        jButton10.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jButton10.setForeground(new java.awt.Color(255, 255, 255));
+        jButton10.setText("Thêm vào giỏ hàng");
+        jButton10.setBorderPainted(false);
+        jButton10.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButton10.setFocusPainted(false);
+        jButton10.setName("btnMua3"); // NOI18N
+        jPanel12.add(jButton10, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 210, 35));
+
+        jButton11.setFont(new java.awt.Font("Dialog", 0, 23)); // NOI18N
+        jButton11.setText("♡");
+        jButton11.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(112, 85, 204)));
+        jButton11.setName("btnYeuThich3"); // NOI18N
+        jPanel12.add(jButton11, new org.netbeans.lib.awtextra.AbsoluteConstraints(235, 165, 40, 35));
+
+        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
+        jPanel7.setLayout(jPanel7Layout);
+        jPanel7Layout.setHorizontalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 290, Short.MAX_VALUE)
+            .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel7Layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
+        );
+        jPanel7Layout.setVerticalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 215, Short.MAX_VALUE)
+            .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel7Layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
+        );
+
+        jPanel3.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 80, -1, -1));
+
+        jPanel8.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 221, 235)));
+        jPanel8.setName("pnlSach4"); // NOI18N
+
+        jPanel13.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel13.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 221, 235)));
+        jPanel13.setName("pnlSach1"); // NOI18N
+        jPanel13.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel27.setFont(new java.awt.Font("Arial", 1, 19)); // NOI18N
+        jLabel27.setForeground(new java.awt.Color(37, 35, 52));
+        jLabel27.setText("jLabel12");
+        jLabel27.setName("lblTenSach4"); // NOI18N
+        jPanel13.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 8, 260, 30));
+
+        jLabel28.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel28.setText("jLabel13");
+        jLabel28.setName("lblTacGia4"); // NOI18N
+        jPanel13.add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 38, 260, 25));
+
+        jLabel29.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jLabel29.setText("jLabel14");
+        jLabel29.setName("lblTheLoai4"); // NOI18N
+        jPanel13.add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 65, 260, 25));
+
+        jLabel30.setFont(new java.awt.Font("Segoe UI", 0, 23)); // NOI18N
+        jLabel30.setText("jLabel15");
+        jLabel30.setName("lblGia4"); // NOI18N
+        jPanel13.add(jLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 120, 260, 35));
+
+        jLabel31.setFont(new java.awt.Font("Dialog", 0, 19)); // NOI18N
+        jLabel31.setText("jLabel16");
+        jLabel31.setName("lblDanhGia4"); // NOI18N
+        jPanel13.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 90, 260, 30));
+
+        jButton12.setBackground(new java.awt.Color(112, 85, 204));
+        jButton12.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jButton12.setForeground(new java.awt.Color(255, 255, 255));
+        jButton12.setText("Thêm vào giỏ hàng");
+        jButton12.setBorderPainted(false);
+        jButton12.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButton12.setFocusPainted(false);
+        jButton12.setName("btnMua4"); // NOI18N
+        jPanel13.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 210, 35));
+
+        jButton13.setFont(new java.awt.Font("Dialog", 0, 23)); // NOI18N
+        jButton13.setText("♡");
+        jButton13.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(112, 85, 204)));
+        jButton13.setName("btnYeuThich4"); // NOI18N
+        jPanel13.add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(235, 165, 40, 35));
+
+        javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
+        jPanel8.setLayout(jPanel8Layout);
+        jPanel8Layout.setHorizontalGroup(
+            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 292, Short.MAX_VALUE)
+            .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel8Layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
+        );
+        jPanel8Layout.setVerticalGroup(
+            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 217, Short.MAX_VALUE)
+            .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel8Layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
+        );
+
+        jPanel3.add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 310, -1, -1));
+
+        jPanel9.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel9.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 221, 235)));
+        jPanel9.setName("pnlSach3"); // NOI18N
+
+        jPanel14.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel14.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 221, 235)));
+        jPanel14.setName("pnlSach1"); // NOI18N
+        jPanel14.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel32.setFont(new java.awt.Font("Arial", 1, 19)); // NOI18N
+        jLabel32.setForeground(new java.awt.Color(37, 35, 52));
+        jLabel32.setText("jLabel12");
+        jLabel32.setName("lblTenSach5"); // NOI18N
+        jPanel14.add(jLabel32, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 8, 260, 30));
+
+        jLabel33.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel33.setText("jLabel13");
+        jLabel33.setName("lblTacGia5"); // NOI18N
+        jPanel14.add(jLabel33, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 38, 260, 25));
+
+        jLabel34.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jLabel34.setText("jLabel14");
+        jLabel34.setName("lblTheLoai5"); // NOI18N
+        jPanel14.add(jLabel34, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 65, 260, 25));
+
+        jLabel35.setFont(new java.awt.Font("Segoe UI", 0, 23)); // NOI18N
+        jLabel35.setText("jLabel15");
+        jLabel35.setName("lblGia5"); // NOI18N
+        jPanel14.add(jLabel35, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 120, 260, 35));
+
+        jLabel36.setFont(new java.awt.Font("Dialog", 0, 19)); // NOI18N
+        jLabel36.setText("jLabel16");
+        jLabel36.setName("lblDanhGia5"); // NOI18N
+        jPanel14.add(jLabel36, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 90, 260, 30));
+
+        jButton14.setBackground(new java.awt.Color(112, 85, 204));
+        jButton14.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jButton14.setForeground(new java.awt.Color(255, 255, 255));
+        jButton14.setText("Thêm vào giỏ hàng");
+        jButton14.setBorderPainted(false);
+        jButton14.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButton14.setFocusPainted(false);
+        jButton14.setName("btnMua5"); // NOI18N
+        jPanel14.add(jButton14, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 210, 35));
+
+        jButton15.setFont(new java.awt.Font("Dialog", 0, 23)); // NOI18N
+        jButton15.setText("♡");
+        jButton15.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(112, 85, 204)));
+        jButton15.setName("btnYeuThich5"); // NOI18N
+        jPanel14.add(jButton15, new org.netbeans.lib.awtextra.AbsoluteConstraints(235, 165, 40, 35));
+
+        javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
+        jPanel9.setLayout(jPanel9Layout);
+        jPanel9Layout.setHorizontalGroup(
+            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 292, Short.MAX_VALUE)
+            .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel9Layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
+        );
+        jPanel9Layout.setVerticalGroup(
+            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 217, Short.MAX_VALUE)
+            .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel9Layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
+        );
+
+        jPanel3.add(jPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 310, -1, -1));
+
+        jPanel10.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel10.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 221, 235)));
+        jPanel10.setName("pnlSach3"); // NOI18N
+
+        jPanel15.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel15.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 221, 235)));
+        jPanel15.setName("pnlSach1"); // NOI18N
+        jPanel15.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel37.setFont(new java.awt.Font("Arial", 1, 19)); // NOI18N
+        jLabel37.setForeground(new java.awt.Color(37, 35, 52));
+        jLabel37.setText("jLabel12");
+        jLabel37.setName("lblTenSach6"); // NOI18N
+        jPanel15.add(jLabel37, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 8, 260, 30));
+
+        jLabel38.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel38.setText("jLabel13");
+        jLabel38.setName("lblTacGia6"); // NOI18N
+        jPanel15.add(jLabel38, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 38, 260, 25));
+
+        jLabel39.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jLabel39.setText("jLabel14");
+        jLabel39.setName("lblTheLoai6"); // NOI18N
+        jPanel15.add(jLabel39, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 65, 260, 25));
+
+        jLabel40.setFont(new java.awt.Font("Segoe UI", 0, 23)); // NOI18N
+        jLabel40.setText("jLabel15");
+        jLabel40.setName("lblGia6"); // NOI18N
+        jPanel15.add(jLabel40, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 120, 260, 35));
+
+        jLabel41.setFont(new java.awt.Font("Dialog", 0, 19)); // NOI18N
+        jLabel41.setText("jLabel16");
+        jLabel41.setName("lblDanhGia6"); // NOI18N
+        jPanel15.add(jLabel41, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 90, 260, 30));
+
+        jButton16.setBackground(new java.awt.Color(112, 85, 204));
+        jButton16.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jButton16.setForeground(new java.awt.Color(255, 255, 255));
+        jButton16.setText("Thêm vào giỏ hàng");
+        jButton16.setBorderPainted(false);
+        jButton16.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButton16.setFocusPainted(false);
+        jButton16.setName("btnMua6"); // NOI18N
+        jPanel15.add(jButton16, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 165, 210, 35));
+
+        jButton17.setFont(new java.awt.Font("Dialog", 0, 23)); // NOI18N
+        jButton17.setText("♡");
+        jButton17.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(112, 85, 204)));
+        jButton17.setName("btnYeuThich6"); // NOI18N
+        jPanel15.add(jButton17, new org.netbeans.lib.awtextra.AbsoluteConstraints(235, 165, 40, 35));
+
+        javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
+        jPanel10.setLayout(jPanel10Layout);
+        jPanel10Layout.setHorizontalGroup(
+            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 290, Short.MAX_VALUE)
+            .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel10Layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
+        );
+        jPanel10Layout.setVerticalGroup(
+            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 215, Short.MAX_VALUE)
+            .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel10Layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
+        );
+
+        jPanel3.add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 310, -1, -1));
+
+        jButton18.setText("<");
+        jButton18.setName("btnTrangTruoc"); // NOI18N
+        jPanel3.add(jButton18, new org.netbeans.lib.awtextra.AbsoluteConstraints(335, 540, 35, 30));
+
+        jButton19.setForeground(new java.awt.Color(51, 51, 51));
+        jButton19.setText("1");
+        jButton19.setName("btnTrang1"); // NOI18N
+        jPanel3.add(jButton19, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 540, 35, 30));
+
+        jButton20.setText("2");
+        jButton20.setName("btnTrang2"); // NOI18N
+        jPanel3.add(jButton20, new org.netbeans.lib.awtextra.AbsoluteConstraints(425, 540, 35, 30));
+
+        jButton21.setText("3");
+        jButton21.setName("btnTrang3"); // NOI18N
+        jPanel3.add(jButton21, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 540, 35, 30));
+
+        jButton22.setText(">");
+        jButton22.setName("btnTrangSau"); // NOI18N
+        jPanel3.add(jButton22, new org.netbeans.lib.awtextra.AbsoluteConstraints(515, 540, 35, 30));
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 120, 900, 600));
 
         jPanel4.setBackground(new java.awt.Color(112, 85, 204));
         jPanel4.setName("pnlFooter"); // NOI18N
+        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1250, Short.MAX_VALUE)
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 40, Short.MAX_VALUE)
-        );
+        jLabel42.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        jLabel42.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel42.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel42.setText("Pages & Puree — BookStore");
+        jLabel42.setName("lblFooter"); // NOI18N
+        jPanel4.add(jLabel42, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1250, 40));
 
         getContentPane().add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 760, 1250, 40));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jCheckBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jCheckBox2ActionPerformed
+
+    private void jButton23ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton23ActionPerformed
+        // TODO add your handling code here:
+        TrangChu tc = new TrangChu();
+
+    tc.setLocationRelativeTo(null);
+
+    tc.setVisible(true);
+
+    this.dispose();
+    }//GEN-LAST:event_jButton23ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -188,17 +806,96 @@ public class DanhSachSach extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton10;
+    private javax.swing.JButton jButton11;
+    private javax.swing.JButton jButton12;
+    private javax.swing.JButton jButton13;
+    private javax.swing.JButton jButton14;
+    private javax.swing.JButton jButton15;
+    private javax.swing.JButton jButton16;
+    private javax.swing.JButton jButton17;
+    private javax.swing.JButton jButton18;
+    private javax.swing.JButton jButton19;
     private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton20;
+    private javax.swing.JButton jButton21;
+    private javax.swing.JButton jButton22;
+    private javax.swing.JButton jButton23;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
+    private javax.swing.JButton jButton7;
+    private javax.swing.JButton jButton8;
+    private javax.swing.JButton jButton9;
+    private javax.swing.JCheckBox jCheckBox1;
+    private javax.swing.JCheckBox jCheckBox2;
+    private javax.swing.JCheckBox jCheckBox3;
+    private javax.swing.JCheckBox jCheckBox4;
+    private javax.swing.JCheckBox jCheckBox5;
+    private javax.swing.JCheckBox jCheckBox6;
+    private javax.swing.JCheckBox jCheckBox7;
+    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JComboBox<String> jComboBox2;
+    private javax.swing.JComboBox<String> jComboBox3;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
+    private javax.swing.JLabel jLabel24;
+    private javax.swing.JLabel jLabel25;
+    private javax.swing.JLabel jLabel26;
+    private javax.swing.JLabel jLabel27;
+    private javax.swing.JLabel jLabel28;
+    private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel30;
+    private javax.swing.JLabel jLabel31;
+    private javax.swing.JLabel jLabel32;
+    private javax.swing.JLabel jLabel33;
+    private javax.swing.JLabel jLabel34;
+    private javax.swing.JLabel jLabel35;
+    private javax.swing.JLabel jLabel36;
+    private javax.swing.JLabel jLabel37;
+    private javax.swing.JLabel jLabel38;
+    private javax.swing.JLabel jLabel39;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel40;
+    private javax.swing.JLabel jLabel41;
+    private javax.swing.JLabel jLabel42;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel10;
+    private javax.swing.JPanel jPanel11;
+    private javax.swing.JPanel jPanel12;
+    private javax.swing.JPanel jPanel13;
+    private javax.swing.JPanel jPanel14;
+    private javax.swing.JPanel jPanel15;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
+    private javax.swing.JPanel jPanel9;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSeparator2;
     private javax.swing.JTextField jTextField1;
     // End of variables declaration//GEN-END:variables
 }
