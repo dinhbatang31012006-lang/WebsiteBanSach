@@ -1,4 +1,5 @@
 package admin;
+import java.sql.SQLException;
 import javax.swing.*;
 import java.awt.*;
 import java.util.*;
@@ -23,19 +24,91 @@ public class PnlSach extends javax.swing.JPanel implements Reloadable {
     }
     private static final String[] COLS = new String[]{"Mã","Tên sách","Thể loại","Giá (đ)","Tồn","Trạng thái"};
 
-    private void setup(){
-        btnAdd.addActionListener(e->save(false));btnEdit.addActionListener(e->save(true));
-        btnClear.addActionListener(e->clear());btnStop.addActionListener(e->{
-            AdminData.Book b=data.books.get(selected);if(b==null){Ui.warn(this,"Hãy chọn sách.");return;}
-            if(Ui.confirm(this,"Ngừng bán sách này?")){b.active=false;reload();}
-        });
+    private void setup() {
+
+    btnAdd.addActionListener(e -> save(false));
+
+    btnEdit.addActionListener(e -> save(true));
+
+    btnClear.addActionListener(e -> clear());
+
+    btnStop.addActionListener(e -> {
+
+        if (!data.books.containsKey(selected)) {
+
+            Ui.warn(this, "Hãy chọn sách cần ngừng bán.");
+            return;
+        }
+
+        if (Ui.confirm(this, "Bạn có muốn ngừng bán sách này?")) {
+
+            try {
+
+                SachDAO.stop(selected);
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Ngừng bán sách thành công!"
+                );
+
+                reload();
+
+            } catch (SQLException ex) {
+
+                Ui.warn(this, "Lỗi: " + ex.getMessage());
+            }
+        }
+    });
+}
+    
+    @Override
+public void reload() {
+
+    try {
+
+        // Lấy dữ liệu từ SQL Server
+        SachDAO.load(data);
+
+        // Hiển thị thể loại
+        cboTheLoai.setModel(
+                new DefaultComboBoxModel<>(
+                        data.categoryNames()
+                )
+        );
+
+        // Hiển thị nhà xuất bản
+        cboNXB.setModel(
+                new DefaultComboBoxModel<>(
+                        data.publisherNames()
+                )
+        );
+
+        // Hiển thị danh sách sách lên JTable
+        Ui.rows(tblData, COLS,
+                data.books.values().stream()
+                        .map(b -> new Object[]{
+                            b.id,
+                            b.name,
+                            data.categoryName(b.category),
+                            b.price,
+                            b.stock,
+                            b.active ? "Đang bán" : "Ngừng bán"
+                        })
+                        .toArray(Object[][]::new)
+        );
+
+        clear();
+
+        Ui.filter(txtSearch, tblData);
+
+    } catch (SQLException ex) {
+
+        Ui.warn(this,
+                "Lỗi tải dữ liệu sách: " + ex.getMessage());
+
+        ex.printStackTrace();
     }
-    public void reload(){
-        cboTheLoai.setModel(new DefaultComboBoxModel<>(data.categoryNames()));
-        cboNXB.setModel(new DefaultComboBoxModel<>(data.publisherNames()));
-        Ui.rows(tblData,COLS,data.books.values().stream().map(b->new Object[]{b.id,b.name,data.categoryName(b.category),b.price,b.stock,b.active?"Đang bán":"Ngừng bán"}).toArray(Object[][]::new));
-        clear(); Ui.filter(txtSearch,tblData);
-    }
+}
     private void clear(){
         selected=-1;tblData.clearSelection();for(JTextField f:new JTextField[]{txtTen,txtISBN,txtTacGia,txtNam,txtGia,txtTon,txtHinh})f.setText("");
         txtMoTa.setText("");cboTrangThai.setSelectedIndex(0);if(cboTheLoai.getItemCount()>0)cboTheLoai.setSelectedIndex(0);if(cboNXB.getItemCount()>0)cboNXB.setSelectedIndex(0);
@@ -45,21 +118,169 @@ public class PnlSach extends javax.swing.JPanel implements Reloadable {
         txtTen.setText(b.name);cboTheLoai.setSelectedItem(data.categoryName(b.category));cboNXB.setSelectedItem(data.publisherName(b.publisher));
         txtISBN.setText(b.isbn);txtTacGia.setText(data.authorNames(b.id));txtNam.setText(b.year==0?"":String.valueOf(b.year));txtGia.setText(b.price.toPlainString());txtTon.setText(String.valueOf(b.stock));txtMoTa.setText(b.description);txtHinh.setText(b.image);cboTrangThai.setSelectedIndex(b.active?0:1);
     }
-    private void save(boolean edit){
-        try{
-            if(edit && !data.books.containsKey(selected))throw new IllegalArgumentException("Hãy chọn sách cần sửa.");
-            String name=Ui.required(txtTen,"Tên sách");int category=data.categoryId((String)cboTheLoai.getSelectedItem());if(category==0)throw new IllegalArgumentException("Chọn thể loại.");
-            int publisher=data.publisherId((String)cboNXB.getSelectedItem());String isbn=txtISBN.getText().trim();
-            if(isbn.length()>20||name.length()>200)throw new IllegalArgumentException("Tên hoặc ISBN quá dài.");
-            int id=edit?selected:data.nextBookId++;
-            if(!isbn.isEmpty()&&data.books.values().stream().anyMatch(b->b.id!=id&&b.isbn.equalsIgnoreCase(isbn)))throw new IllegalArgumentException("ISBN đã tồn tại.");
-            int year=txtNam.getText().isBlank()?0:Integer.parseInt(txtNam.getText().trim());if(year!=0&&(year<1000||year>2100))throw new IllegalArgumentException("Năm xuất bản phải từ 1000 đến 2100.");
-            java.util.Set<Integer> authorIds=data.parseAuthors(txtTacGia.getText());
-            BigDecimal price=new BigDecimal(txtGia.getText().trim());int stock=Integer.parseInt(txtTon.getText().trim());if(price.signum()<0||stock<0||price.scale()>2)throw new IllegalArgumentException("Giá, tồn kho không âm; giá tối đa 2 số lẻ.");
-            data.books.put(id,new AdminData.Book(id,name,category,publisher,isbn,year,price,stock,txtMoTa.getText(),txtHinh.getText(),cboTrangThai.getSelectedIndex()==0));data.bookAuthors.put(id,authorIds);reload();
-        }catch(NumberFormatException ex){Ui.warn(this,"Năm, giá hoặc tồn kho không hợp lệ.");}catch(IllegalArgumentException ex){Ui.warn(this,ex.getMessage());}
-    }
+    private void save(boolean edit) {
 
+    try {
+
+        // Kiểm tra sách cần sửa
+        if (edit && !data.books.containsKey(selected)) {
+
+            Ui.warn(this, "Hãy chọn sách cần sửa.");
+            return;
+        }
+
+        // Lấy tên sách
+        String name = Ui.required(txtTen, "Tên sách");
+
+        // Lấy mã thể loại
+        int category = data.categoryId(
+                (String) cboTheLoai.getSelectedItem()
+        );
+
+        if (category == 0) {
+            Ui.warn(this, "Hãy chọn thể loại.");
+            return;
+        }
+
+        // Lấy mã nhà xuất bản
+        int publisher = data.publisherId(
+                (String) cboNXB.getSelectedItem()
+        );
+
+        // Lấy ISBN
+        String isbn = txtISBN.getText().trim();
+
+        if (isbn.length() > 20 || name.length() > 200) {
+
+            Ui.warn(this, "Tên sách hoặc ISBN quá dài.");
+            return;
+        }
+
+        int id = edit ? selected : 0;
+
+        // Kiểm tra ISBN trùng
+        if (!isbn.isEmpty() &&
+                data.books.values().stream().anyMatch(
+                        b -> b.id != id
+                        && b.isbn.equalsIgnoreCase(isbn)
+                )) {
+
+            Ui.warn(this, "ISBN đã tồn tại.");
+            return;
+        }
+
+        // Lấy năm xuất bản
+        int year = txtNam.getText().isBlank()
+                ? 0
+                : Integer.parseInt(txtNam.getText().trim());
+
+        if (year != 0 && (year < 1000 || year > 2100)) {
+
+            Ui.warn(this, "Năm xuất bản không hợp lệ.");
+            return;
+        }
+
+        // Lấy danh sách tác giả
+        java.util.Set<Integer> authorIds =
+                data.parseAuthors(txtTacGia.getText());
+
+        // Lấy giá bán
+        BigDecimal price = new BigDecimal(
+                txtGia.getText().trim()
+        );
+
+        // Lấy số lượng tồn
+        int stock = Integer.parseInt(
+                txtTon.getText().trim()
+        );
+
+        if (price.signum() < 0 || stock < 0) {
+
+            Ui.warn(this, "Giá và số lượng không được âm.");
+            return;
+        }
+
+        if (price.scale() > 2 ||
+                price.precision() - price.scale() > 16) {
+
+            Ui.warn(this, "Giá sách không hợp lệ.");
+            return;
+        }
+
+        // Lấy mô tả
+        String description = txtMoTa.getText().trim();
+
+        // Lấy hình ảnh
+        String image = txtHinh.getText().trim();
+
+        if (image.length() > 500) {
+
+            Ui.warn(this, "Đường dẫn hình ảnh quá dài.");
+            return;
+        }
+
+        // Lấy trạng thái
+        boolean active = cboTrangThai.getSelectedIndex() == 0;
+
+        // Tạo đối tượng sách
+        AdminData.Book book = new AdminData.Book(
+                id,
+                name,
+                category,
+                publisher,
+                isbn,
+                year,
+                price,
+                stock,
+                description,
+                image,
+                active
+        );
+
+        // Lưu vào SQL Server
+        SachDAO.save(book, authorIds, edit);
+
+        if (edit) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Sửa sách thành công!"
+            );
+
+        } else {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Thêm sách thành công!"
+            );
+        }
+
+        reload();
+
+    } catch (NumberFormatException ex) {
+
+        Ui.warn(this,
+                "Năm xuất bản, giá hoặc số lượng không hợp lệ.");
+
+    } catch (IllegalArgumentException ex) {
+
+        Ui.warn(this, ex.getMessage());
+
+    } catch (SQLException ex) {
+
+        if (ex.getErrorCode() == 2627
+                || ex.getErrorCode() == 2601) {
+
+            Ui.warn(this, "ISBN bị trùng. Hãy nhập ISBN khác.");
+
+        } else {
+
+            Ui.warn(this, "Lỗi SQL: " + ex.getMessage());
+        }
+
+        ex.printStackTrace();
+    }
+}
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents

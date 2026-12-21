@@ -1,4 +1,5 @@
 package admin;
+import java.sql.SQLException;
 import javax.swing.*;
 import java.awt.*;
 import java.util.*;
@@ -23,14 +24,157 @@ public class PnlTheLoai extends javax.swing.JPanel implements Reloadable {
     }
     private static final String[] COLS = new String[]{"Mã","Tên thể loại","Mô tả","Số sách"};
 
-    private void setup(){
-        btnAdd.addActionListener(e->save(false));btnEdit.addActionListener(e->save(true));btnClear.addActionListener(e->clear());
-        btnDelete.addActionListener(e->{if(!data.categories.containsKey(selected)){Ui.warn(this,"Hãy chọn thể loại.");return;}if(data.books.values().stream().anyMatch(b->b.category==selected)){Ui.warn(this,"Thể loại đang được sử dụng bởi sách.");return;}if(Ui.confirm(this,"Xóa thể loại này?")){data.categories.remove(selected);reload();}});
+    
+private void setup() {
+
+    btnAdd.addActionListener(e -> save(false));
+
+    btnEdit.addActionListener(e -> save(true));
+
+    btnClear.addActionListener(e -> clear());
+
+    btnDelete.addActionListener(e -> {
+
+        if (selected == -1) {
+            Ui.warn(this, "Hãy chọn thể loại.");
+            return;
+        }
+
+        if (Ui.confirm(this, "Bạn có muốn xóa thể loại này?")) {
+
+            try {
+
+                TheLoaiDAO.delete(selected);
+
+                JOptionPane.showMessageDialog(
+                    this, "Xóa thể loại thành công!"
+                );
+
+                reload();
+
+            } catch (SQLException ex) {
+
+                if (ex.getErrorCode() == 547) {
+
+                    Ui.warn(this,
+                        "Không thể xóa thể loại đang có sách.");
+
+                } else {
+
+                    Ui.warn(this, ex.getMessage());
+
+                }
+            }
+        }
+    });
+}
+
+    
+@Override
+public void reload() {
+
+    try {
+
+        Object[][] rows = TheLoaiDAO.getAll();
+
+        data.categories.clear();
+
+        for (Object[] row : rows) {
+
+            int id = ((Number) row[0]).intValue();
+
+            String name = (String) row[1];
+
+            String description = (String) row[2];
+
+            data.categories.put(id,
+                new AdminData.Category(
+                    id, name, description
+                )
+            );
+        }
+
+        Ui.rows(tblData, COLS, rows);
+
+        clear();
+
+        Ui.filter(txtSearch, tblData);
+
+    } catch (SQLException ex) {
+
+        Ui.warn(this,
+            "Lỗi tải dữ liệu: " + ex.getMessage());
+
     }
-    public void reload(){Ui.rows(tblData,COLS,data.categories.values().stream().map(c->new Object[]{c.id,c.name,c.description,data.books.values().stream().filter(b->b.category==c.id).count()}).toArray(Object[][]::new));clear();Ui.filter(txtSearch,tblData);}
+}
+
     private void clear(){selected=-1;tblData.clearSelection();txtTen.setText("");txtMoTa.setText("");}
     private void loadSelected(){AdminData.Category c=data.categories.get(selected);if(c!=null){txtTen.setText(c.name);txtMoTa.setText(c.description);}}
-    private void save(boolean edit){try{if(edit&&!data.categories.containsKey(selected))throw new IllegalArgumentException("Hãy chọn thể loại.");String name=Ui.required(txtTen,"Tên thể loại");if(name.length()>100||txtMoTa.getText().length()>500)throw new IllegalArgumentException("Tên hoặc mô tả quá dài.");int id=edit?selected:data.nextCategoryId++;if(data.categories.values().stream().anyMatch(c->c.id!=id&&c.name.equalsIgnoreCase(name)))throw new IllegalArgumentException("Tên thể loại đã tồn tại.");data.categories.put(id,new AdminData.Category(id,name,txtMoTa.getText()));reload();}catch(IllegalArgumentException e){Ui.warn(this,e.getMessage());}}
+    
+private void save(boolean edit) {
+
+    try {
+
+        if (edit && selected == -1) {
+
+            Ui.warn(this, "Hãy chọn thể loại cần sửa.");
+
+            return;
+        }
+
+        String ten = txtTen.getText().trim();
+
+        String mota = txtMoTa.getText().trim();
+
+        if (ten.isEmpty()) {
+
+            Ui.warn(this, "Tên thể loại không được để trống.");
+
+            return;
+        }
+
+        if (ten.length() > 100 || mota.length() > 500) {
+
+            Ui.warn(this, "Tên hoặc mô tả quá dài.");
+
+            return;
+        }
+
+        if (edit) {
+
+            TheLoaiDAO.update(selected, ten, mota);
+
+            JOptionPane.showMessageDialog(
+                this, "Cập nhật thể loại thành công!"
+            );
+
+        } else {
+
+            TheLoaiDAO.insert(ten, mota);
+
+            JOptionPane.showMessageDialog(
+                this, "Thêm thể loại thành công!"
+            );
+
+        }
+
+        reload();
+
+    } catch (SQLException ex) {
+
+        if (ex.getErrorCode() == 2627
+                || ex.getErrorCode() == 2601) {
+
+            Ui.warn(this, "Tên thể loại đã tồn tại.");
+
+        } else {
+
+            Ui.warn(this, "Lỗi: " + ex.getMessage());
+
+        }
+    }
+}
+
 
 
     @SuppressWarnings("unchecked")

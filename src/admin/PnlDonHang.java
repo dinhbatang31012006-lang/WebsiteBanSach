@@ -23,14 +23,137 @@ public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
     }
     private static final String[] COLS = new String[]{"Mã đơn","Khách hàng","Ngày đặt","Tổng tiền (đ)","Trạng thái"};
 
-    private void setup(){
-        for(JTextField f:new JTextField[]{txtMa,txtKH,txtSDT,txtDiaChi,txtTien,txtThanhToan})f.setEditable(false);
-        cboFilter.addActionListener(e->reload());
-        btnUpdate.addActionListener(e->{AdminData.Order o=data.orders.get(selected);if(o==null){Ui.warn(this,"Chọn đơn hàng.");return;}o.status=(String)cboTrangThai.getSelectedItem();reload();});
-        btnDetail.addActionListener(e->{if(!data.orders.containsKey(selected)){Ui.warn(this,"Chọn đơn hàng.");return;}Ui.showRows(this,"Chi tiết đơn hàng #"+selected,new String[]{"Tên sách","Số lượng","Đơn giá (đ)","Thành tiền (đ)"},data.details(selected));});
+    private void setup() {
+
+    txtMa.setEditable(false);
+    txtKH.setEditable(false);
+    txtSDT.setEditable(false);
+    txtDiaChi.setEditable(false);
+    txtTien.setEditable(false);
+    txtThanhToan.setEditable(false);
+
+    // Lọc trạng thái đơn hàng
+    cboFilter.addActionListener(e -> reload());
+
+    // Cập nhật trạng thái
+    btnUpdate.addActionListener(e -> {
+
+        if (!data.orders.containsKey(selected)) {
+
+            Ui.warn(this, "Hãy chọn đơn hàng.");
+            return;
+        }
+
+        String trangThai =
+                (String) cboTrangThai.getSelectedItem();
+
+        if (trangThai == null) {
+
+            Ui.warn(this, "Hãy chọn trạng thái.");
+            return;
+        }
+
+        if (!Ui.confirm(this,
+                "Bạn muốn cập nhật trạng thái đơn hàng?")) {
+
+            return;
+        }
+
+        try {
+
+            QuanLyDAO.updateDonHang(
+                    selected,
+                    trangThai
+            );
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Cập nhật đơn hàng thành công!"
+            );
+
+            reload();
+
+        } catch (java.sql.SQLException |
+                 IllegalArgumentException ex) {
+
+            Ui.warn(this, "Lỗi: " + ex.getMessage());
+
+            ex.printStackTrace();
+        }
+    });
+
+    // Xem chi tiết đơn hàng
+    btnDetail.addActionListener(e -> {
+
+        if (!data.orders.containsKey(selected)) {
+
+            Ui.warn(this, "Hãy chọn đơn hàng.");
+            return;
+        }
+
+        Ui.showRows(
+            this,
+            "Chi tiết đơn hàng #" + selected,
+            new String[]{
+                "Tên sách",
+                "Số lượng",
+                "Đơn giá (đ)",
+                "Thành tiền (đ)"
+            },
+            data.details(selected)
+        );
+    });
+}
+@Override
+public void reload() {
+
+    try {
+
+        SachDAO.load(data);
+
+        QuanLyDAO.load(data);
+
+        String status =
+                (String) cboFilter.getSelectedItem();
+
+        Ui.rows(tblData, COLS,
+            data.orders.values().stream()
+
+                .filter(o ->
+                    cboFilter.getSelectedIndex() == 0
+                    || o.status.equals(status)
+                )
+
+                .map(o -> new Object[]{
+                    o.id,
+                    data.customerName(o.customer),
+                    o.date.toString(),
+                    o.total,
+                    o.status
+                })
+
+                .toArray(Object[][]::new)
+        );
+
+        selected = -1;
+
+        txtMa.setText("");
+        txtKH.setText("");
+        txtSDT.setText("");
+        txtDiaChi.setText("");
+        txtTien.setText("");
+        txtThanhToan.setText("");
+
+        Ui.filter(txtSearch, tblData);
+
+    } catch (java.sql.SQLException ex) {
+
+        Ui.warn(this,
+                "Lỗi tải đơn hàng: " + ex.getMessage());
+
+        ex.printStackTrace();
     }
-    public void reload(){String status=(String)cboFilter.getSelectedItem();Ui.rows(tblData,COLS,data.orders.values().stream().filter(o->cboFilter.getSelectedIndex()==0||o.status.equals(status)).map(o->new Object[]{o.id,data.customerName(o.customer),o.date.toString(),o.total,o.status}).toArray(Object[][]::new));selected=-1;for(JTextField f:new JTextField[]{txtMa,txtKH,txtSDT,txtDiaChi,txtTien,txtThanhToan})f.setText("");Ui.filter(txtSearch,tblData);}
-    private void loadSelected(){AdminData.Order o=data.orders.get(selected);if(o==null)return;txtMa.setText(""+o.id);txtKH.setText(data.customerName(o.customer));txtSDT.setText(o.phone);txtDiaChi.setText(o.address);txtTien.setText(o.total.toPlainString());txtThanhToan.setText(o.payment);cboTrangThai.setSelectedItem(o.status);}
+}    private void loadSelected(){AdminData.Order o=data.orders.get(selected);if(o==null)return;txtMa.setText(""+o.id);txtKH.setText(data.customerName(o.customer));txtSDT.setText(o.phone);txtDiaChi.setText(o.address);txtTien.setText(o.total.toPlainString());txtThanhToan.setText(o.payment);cboTrangThai.setSelectedItem(o.status);}
 
 
     @SuppressWarnings("unchecked")

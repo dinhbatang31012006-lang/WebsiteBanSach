@@ -23,12 +23,96 @@ public class PnlTaiKhoan extends javax.swing.JPanel implements Reloadable {
     }
     private static final String[] COLS = new String[]{"Mã TK","Tên đăng nhập","Vai trò","Trạng thái"};
 
-    private void setup(){txtMa.setEditable(false);txtTen.setEditable(false);
-        btnClear.addActionListener(e->clear());
-        btnUpdate.addActionListener(e->{AdminData.Account a=data.accounts.get(selected);if(a==null){Ui.warn(this,"Chọn tài khoản.");return;}if(a.role.equals("Admin")&&(cboVaiTro.getSelectedIndex()!=0||cboTrangThai.getSelectedIndex()!=0)){Ui.warn(this,"Bản demo không cho khóa hoặc hạ quyền Admin.");return;}if(!a.role.equals(cboVaiTro.getSelectedItem())){Ui.warn(this,"Không đổi vai trò khi chưa có chức năng chuyển hồ sơ khách hàng.");return;}a.active=cboTrangThai.getSelectedIndex()==0;reload();});
+    private void setup() {
+
+    txtMa.setEditable(false);
+    txtTen.setEditable(false);
+
+    // Giữ nguyên vai trò hiện tại
+    cboVaiTro.setEnabled(false);
+
+    btnClear.addActionListener(e -> clear());
+
+    btnUpdate.addActionListener(e -> {
+
+        AdminData.Account account =
+                data.accounts.get(selected);
+
+        if (account == null) {
+
+            Ui.warn(this, "Hãy chọn tài khoản.");
+            return;
+        }
+
+        if (account.role.equals("Admin")) {
+
+            Ui.warn(this, "Không được khóa tài khoản Admin.");
+            return;
+        }
+
+        boolean trangThai =
+                cboTrangThai.getSelectedIndex() == 0;
+
+        if (!Ui.confirm(this,
+                "Bạn có muốn cập nhật tài khoản này?")) {
+
+            return;
+        }
+
+        try {
+
+            QuanLyDAO.updateTaiKhoan(
+                    selected,
+                    trangThai
+            );
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Cập nhật tài khoản thành công!"
+            );
+
+            reload();
+
+        } catch (java.sql.SQLException ex) {
+
+            Ui.warn(this, "Lỗi SQL: " + ex.getMessage());
+
+            ex.printStackTrace();
+        }
+    });
+}
+@Override
+public void reload() {
+
+    try {
+
+        QuanLyDAO.load(data);
+
+        Ui.rows(tblData, COLS,
+            data.accounts.values().stream()
+                .map(a -> new Object[]{
+                    a.id,
+                    a.username,
+                    a.role,
+                    a.active
+                        ? "Hoạt động"
+                        : "Bị khóa"
+                })
+                .toArray(Object[][]::new)
+        );
+
+        clear();
+
+        Ui.filter(txtSearch, tblData);
+
+    } catch (java.sql.SQLException ex) {
+
+        Ui.warn(this,
+                "Lỗi tải tài khoản: " + ex.getMessage());
+
+        ex.printStackTrace();
     }
-    public void reload(){Ui.rows(tblData,COLS,data.accounts.values().stream().map(a->new Object[]{a.id,a.username,a.role,a.active?"Hoạt động":"Bị khóa"}).toArray(Object[][]::new));clear();Ui.filter(txtSearch,tblData);}
-    private void clear(){selected=-1;tblData.clearSelection();txtMa.setText("");txtTen.setText("");cboVaiTro.setSelectedIndex(0);cboTrangThai.setSelectedIndex(0);}
+}    private void clear(){selected=-1;tblData.clearSelection();txtMa.setText("");txtTen.setText("");cboVaiTro.setSelectedIndex(0);cboTrangThai.setSelectedIndex(0);}
     private void loadSelected(){AdminData.Account a=data.accounts.get(selected);if(a!=null){txtMa.setText(""+a.id);txtTen.setText(a.username);cboVaiTro.setSelectedItem(a.role);cboTrangThai.setSelectedIndex(a.active?0:1);}}
 
 

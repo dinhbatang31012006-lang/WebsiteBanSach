@@ -54,6 +54,21 @@ public class PnlDoanhThu extends javax.swing.JPanel implements Reloadable {
         BigDecimal average(){return orders==0?BigDecimal.ZERO:amount.divide(BigDecimal.valueOf(orders),0,RoundingMode.HALF_UP);}
     }
     public void reload(){
+        try {
+
+    SachDAO.load(data);
+
+    QuanLyDAO.load(data);
+
+} catch (java.sql.SQLException ex) {
+
+    Ui.warn(this,
+            "Lỗi tải dữ liệu doanh thu: " + ex.getMessage());
+
+    ex.printStackTrace();
+
+    return;
+}
         LocalDate from,to;
         try{
             from=txtFrom.getText().isBlank()?null:LocalDate.parse(txtFrom.getText().trim());

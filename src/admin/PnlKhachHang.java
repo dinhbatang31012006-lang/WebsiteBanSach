@@ -23,12 +23,153 @@ public class PnlKhachHang extends javax.swing.JPanel implements Reloadable {
     }
     private static final String[] COLS = new String[]{"Mã KH","Họ tên","Email","Điện thoại","Địa chỉ"};
 
-    private void setup(){txtMa.setEditable(false);
-        btnOrders.addActionListener(e->{if(!data.customers.containsKey(selected)){Ui.warn(this,"Chọn khách hàng.");return;}Ui.showRows(this,"Đơn hàng của khách hàng",new String[]{"Mã đơn","Ngày đặt","Tổng tiền (đ)","Trạng thái"},data.orders.values().stream().filter(o->o.customer==selected).map(o->new Object[]{o.id,o.date.toString(),o.total,o.status}).toArray(Object[][]::new));});
-        btnEdit.addActionListener(e->{AdminData.Customer c=data.customers.get(selected);if(c==null){Ui.warn(this,"Chọn khách hàng.");return;}try{String name=Ui.required(txtTen,"Họ tên");String email=txtEmail.getText().trim();if(!email.isEmpty()&&data.customers.values().stream().anyMatch(x->x.id!=c.id&&x.email.equalsIgnoreCase(email)))throw new IllegalArgumentException("Email bị trùng.");String birth=txtSinh.getText().trim();if(!birth.isEmpty())LocalDate.parse(birth);c.name=name;c.email=email;c.phone=txtSDT.getText();c.address=txtDiaChi.getText();c.birth=birth;c.gender=txtGioiTinh.getText();reload();}catch(Exception ex){Ui.warn(this,"Thông tin chưa hợp lệ: "+ex.getMessage());}});
+    private void setup() {
+
+    txtMa.setEditable(false);
+
+    // Xem đơn hàng của khách hàng
+    btnOrders.addActionListener(e -> {
+
+        if (!data.customers.containsKey(selected)) {
+
+            Ui.warn(this, "Hãy chọn khách hàng.");
+            return;
+        }
+
+        Ui.showRows(
+            this,
+            "Đơn hàng của khách hàng",
+            new String[]{
+                "Mã đơn",
+                "Ngày đặt",
+                "Tổng tiền (đ)",
+                "Trạng thái"
+            },
+
+            data.orders.values().stream()
+                .filter(o -> o.customer == selected)
+                .map(o -> new Object[]{
+                    o.id,
+                    o.date.toString(),
+                    o.total,
+                    o.status
+                })
+                .toArray(Object[][]::new)
+        );
+    });
+
+    // Sửa thông tin khách hàng
+    btnEdit.addActionListener(e -> {
+
+        if (!data.customers.containsKey(selected)) {
+
+            Ui.warn(this, "Hãy chọn khách hàng cần sửa.");
+            return;
+        }
+
+        try {
+
+            String ten = txtTen.getText().trim();
+            String email = txtEmail.getText().trim();
+            String sdt = txtSDT.getText().trim();
+            String diaChi = txtDiaChi.getText().trim();
+            String ngaySinh = txtSinh.getText().trim();
+            String gioiTinh = txtGioiTinh.getText().trim();
+
+            if (ten.isEmpty()) {
+
+                Ui.warn(this, "Họ tên không được để trống.");
+                return;
+            }
+
+            if (ten.length() > 100 ||
+                    email.length() > 100 ||
+                    sdt.length() > 15 ||
+                    diaChi.length() > 255 ||
+                    gioiTinh.length() > 10) {
+
+                Ui.warn(this, "Thông tin vượt quá độ dài cho phép.");
+                return;
+            }
+
+            if (!ngaySinh.isEmpty()) {
+                LocalDate.parse(ngaySinh);
+            }
+
+            QuanLyDAO.updateKhachHang(
+                    selected,
+                    ten,
+                    email,
+                    sdt,
+                    diaChi,
+                    ngaySinh,
+                    gioiTinh
+            );
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Cập nhật khách hàng thành công!"
+            );
+
+            reload();
+
+        } catch (java.time.format.DateTimeParseException ex) {
+
+            Ui.warn(this, "Ngày sinh phải có dạng yyyy-MM-dd.");
+
+        } catch (java.sql.SQLException ex) {
+
+            if (ex.getErrorCode() == 2627 ||
+                    ex.getErrorCode() == 2601) {
+
+                Ui.warn(this, "Email đã tồn tại hoặc bị trùng.");
+
+            } else {
+
+                Ui.warn(this, "Lỗi SQL: " + ex.getMessage());
+            }
+        }
+    });
+}
+@Override
+public void reload() {
+
+    try {
+
+        QuanLyDAO.load(data);
+
+        Ui.rows(tblData, COLS,
+            data.customers.values().stream()
+                .map(c -> new Object[]{
+                    c.id,
+                    c.name,
+                    c.email,
+                    c.phone,
+                    c.address
+                })
+                .toArray(Object[][]::new)
+        );
+
+        selected = -1;
+
+        txtMa.setText("");
+        txtTen.setText("");
+        txtEmail.setText("");
+        txtSDT.setText("");
+        txtDiaChi.setText("");
+        txtSinh.setText("");
+        txtGioiTinh.setText("");
+
+        Ui.filter(txtSearch, tblData);
+
+    } catch (java.sql.SQLException ex) {
+
+        Ui.warn(this,
+                "Lỗi tải khách hàng: " + ex.getMessage());
+
+        ex.printStackTrace();
     }
-    public void reload(){Ui.rows(tblData,COLS,data.customers.values().stream().map(c->new Object[]{c.id,c.name,c.email,c.phone,c.address}).toArray(Object[][]::new));selected=-1;for(JTextField f:new JTextField[]{txtMa,txtTen,txtEmail,txtSDT,txtDiaChi,txtSinh,txtGioiTinh})f.setText("");Ui.filter(txtSearch,tblData);}
-    private void loadSelected(){AdminData.Customer c=data.customers.get(selected);if(c!=null){txtMa.setText(""+c.id);txtTen.setText(c.name);txtEmail.setText(c.email);txtSDT.setText(c.phone);txtDiaChi.setText(c.address);txtSinh.setText(c.birth);txtGioiTinh.setText(c.gender);}}
+}    private void loadSelected(){AdminData.Customer c=data.customers.get(selected);if(c!=null){txtMa.setText(""+c.id);txtTen.setText(c.name);txtEmail.setText(c.email);txtSDT.setText(c.phone);txtDiaChi.setText(c.address);txtSinh.setText(c.birth);txtGioiTinh.setText(c.gender);}}
 
 
     @SuppressWarnings("unchecked")

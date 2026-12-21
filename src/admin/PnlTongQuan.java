@@ -40,6 +40,21 @@ public class PnlTongQuan extends javax.swing.JPanel implements Reloadable {
         Ui.showRows(this,"Chi tiết đơn hàng #"+id,new String[]{"Tên sách","Số lượng","Đơn giá (đ)","Thành tiền (đ)"},data.details(id));
     }
     public void reload(){
+        try {
+
+    SachDAO.load(data);
+
+    QuanLyDAO.load(data);
+
+} catch (java.sql.SQLException ex) {
+
+    Ui.warn(this,
+            "Lỗi tải dữ liệu tổng quan: " + ex.getMessage());
+
+    ex.printStackTrace();
+
+    return;
+}
         lblRevenue.setText(Ui.money(data.revenue(null,null))+" đ");
         lblBooks.setText(""+data.books.size());
         lblOrders.setText(""+data.orders.size());
