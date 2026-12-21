@@ -21,6 +21,9 @@ public class AdminFrame extends javax.swing.JFrame {
         pages.put("sach",new PnlSach(data));
         pages.put("theloai",new PnlTheLoai(data));
         pages.put("donhang",new PnlDonHang(data));
+        pages.put("khachhang",new PnlKhachHang(data));
+        pages.put("doanhthu",new PnlDoanhThu(data));
+        pages.put("taikhoan",new PnlTaiKhoan(data));
         pages.forEach((key,page)->pnlContent.add(page,key));
         menuButtons = new JButton[]{btnTongQuan,btnSach,btnTheLoai,btnDonHang,btnKhachHang,btnDoanhThu,btnTaiKhoan};
         for(int i=0;i<menuButtons.length;i++) Ui.navButton(menuButtons[i],i);
