@@ -43,6 +43,7 @@ public class AdminFrame extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+
         pnlMenu = new javax.swing.JPanel();
         pnlBrand = new javax.swing.JPanel();
         lblBrand = new javax.swing.JLabel();
@@ -63,152 +64,179 @@ public class AdminFrame extends javax.swing.JFrame {
         lblAdmin = new javax.swing.JLabel();
         pnlContent = new javax.swing.JPanel();
         lblPlaceholder = new javax.swing.JLabel();
-        this.setTitle("Quản trị cửa hàng sách");
-        this.setDefaultCloseOperation(3);
-        getContentPane().setLayout(new java.awt.BorderLayout(0, 0));
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Quản trị cửa hàng sách");
+
         pnlMenu.setBackground(new java.awt.Color(25, 42, 64));
         pnlMenu.setPreferredSize(new java.awt.Dimension(232, 0));
         pnlMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(22, 14, 18, 14));
         pnlMenu.setLayout(new java.awt.BorderLayout(0, 18));
+
         pnlBrand.setBackground(new java.awt.Color(25, 42, 64));
         pnlBrand.setLayout(new java.awt.GridLayout(2, 1, 0, 0));
+
         lblBrand.setText("BookStore");
-        lblBrand.setFont(new java.awt.Font("Segoe UI", 1, 23));
+        lblBrand.setFont(new java.awt.Font("Segoe UI", 1, 23)); // NOI18N
         lblBrand.setForeground(new java.awt.Color(255, 255, 255));
         pnlBrand.add(lblBrand);
+
         lblBrandSub.setText("Quản trị cửa hàng");
-        lblBrandSub.setFont(new java.awt.Font("Segoe UI", 0, 12));
         lblBrandSub.setForeground(new java.awt.Color(166, 187, 214));
         pnlBrand.add(lblBrandSub);
+
         pnlMenu.add(pnlBrand, java.awt.BorderLayout.NORTH);
-        pnlNav.setBackground(new java.awt.Color(25, 42, 64));
+
         pnlNavHolder.setBackground(new java.awt.Color(25, 42, 64));
         pnlNavHolder.setLayout(new java.awt.BorderLayout());
+
+        pnlNav.setBackground(new java.awt.Color(25, 42, 64));
         pnlNav.setLayout(new java.awt.GridLayout(7, 1, 0, 6));
+
         btnTongQuan.setText("Tổng quan");
-        btnTongQuan.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        btnTongQuan.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnTongQuan.setForeground(new java.awt.Color(255, 255, 255));
         btnTongQuan.setBackground(new java.awt.Color(25, 42, 64));
         btnTongQuan.setFocusPainted(false);
         btnTongQuan.setOpaque(true);
         btnTongQuan.setBorderPainted(false);
         btnTongQuan.setPreferredSize(new java.awt.Dimension(210, 48));
-        btnTongQuan.setHorizontalAlignment(2);
+        btnTongQuan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         pnlNav.add(btnTongQuan);
+
         btnSach.setText("Quản lý sách");
-        btnSach.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        btnSach.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnSach.setForeground(new java.awt.Color(255, 255, 255));
         btnSach.setBackground(new java.awt.Color(25, 42, 64));
         btnSach.setFocusPainted(false);
         btnSach.setOpaque(true);
         btnSach.setBorderPainted(false);
         btnSach.setPreferredSize(new java.awt.Dimension(210, 48));
-        btnSach.setHorizontalAlignment(2);
+        btnSach.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         pnlNav.add(btnSach);
+
         btnTheLoai.setText("Quản lý thể loại");
-        btnTheLoai.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        btnTheLoai.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnTheLoai.setForeground(new java.awt.Color(255, 255, 255));
         btnTheLoai.setBackground(new java.awt.Color(25, 42, 64));
         btnTheLoai.setFocusPainted(false);
         btnTheLoai.setOpaque(true);
         btnTheLoai.setBorderPainted(false);
         btnTheLoai.setPreferredSize(new java.awt.Dimension(210, 48));
-        btnTheLoai.setHorizontalAlignment(2);
+        btnTheLoai.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         pnlNav.add(btnTheLoai);
+
         btnDonHang.setText("Quản lý đơn hàng");
-        btnDonHang.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        btnDonHang.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnDonHang.setForeground(new java.awt.Color(255, 255, 255));
         btnDonHang.setBackground(new java.awt.Color(25, 42, 64));
         btnDonHang.setFocusPainted(false);
         btnDonHang.setOpaque(true);
         btnDonHang.setBorderPainted(false);
         btnDonHang.setPreferredSize(new java.awt.Dimension(210, 48));
-        btnDonHang.setHorizontalAlignment(2);
+        btnDonHang.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         pnlNav.add(btnDonHang);
+
         btnKhachHang.setText("Quản lý khách hàng");
-        btnKhachHang.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        btnKhachHang.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnKhachHang.setForeground(new java.awt.Color(255, 255, 255));
         btnKhachHang.setBackground(new java.awt.Color(25, 42, 64));
         btnKhachHang.setFocusPainted(false);
         btnKhachHang.setOpaque(true);
         btnKhachHang.setBorderPainted(false);
         btnKhachHang.setPreferredSize(new java.awt.Dimension(210, 48));
-        btnKhachHang.setHorizontalAlignment(2);
+        btnKhachHang.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         pnlNav.add(btnKhachHang);
+
         btnDoanhThu.setText("Thống kê doanh thu");
-        btnDoanhThu.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        btnDoanhThu.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnDoanhThu.setForeground(new java.awt.Color(255, 255, 255));
         btnDoanhThu.setBackground(new java.awt.Color(25, 42, 64));
         btnDoanhThu.setFocusPainted(false);
         btnDoanhThu.setOpaque(true);
         btnDoanhThu.setBorderPainted(false);
         btnDoanhThu.setPreferredSize(new java.awt.Dimension(210, 48));
-        btnDoanhThu.setHorizontalAlignment(2);
+        btnDoanhThu.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         pnlNav.add(btnDoanhThu);
+
         btnTaiKhoan.setText("Quản lý tài khoản");
-        btnTaiKhoan.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        btnTaiKhoan.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnTaiKhoan.setForeground(new java.awt.Color(255, 255, 255));
         btnTaiKhoan.setBackground(new java.awt.Color(25, 42, 64));
         btnTaiKhoan.setFocusPainted(false);
         btnTaiKhoan.setOpaque(true);
         btnTaiKhoan.setBorderPainted(false);
         btnTaiKhoan.setPreferredSize(new java.awt.Dimension(210, 48));
-        btnTaiKhoan.setHorizontalAlignment(2);
+        btnTaiKhoan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         pnlNav.add(btnTaiKhoan);
+
         pnlNavHolder.add(pnlNav, java.awt.BorderLayout.NORTH);
+
         pnlMenu.add(pnlNavHolder, java.awt.BorderLayout.CENTER);
-        lblMode.setText("Dữ liệu mẫu  •  Admin");
-        lblMode.setFont(new java.awt.Font("Segoe UI", 1, 11));
+
+        lblMode.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
         lblMode.setForeground(new java.awt.Color(166, 187, 214));
+        lblMode.setText("Admin");
         pnlMenu.add(lblMode, java.awt.BorderLayout.SOUTH);
+
         getContentPane().add(pnlMenu, java.awt.BorderLayout.WEST);
+
         pnlBody.setBackground(new java.awt.Color(245, 247, 250));
         pnlBody.setLayout(new java.awt.BorderLayout(0, 0));
+
         pnlHeader.setBackground(new java.awt.Color(255, 255, 255));
         pnlHeader.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 22, 15, 22));
         pnlHeader.setLayout(new java.awt.BorderLayout(8, 0));
+
         lblHeader.setText("Hệ thống bán sách");
-        lblHeader.setFont(new java.awt.Font("Segoe UI", 1, 22));
+        lblHeader.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         lblHeader.setForeground(new java.awt.Color(30, 46, 65));
         pnlHeader.add(lblHeader, java.awt.BorderLayout.WEST);
+
         lblAdmin.setText("Quản trị viên");
-        lblAdmin.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        lblAdmin.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblAdmin.setForeground(new java.awt.Color(96, 112, 130));
         pnlHeader.add(lblAdmin, java.awt.BorderLayout.EAST);
+
         pnlBody.add(pnlHeader, java.awt.BorderLayout.NORTH);
+
         pnlContent.setBackground(new java.awt.Color(245, 247, 250));
         pnlContent.setPreferredSize(new java.awt.Dimension(1040, 720));
         pnlContent.setLayout(new java.awt.BorderLayout(0, 0));
+
         lblPlaceholder.setText("Chọn chức năng bên trái");
-        lblPlaceholder.setFont(new java.awt.Font("Segoe UI", 1, 20));
+        lblPlaceholder.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lblPlaceholder.setForeground(new java.awt.Color(30, 46, 65));
         pnlContent.add(lblPlaceholder, java.awt.BorderLayout.CENTER);
+
         pnlBody.add(pnlContent, java.awt.BorderLayout.CENTER);
+
         getContentPane().add(pnlBody, java.awt.BorderLayout.CENTER);
+
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel pnlMenu;
-    private javax.swing.JPanel pnlBrand;
-    private javax.swing.JLabel lblBrand;
-    private javax.swing.JLabel lblBrandSub;
-    private javax.swing.JPanel pnlNavHolder;
-    private javax.swing.JPanel pnlNav;
-    private javax.swing.JButton btnTongQuan;
-    private javax.swing.JButton btnSach;
-    private javax.swing.JButton btnTheLoai;
+    private javax.swing.JButton btnDoanhThu;
     private javax.swing.JButton btnDonHang;
     private javax.swing.JButton btnKhachHang;
-    private javax.swing.JButton btnDoanhThu;
+    private javax.swing.JButton btnSach;
     private javax.swing.JButton btnTaiKhoan;
-    private javax.swing.JLabel lblMode;
-    private javax.swing.JPanel pnlBody;
-    private javax.swing.JPanel pnlHeader;
-    private javax.swing.JLabel lblHeader;
+    private javax.swing.JButton btnTheLoai;
+    private javax.swing.JButton btnTongQuan;
     private javax.swing.JLabel lblAdmin;
-    private javax.swing.JPanel pnlContent;
+    private javax.swing.JLabel lblBrand;
+    private javax.swing.JLabel lblBrandSub;
+    private javax.swing.JLabel lblHeader;
+    private javax.swing.JLabel lblMode;
     private javax.swing.JLabel lblPlaceholder;
+    private javax.swing.JPanel pnlBody;
+    private javax.swing.JPanel pnlBrand;
+    private javax.swing.JPanel pnlContent;
+    private javax.swing.JPanel pnlHeader;
+    private javax.swing.JPanel pnlMenu;
+    private javax.swing.JPanel pnlNav;
+    private javax.swing.JPanel pnlNavHolder;
     // End of variables declaration//GEN-END:variables
 }
