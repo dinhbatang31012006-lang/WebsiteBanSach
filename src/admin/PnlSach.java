@@ -19,10 +19,11 @@ public class PnlSach extends javax.swing.JPanel implements Reloadable {
         Ui.search(txtSearch,tblData);
         btnRefresh.addActionListener(e->reload());
         tblData.getSelectionModel().addListSelectionListener(e->{if(!e.getValueIsAdjusting()){if(tblData.getSelectedRow()>=0){selected=Ui.selectedId(tblData);loadSelected();}else selected=-1;}});
+        setupCover();
         setup();
         reload();
     }
-    private static final String[] COLS = new String[]{"Mã","Tên sách","Thể loại","Giá (đ)","Tồn","Trạng thái"};
+    private static final String[] COLS = new String[]{"Mã","Bìa","Tên sách","Thể loại","Giá (đ)","Tồn","Trạng thái"};
 
     private void setup() {
 
@@ -60,7 +61,6 @@ public class PnlSach extends javax.swing.JPanel implements Reloadable {
         }
     });
 }
-    
     @Override
 public void reload() {
 
@@ -87,7 +87,7 @@ public void reload() {
         Ui.rows(tblData, COLS,
                 data.books.values().stream()
                         .map(b -> new Object[]{
-                            b.id,
+                            b.id, "",
                             b.name,
                             data.categoryName(b.category),
                             b.price,
@@ -97,6 +97,8 @@ public void reload() {
                         .toArray(Object[][]::new)
         );
 
+        thumbnails.clear();
+        coverColumn();
         clear();
 
         Ui.filter(txtSearch, tblData);
@@ -111,12 +113,12 @@ public void reload() {
 }
     private void clear(){
         selected=-1;tblData.clearSelection();for(JTextField f:new JTextField[]{txtTen,txtISBN,txtTacGia,txtNam,txtGia,txtTon,txtHinh})f.setText("");
-        txtMoTa.setText("");cboTrangThai.setSelectedIndex(0);if(cboTheLoai.getItemCount()>0)cboTheLoai.setSelectedIndex(0);if(cboNXB.getItemCount()>0)cboNXB.setSelectedIndex(0);
+        showCover("");txtMoTa.setText("");cboTrangThai.setSelectedIndex(0);if(cboTheLoai.getItemCount()>0)cboTheLoai.setSelectedIndex(0);if(cboNXB.getItemCount()>0)cboNXB.setSelectedIndex(0);
     }
     private void loadSelected(){
         AdminData.Book b=data.books.get(selected);if(b==null)return;
         txtTen.setText(b.name);cboTheLoai.setSelectedItem(data.categoryName(b.category));cboNXB.setSelectedItem(data.publisherName(b.publisher));
-        txtISBN.setText(b.isbn);txtTacGia.setText(data.authorNames(b.id));txtNam.setText(b.year==0?"":String.valueOf(b.year));txtGia.setText(b.price.toPlainString());txtTon.setText(String.valueOf(b.stock));txtMoTa.setText(b.description);txtHinh.setText(b.image);cboTrangThai.setSelectedIndex(b.active?0:1);
+        txtISBN.setText(b.isbn);txtTacGia.setText(data.authorNames(b.id));txtNam.setText(b.year==0?"":String.valueOf(b.year));txtGia.setText(b.price.toPlainString());txtTon.setText(String.valueOf(b.stock));txtMoTa.setText(b.description);txtHinh.setText(b.image);showCover(b.image);cboTrangThai.setSelectedIndex(b.active?0:1);
     }
     private void save(boolean edit) {
 
@@ -238,7 +240,7 @@ public void reload() {
         );
 
         // Lưu vào SQL Server
-        SachDAO.save(book, authorIds, edit);
+        saveWithCover(book, authorIds, edit);
 
         if (edit) {
 
@@ -282,9 +284,161 @@ public void reload() {
     }
 }
 
+    // Ảnh mới chỉ được ghi khi người dùng lưu sách.
+    private java.awt.image.BufferedImage pending;
+    private final Map<String,ImageIcon> thumbnails = new LinkedHashMap<>();
+    private final Set<String> loading = new HashSet<>();
+    private int generation;
+
+    private static java.awt.image.BufferedImage readCover(String path) throws java.io.IOException {
+        if(path == null || path.isBlank()) return null;
+        java.io.File file = new java.io.File(path);
+        if(!file.isFile() || file.length()>16L*1024*1024) return null;
+        try(var in = javax.imageio.ImageIO.createImageInputStream(file)) {
+            if(in==null) return null;
+            var readers=javax.imageio.ImageIO.getImageReaders(in);
+            if(!readers.hasNext()) return null;
+            var reader=readers.next();
+            try {
+                reader.setInput(in);
+                int w=reader.getWidth(0), h=reader.getHeight(0);
+                var params=reader.getDefaultReadParam();
+                int step=Math.max(1,Math.max(w,h)/1400);
+                params.setSourceSubsampling(step,step,0,0);
+                return reader.read(0,params);
+            } finally { reader.dispose(); }
+        }
+    }
+
+    private static ImageIcon fit(java.awt.image.BufferedImage img,int w,int h) {
+        double ratio=Math.min((double)w/img.getWidth(),(double)h/img.getHeight());
+        int x=Math.max(1,(int)(img.getWidth()*ratio));
+        int y=Math.max(1,(int)(img.getHeight()*ratio));
+        var out=new java.awt.image.BufferedImage(x,y,java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g=out.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g.drawImage(img,0,0,x,y,null);
+        g.dispose();
+        return new ImageIcon(out);
+    }
+
+    private void preview(java.awt.image.BufferedImage img,String label) {
+        lblAnhBia.setIcon(img==null?null:fit(img,116,156));
+        lblAnhBia.setText(img==null?label:"");
+        btnXoaAnh.setEnabled(pending!=null || !txtHinh.getText().isBlank());
+        txtHinh.setToolTipText(txtHinh.getText());
+    }
+
+    private void showCover(String path) {
+        pending=null;
+        int token=++generation;
+        boolean empty=path==null || path.isBlank();
+        preview(null,empty?"Chưa có ảnh":"Đang tải…");
+        if(empty) return;
+        new SwingWorker<java.awt.image.BufferedImage,Void>() {
+            protected java.awt.image.BufferedImage doInBackground() throws Exception {
+                return readCover(path);
+            }
+            protected void done() {
+                if(token!=generation) return;
+                try { preview(get(),"Thiếu ảnh"); }
+                catch(Exception e) { preview(null,"Lỗi ảnh"); }
+            }
+        }.execute();
+    }
+
+    private void setupCover() {
+        txtHinh.setEditable(false);
+        spFields.getVerticalScrollBar().setUnitIncrement(22);
+        lblAnhBia.setOpaque(true);
+        lblAnhBia.setBackground(new Color(236,242,248));
+        lblAnhBia.setForeground(new Color(53,76,104));
+        btnChonAnh.setBackground(new Color(36,88,145));
+        btnChonAnh.setForeground(Color.WHITE);
+        btnChonAnh.setOpaque(true);
+        btnXoaAnh.setToolTipText("Bỏ liên kết khi lưu, giữ nguyên tệp ảnh");
+        btnXoaAnh.addActionListener(e->{
+            txtHinh.setText("");
+            showCover("");
+        });
+        btnChonAnh.addActionListener(e->{
+            JFileChooser fc=new JFileChooser();
+            fc.setDialogTitle("Chọn ảnh bìa sách");
+            fc.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
+                "Ảnh JPG, PNG, GIF","jpg","jpeg","png","gif"));
+            if(fc.showOpenDialog(this)!=JFileChooser.APPROVE_OPTION) return;
+            try {
+                var img=readCover(fc.getSelectedFile().getPath());
+                if(img==null) throw new java.io.IOException();
+                generation++;
+                pending=img;
+                txtHinh.setText("images/"+UUID.randomUUID()+".png");
+                preview(img,"");
+            } catch(Exception ex) { Ui.warn(this,"Hãy chọn ảnh JPG, PNG hoặc GIF hợp lệ, tối đa 16 MB."); }
+        });
+    }
+
+    private void saveWithCover(AdminData.Book book,Set<Integer> ids,boolean edit)
+            throws SQLException {
+        if(pending!=null) {
+            try {
+                var path=java.nio.file.Path.of(book.image);
+                java.nio.file.Files.createDirectories(path.getParent());
+                try(var out=java.nio.file.Files.newOutputStream(path,java.nio.file.StandardOpenOption.CREATE_NEW)){
+                    if(!javax.imageio.ImageIO.write(pending,"png",out)) throw new java.io.IOException();
+                }
+                pending=null;
+            } catch(java.io.IOException ex) {
+                throw new SQLException("Không ghi được ảnh. Hãy chọn lại ảnh và kiểm tra quyền ghi thư mục images.",ex);
+            }
+        }
+        SachDAO.save(book,ids,edit);
+    }
+
+    private void coverColumn() {
+        tblData.setRowHeight(78);
+        var column=tblData.getColumnModel().getColumn(1);
+        column.setMinWidth(60);
+        column.setMaxWidth(64);
+        column.setCellRenderer(new DefaultTableCellRenderer() {
+            public Component getTableCellRendererComponent(JTable t,Object value,boolean sel,
+                    boolean focus,int row,int col) {
+                super.getTableCellRendererComponent(t,"",sel,focus,row,col);
+                setHorizontalAlignment(CENTER);
+                int id=((Number)t.getModel().getValueAt(t.convertRowIndexToModel(row),0)).intValue();
+                var book=data.books.get(id);
+                String path=book==null?"":Objects.toString(book.image,"");
+                setIcon(thumbnails.get(path));
+                setText(getIcon()==null?"—":"");
+                if(!path.isBlank() && !thumbnails.containsKey(path) && loading.add(path)) {
+                    new SwingWorker<ImageIcon,Void>() {
+                        protected ImageIcon doInBackground() throws Exception {
+                            var img=readCover(path);
+                            return img==null?null:fit(img,48,68);
+                        }
+                        protected void done() {
+                            loading.remove(path);
+                            try { thumbnails.put(path,get()); }
+                            catch(Exception e) { thumbnails.put(path,null); }
+                            t.repaint();
+                        }
+                    }.execute();
+                }
+                return this;
+            }
+        });
+        ((TableRowSorter<?>)tblData.getRowSorter()).setSortable(1,false);
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        pnlCover = new javax.swing.JPanel();
+        lblAnhBia = new javax.swing.JLabel();
+        pnlCoverActions = new javax.swing.JPanel();
+        lblCoverTitle = new javax.swing.JLabel();
+        btnChonAnh = new javax.swing.JButton();
+        btnXoaAnh = new javax.swing.JButton();
         pnlHeading = new javax.swing.JPanel();
         pnlTitles = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
@@ -519,7 +673,23 @@ public void reload() {
         cboTrangThai.setModel(new javax.swing.DefaultComboBoxModel<String>(new String[]{"Đang bán", "Ngừng bán"}));
         rowTrangThai.add(cboTrangThai, java.awt.BorderLayout.CENTER);
         pnlFields.add(rowTrangThai);
-        pnlFieldsHolder.add(pnlFields, java.awt.BorderLayout.NORTH);
+        pnlFieldsHolder.add(pnlFields, java.awt.BorderLayout.CENTER);
+        pnlCover.setPreferredSize(new java.awt.Dimension(262, 168));
+        pnlCover.setLayout(new java.awt.BorderLayout(6,0));
+        pnlFieldsHolder.add(pnlCover, java.awt.BorderLayout.NORTH);
+        lblAnhBia.setText("Chưa có ảnh");
+        lblAnhBia.setHorizontalAlignment(0);
+        pnlCover.add(lblAnhBia, java.awt.BorderLayout.CENTER);
+        pnlCoverActions.setPreferredSize(new java.awt.Dimension(124, 168));
+        pnlCoverActions.setLayout(new java.awt.GridLayout(3,1,0,6));
+        pnlCover.add(pnlCoverActions, java.awt.BorderLayout.EAST);
+        lblCoverTitle.setText("Ảnh bìa");
+        lblCoverTitle.setHorizontalAlignment(0);
+        pnlCoverActions.add(lblCoverTitle);
+        btnChonAnh.setText("Chọn ảnh…");
+        pnlCoverActions.add(btnChonAnh);
+        btnXoaAnh.setText("Bỏ ảnh");
+        pnlCoverActions.add(btnXoaAnh);
         spFields.setViewportView(pnlFieldsHolder);
         pnlDetail.add(spFields, java.awt.BorderLayout.CENTER);
         pnlActions.setBackground(new java.awt.Color(255, 255, 255));
@@ -619,5 +789,11 @@ public void reload() {
     private javax.swing.JButton btnEdit;
     private javax.swing.JButton btnStop;
     private javax.swing.JButton btnClear;
+    private javax.swing.JPanel pnlCover;
+    private javax.swing.JLabel lblAnhBia;
+    private javax.swing.JPanel pnlCoverActions;
+    private javax.swing.JLabel lblCoverTitle;
+    private javax.swing.JButton btnChonAnh;
+    private javax.swing.JButton btnXoaAnh;
     // End of variables declaration//GEN-END:variables
 }
