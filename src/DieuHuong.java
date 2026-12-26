@@ -1,35 +1,95 @@
 import java.awt.Color;
-import java.io.*;
-import java.nio.charset.StandardCharsets;
+import java.math.RoundingMode;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.text.Normalizer;
 import java.util.*;
-import java.util.stream.*;
 
 final class DieuHuong {
     static final Color XANH = new Color(38,67,51), KEM = new Color(248,245,241);
     record Sach(int ma, String ten, String tacGia, String loai, String nxb, double gia, String diem, long daBan, String moTa) {}
+    record DuLieu(List<String> theLoai, List<Sach> sach) {}
+
     final List<Sach> sach;
-    final List<String> theLoai = new ArrayList<>();
+    final List<String> theLoai;
     private final Set<Integer> daThich = new HashSet<>();
     Runnable capNhatTrangChu = () -> {};
     final DanhSachSach danhSach;
-    DieuHuong() {
-        List<Sach> doc = new ArrayList<>();
-        try (var stream = DieuHuong.class.getResourceAsStream("/sach.tsv");
-             var rows = new BufferedReader(new InputStreamReader(Objects.requireNonNull(stream),StandardCharsets.UTF_8))) {
-            for (String row; (row=rows.readLine())!=null; ) {
-                String[] col=row.split("\\t",-1);
-                if (col.length==1) theLoai.add(col[0]);
-                else doc.add(new Sach(Integer.parseInt(col[0]),col[1],col[2],col[3],col[4],
-                        col[5].isBlank()?Double.NaN:Double.parseDouble(col[5]),col[6],Long.parseLong(col[7]),col[8]));
-            }
-        } catch(IOException ex) { throw new UncheckedIOException(ex); }
-        sach=doc.stream().sorted(Comparator.comparingLong(Sach::daBan).reversed().thenComparingInt(Sach::ma)).toList();
+
+    DieuHuong(DuLieu duLieu) {
+        theLoai = duLieu.theLoai();
+        sach = duLieu.sach().stream()
+                .sorted(Comparator.comparingLong(Sach::daBan).reversed().thenComparingInt(Sach::ma))
+                .toList();
         danhSach=new DanhSachSach(theLoai);
         danhSach.ketNoi(this);
         datLai();
     }
+
+    // Tính riêng số bán và điểm để sách nhiều tác giả, nhiều đánh giá không bị nhân số bán.
+    private static final String SACH = """
+            SELECT s.MaSach, s.TenSach, tl.TenTheLoai, COALESCE(n.TenNXB, N'') AS TenNXB,
+                   s.Gia, COALESCE(s.MoTa, N'') AS MoTa, dg.Diem, COALESCE(b.DaBan, 0) AS DaBan
+            FROM dbo.Sach AS s
+            JOIN dbo.TheLoai AS tl ON tl.MaTheLoai = s.MaTheLoai
+            LEFT JOIN dbo.NhaXuatBan AS n ON n.MaNXB = s.MaNXB
+            LEFT JOIN (
+                SELECT ct.MaSach, SUM(CAST(ct.SoLuong AS BIGINT)) AS DaBan
+                FROM dbo.ChiTietDonHang AS ct
+                JOIN dbo.DonHang AS dh ON dh.MaDonHang = ct.MaDonHang
+                WHERE dh.TrangThai = N'Hoan thanh'
+                GROUP BY ct.MaSach
+            ) AS b ON b.MaSach = s.MaSach
+            LEFT JOIN (
+                SELECT MaSach, AVG(CAST(SoSao AS DECIMAL(5,2))) AS Diem
+                FROM dbo.DanhGia GROUP BY MaSach
+            ) AS dg ON dg.MaSach = s.MaSach
+            ORDER BY s.MaSach
+            """;
+
+    // Chỉ đọc một lần khi mở trang, dùng chung kết quả cho cả hai form.
+    static DuLieu taiDuLieu() throws SQLException {
+        try (Connection con = ConnectDB.getConnection()) {
+            if (con == null) throw new SQLException("ConnectDB không trả về kết nối SQL Server.");
+            return docDuLieu(con);
+        }
+    }
+
+    private static DuLieu docDuLieu(Connection con) throws SQLException {
+        var theLoai = new ArrayList<String>();
+        var tacGia = new HashMap<Integer, String>();
+        var sach = new ArrayList<Sach>();
+        try (var st = con.createStatement()) {
+            st.setQueryTimeout(15);
+            try (var rs = st.executeQuery("SELECT TenTheLoai FROM dbo.TheLoai ORDER BY MaTheLoai")) {
+                while (rs.next()) theLoai.add(rs.getString("TenTheLoai"));
+            }
+            try (var rs = st.executeQuery("""
+                    SELECT stg.MaSach, tg.TenTacGia
+                    FROM dbo.Sach_TacGia AS stg
+                    JOIN dbo.TacGia AS tg ON tg.MaTacGia = stg.MaTacGia
+                    ORDER BY stg.MaSach, tg.MaTacGia
+                    """)) {
+                while (rs.next()) {
+                    tacGia.merge(rs.getInt("MaSach"), rs.getString("TenTacGia"), (a, b) -> a + ", " + b);
+                }
+            }
+            try (var rs = st.executeQuery(SACH)) {
+                while (rs.next()) {
+                    int ma = rs.getInt("MaSach");
+                    var diem = rs.getBigDecimal("Diem");
+                    String sao = diem == null ? "" : diem.setScale(1, RoundingMode.HALF_UP)
+                            .stripTrailingZeros().toPlainString() + "/5";
+                    sach.add(new Sach(ma, rs.getString("TenSach"), tacGia.getOrDefault(ma, ""),
+                            rs.getString("TenTheLoai"), rs.getString("TenNXB"), rs.getDouble("Gia"),
+                            sao, rs.getLong("DaBan"), rs.getString("MoTa")));
+                }
+            }
+        }
+        return new DuLieu(List.copyOf(theLoai), List.copyOf(sach));
+    }
+
     List<Sach> banChay(String loai) {
         return sach.stream().filter(s->s.daBan()>0 && (loai==null||loai.equals(s.loai()))).limit(30).toList();
     }
