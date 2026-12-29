@@ -25,7 +25,36 @@ public class PnlSach extends javax.swing.JPanel implements Reloadable {
     }
     private static final String[] COLS = new String[]{"Mã","Bìa","Tên sách","Thể loại","Giá (đ)","Tồn","Trạng thái"};
 
+    private void deleteSelectedBook() {
+        int id = selected;
+        AdminData.Book book = data.books.get(id);
+        if (book == null || tblData.getSelectedRow() < 0) {
+            Ui.warn(this, "Hãy chọn sách cần xóa.");
+            return;
+        }
+        Object[] options = {"Xóa vĩnh viễn", "Hủy"};
+        String message = "Xóa sách số " + id + " • " + book.name
+                + "\nThao tác này không thể hoàn tác. Tệp ảnh bìa vẫn được giữ.";
+        int choice = JOptionPane.showOptionDialog(this, message, "Xác nhận xóa sách",
+                JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, null, options, options[1]);
+        if (choice != 0) return;
+        try {
+            SachDAO.delete(id);
+        } catch (SQLException ex) {
+            Ui.warn(this, ex.getErrorCode() == 547
+                    ? "Sách đang có trong đơn hàng, giỏ hàng hoặc đánh giá. Hãy dùng Ngừng bán."
+                    : "Không thể xóa sách: " + ex.getMessage());
+            return;
+        }
+        clear();
+        reload();
+        JOptionPane.showMessageDialog(this, "Đã xóa sách số " + id + ".");
+    }
+
     private void setup() {
+        btnDelete.setBackground(new Color(180,40,57));
+        btnDelete.setForeground(Color.WHITE);
+        btnDelete.addActionListener(e -> deleteSelectedBook());
 
     btnAdd.addActionListener(e -> save(false));
 
@@ -488,6 +517,8 @@ public void reload() {
         rowTrangThai = new javax.swing.JPanel();
         lblTrangThai = new javax.swing.JLabel();
         cboTrangThai = new javax.swing.JComboBox <>();
+        pnlFooter = new javax.swing.JPanel();
+        btnDelete = new javax.swing.JButton();
         pnlActions = new javax.swing.JPanel();
         btnAdd = new javax.swing.JButton();
         btnEdit = new javax.swing.JButton();
@@ -730,7 +761,19 @@ public void reload() {
         btnClear.setBorderPainted(false);
         btnClear.setPreferredSize(new java.awt.Dimension(126, 36));
         pnlActions.add(btnClear);
-        pnlDetail.add(pnlActions, java.awt.BorderLayout.SOUTH);
+        pnlFooter.setBackground(java.awt.Color.WHITE);
+        pnlFooter.setLayout(new java.awt.BorderLayout(0,8));
+        pnlFooter.add(pnlActions, java.awt.BorderLayout.CENTER);
+        btnDelete.setText("Xóa sách");
+        btnDelete.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        btnDelete.setForeground(java.awt.Color.WHITE);
+        btnDelete.setBackground(new java.awt.Color(180,40,57));
+        btnDelete.setPreferredSize(new java.awt.Dimension(126,36));
+        btnDelete.setFocusPainted(false);
+        btnDelete.setOpaque(true);
+        btnDelete.setBorderPainted(false);
+        pnlFooter.add(btnDelete, java.awt.BorderLayout.SOUTH);
+        pnlDetail.add(pnlFooter, java.awt.BorderLayout.SOUTH);
         this.add(pnlDetail, java.awt.BorderLayout.EAST);
     }// </editor-fold>//GEN-END:initComponents
 
@@ -784,6 +827,8 @@ public void reload() {
     private javax.swing.JPanel rowTrangThai;
     private javax.swing.JLabel lblTrangThai;
     private javax.swing.JComboBox<String> cboTrangThai;
+    private javax.swing.JPanel pnlFooter;
+    private javax.swing.JButton btnDelete;
     private javax.swing.JPanel pnlActions;
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnEdit;

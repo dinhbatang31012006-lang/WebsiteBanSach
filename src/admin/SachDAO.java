@@ -4,260 +4,86 @@ import java.sql.*;
 import java.util.*;
 
 public class SachDAO {
-
-    // Xử lý dữ liệu NULL
-    static String text(ResultSet rs, String col)
-            throws SQLException {
-        return Objects.toString(rs.getString(col), "");
+    static String text(ResultSet r, String col) throws SQLException {
+        return Objects.toString(r.getString(col), "");
     }
-
-    // Đọc dữ liệu từ SQL Server
-    static void load(AdminData data) throws SQLException {
-
-        Map<Integer, AdminData.Category> categories = new LinkedHashMap<>();
-        Map<Integer, String> publishers = new LinkedHashMap<>();
-        Map<Integer, String> authors = new LinkedHashMap<>();
-        Map<Integer, AdminData.Book> books = new LinkedHashMap<>();
-        Map<Integer, Set<Integer>> bookAuthors = new LinkedHashMap<>();
-
-        try (Connection conn = ConnectDB.getConnection();
-             Statement st = conn.createStatement()) {
-
-            // Lấy danh sách thể loại
-            String sql = "SELECT * FROM TheLoai ORDER BY MaTheLoai";
-
-            try (ResultSet rs = st.executeQuery(sql)) {
-                while (rs.next()) {
-
-                    int id = rs.getInt("MaTheLoai");
-
-                    categories.put(id, new AdminData.Category(
-                            id,
-                            rs.getString("TenTheLoai"),
-                            text(rs, "MoTa")
-                    ));
-                }
+    static void load(AdminData d) throws SQLException {
+        AdminData temp = new AdminData();
+        temp.categories.clear(); temp.publishers.clear(); temp.authors.clear();
+        temp.books.clear(); temp.bookAuthors.clear();
+        try (Connection c = ConnectDB.getConnection(); Statement s = c.createStatement()) {
+            try (ResultSet r = s.executeQuery("SELECT * FROM TheLoai ORDER BY MaTheLoai")) {
+                while(r.next()) { int id=r.getInt("MaTheLoai"); temp.categories.put(id,new AdminData.Category(id,r.getString("TenTheLoai"),text(r,"MoTa"))); }
             }
-
-            // Lấy danh sách nhà xuất bản
-            sql = "SELECT MaNXB, TenNXB FROM NhaXuatBan ORDER BY MaNXB";
-
-            try (ResultSet rs = st.executeQuery(sql)) {
-                while (rs.next()) {
-                    publishers.put(
-                            rs.getInt("MaNXB"),
-                            rs.getString("TenNXB")
-                    );
-                }
+            try (ResultSet r=s.executeQuery("SELECT MaNXB,TenNXB FROM NhaXuatBan ORDER BY MaNXB")) {
+                while(r.next()) temp.publishers.put(r.getInt(1),r.getString(2));
             }
-
-            // Lấy danh sách tác giả
-            sql = "SELECT MaTacGia, TenTacGia FROM TacGia ORDER BY MaTacGia";
-
-            try (ResultSet rs = st.executeQuery(sql)) {
-                while (rs.next()) {
-                    authors.put(
-                            rs.getInt("MaTacGia"),
-                            rs.getString("TenTacGia")
-                    );
-                }
+            try (ResultSet r=s.executeQuery("SELECT MaTacGia,TenTacGia FROM TacGia ORDER BY MaTacGia")) {
+                while(r.next()) temp.authors.put(r.getInt(1),r.getString(2));
             }
-
-            // Lấy danh sách sách
-            sql = "SELECT * FROM Sach ORDER BY MaSach";
-
-            try (ResultSet rs = st.executeQuery(sql)) {
-                while (rs.next()) {
-
-                    int id = rs.getInt("MaSach");
-
-                    books.put(id, new AdminData.Book(
-                            id,
-                            rs.getString("TenSach"),
-                            rs.getInt("MaTheLoai"),
-                            rs.getInt("MaNXB"),
-                            text(rs, "ISBN"),
-                            rs.getInt("NamXuatBan"),
-                            rs.getBigDecimal("Gia"),
-                            rs.getInt("SoLuongTon"),
-                            text(rs, "MoTa"),
-                            text(rs, "HinhAnh"),
-                            rs.getBoolean("TrangThai")
-                    ));
-                }
+            try (ResultSet r=s.executeQuery("SELECT * FROM Sach ORDER BY MaSach")) {
+                while(r.next()) { int id=r.getInt("MaSach"); temp.books.put(id,new AdminData.Book(id,r.getString("TenSach"),r.getInt("MaTheLoai"),r.getInt("MaNXB"),text(r,"ISBN"),r.getInt("NamXuatBan"),r.getBigDecimal("Gia"),r.getInt("SoLuongTon"),text(r,"MoTa"),text(r,"HinhAnh"),r.getBoolean("TrangThai"))); }
             }
-
-            // Lấy liên kết sách và tác giả
-            sql = "SELECT MaSach, MaTacGia FROM Sach_TacGia";
-
-            try (ResultSet rs = st.executeQuery(sql)) {
-                while (rs.next()) {
-
-                    bookAuthors.computeIfAbsent(
-                            rs.getInt("MaSach"),
-                            k -> new LinkedHashSet<>()
-                    ).add(rs.getInt("MaTacGia"));
-                }
+            try (ResultSet r=s.executeQuery("SELECT MaSach,MaTacGia FROM Sach_TacGia")) {
+                while(r.next()) temp.bookAuthors.computeIfAbsent(r.getInt(1),k->new LinkedHashSet<>()).add(r.getInt(2));
             }
         }
-
-        data.categories.clear();
-        data.categories.putAll(categories);
-
-        data.publishers.clear();
-        data.publishers.putAll(publishers);
-
-        data.authors.clear();
-        data.authors.putAll(authors);
-
-        data.books.clear();
-        data.books.putAll(books);
-
-        data.bookAuthors.clear();
-        data.bookAuthors.putAll(bookAuthors);
+        d.categories.clear(); d.categories.putAll(temp.categories);
+        d.publishers.clear(); d.publishers.putAll(temp.publishers);
+        d.authors.clear(); d.authors.putAll(temp.authors);
+        d.books.clear(); d.books.putAll(temp.books);
+        d.bookAuthors.clear(); d.bookAuthors.putAll(temp.bookAuthors);
     }
-
-    // Thêm và sửa sách
-    static void save(AdminData.Book b,
-                     Set<Integer> authors,
-                     boolean edit) throws SQLException {
-
-        String sql;
-
-        if (edit) {
-
-            sql = "UPDATE Sach SET TenSach=?, MaTheLoai=?, "
-                    + "MaNXB=?, ISBN=?, NamXuatBan=?, Gia=?, "
-                    + "SoLuongTon=?, MoTa=?, HinhAnh=?, "
-                    + "TrangThai=? WHERE MaSach=?";
-
-        } else {
-
-            sql = "INSERT INTO Sach "
-                    + "(TenSach, MaTheLoai, MaNXB, ISBN, "
-                    + "NamXuatBan, Gia, SoLuongTon, MoTa, "
-                    + "HinhAnh, TrangThai) "
-                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        }
-
-        try (Connection conn = ConnectDB.getConnection()) {
-
-            conn.setAutoCommit(false);
-
+    static void save(AdminData.Book b, Set<Integer> authors, boolean edit) throws SQLException {
+        String sql=edit ? "UPDATE Sach SET TenSach=?,MaTheLoai=?,MaNXB=?,ISBN=?,NamXuatBan=?,Gia=?,SoLuongTon=?,MoTa=?,HinhAnh=?,TrangThai=? WHERE MaSach=?" : "INSERT INTO Sach(TenSach,MaTheLoai,MaNXB,ISBN,NamXuatBan,Gia,SoLuongTon,MoTa,HinhAnh,TrangThai) VALUES(?,?,?,?,?,?,?,?,?,?)";
+        try(Connection c=ConnectDB.getConnection()) {
+            c.setAutoCommit(false);
             try {
-
-                int id = b.id;
-
-                try (PreparedStatement ps = conn.prepareStatement(
-                        sql, Statement.RETURN_GENERATED_KEYS)) {
-
-                    ps.setNString(1, b.name);
-                    ps.setInt(2, b.category);
-
-                    if (b.publisher == 0) {
-                        ps.setNull(3, Types.INTEGER);
-                    } else {
-                        ps.setInt(3, b.publisher);
-                    }
-
-                    if (b.isbn.isBlank()) {
-                        ps.setNull(4, Types.VARCHAR);
-                    } else {
-                        ps.setString(4, b.isbn);
-                    }
-
-                    if (b.year == 0) {
-                        ps.setNull(5, Types.INTEGER);
-                    } else {
-                        ps.setInt(5, b.year);
-                    }
-
-                    ps.setBigDecimal(6, b.price);
-                    ps.setInt(7, b.stock);
-                    ps.setNString(8, b.description);
-                    ps.setNString(9, b.image);
-                    ps.setBoolean(10, b.active);
-
-                    if (edit) {
-                        ps.setInt(11, id);
-                    }
-
-                    if (ps.executeUpdate() != 1) {
-                        throw new SQLException("Không lưu được sách.");
-                    }
-
-                    if (!edit) {
-
-                        try (ResultSet rs = ps.getGeneratedKeys()) {
-
-                            if (rs.next()) {
-                                id = rs.getInt(1);
-                            } else {
-                                throw new SQLException(
-                                        "Không lấy được mã sách."
-                                );
-                            }
-                        }
-                    }
+                int id=b.id;
+                try(PreparedStatement p=c.prepareStatement(sql,Statement.RETURN_GENERATED_KEYS)) {
+                    p.setNString(1,b.name); p.setInt(2,b.category);
+                    if(b.publisher==0)p.setNull(3,Types.INTEGER);else p.setInt(3,b.publisher);
+                    if(b.isbn.isBlank())p.setNull(4,Types.VARCHAR);else p.setString(4,b.isbn);
+                    if(b.year==0)p.setNull(5,Types.INTEGER);else p.setInt(5,b.year);
+                    p.setBigDecimal(6,b.price);p.setInt(7,b.stock);p.setNString(8,b.description);p.setNString(9,b.image);p.setBoolean(10,b.active);
+                    if(edit)p.setInt(11,id);
+                    if(p.executeUpdate()!=1)throw new SQLException("Không tìm thấy sách cần lưu.");
+                    if(!edit)try(ResultSet r=p.getGeneratedKeys()){if(!r.next())throw new SQLException("Không lấy được mã sách.");id=r.getInt(1);}
                 }
-
-                // Xóa liên kết tác giả cũ khi sửa
-                if (edit) {
-
-                    String deleteSQL =
-                            "DELETE FROM Sach_TacGia WHERE MaSach=?";
-
-                    try (PreparedStatement ps =
-                            conn.prepareStatement(deleteSQL)) {
-
-                        ps.setInt(1, id);
-                        ps.executeUpdate();
-                    }
+                try(PreparedStatement p=c.prepareStatement("DELETE FROM Sach_TacGia WHERE MaSach=?")){p.setInt(1,id);p.executeUpdate();}
+                try(PreparedStatement p=c.prepareStatement("INSERT INTO Sach_TacGia(MaSach,MaTacGia) VALUES(?,?)")){
+                    for(int a:authors){p.setInt(1,id);p.setInt(2,a);p.addBatch();}p.executeBatch();
                 }
-
-                // Thêm liên kết tác giả
-                String insertSQL =
-                        "INSERT INTO Sach_TacGia "
-                        + "(MaSach, MaTacGia) VALUES (?, ?)";
-
-                try (PreparedStatement ps =
-                        conn.prepareStatement(insertSQL)) {
-
-                    for (int author : authors) {
-
-                        ps.setInt(1, id);
-                        ps.setInt(2, author);
-                        ps.addBatch();
-                    }
-
-                    if (!authors.isEmpty()) {
-                        ps.executeBatch();
-                    }
-                }
-
-                conn.commit();
-
-            } catch (SQLException | RuntimeException ex) {
-
-                conn.rollback();
-                throw ex;
-            }
+                c.commit();
+            }catch(SQLException | RuntimeException e){c.rollback();throw e;}
+        }
+    }
+    static void stop(int id) throws SQLException {
+        try(Connection c=ConnectDB.getConnection();PreparedStatement p=c.prepareStatement("UPDATE Sach SET TrangThai=0 WHERE MaSach=?")){
+            p.setInt(1,id);if(p.executeUpdate()!=1)throw new SQLException("Không tìm thấy sách.");
         }
     }
 
-    // Ngừng bán sách
-    static void stop(int id) throws SQLException {
-
-        String sql = "UPDATE Sach SET TrangThai = 0 "
-                + "WHERE MaSach = ?";
-
-        try (Connection conn = ConnectDB.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setInt(1, id);
-
-            if (ps.executeUpdate() != 1) {
-                throw new SQLException("Không tìm thấy sách.");
+    // Các khóa ngoại của WebsiteBanSach chặn xóa nếu sách còn được tham chiếu.
+    public static void delete(int id) throws SQLException {
+        try (Connection c = ConnectDB.getConnection()) {
+            c.setAutoCommit(false);
+            try {
+                try (PreparedStatement link = c.prepareStatement(
+                        "DELETE FROM Sach_TacGia WHERE MaSach = ?")) {
+                    link.setInt(1, id);
+                    link.executeUpdate();
+                }
+                try (PreparedStatement book = c.prepareStatement(
+                        "DELETE FROM Sach WHERE MaSach = ?")) {
+                    book.setInt(1, id);
+                    if (book.executeUpdate() != 1)
+                        throw new SQLException("Sách không còn tồn tại. Hãy làm mới danh sách.");
+                }
+                c.commit();
+            } catch (SQLException | RuntimeException ex) {
+                try { c.rollback(); } catch (SQLException rollback) { ex.addSuppressed(rollback); }
+                throw ex;
             }
         }
     }
