@@ -41,11 +41,11 @@ public class SachDAO {
             try {
                 int id=b.id;
                 try(PreparedStatement p=c.prepareStatement(sql,Statement.RETURN_GENERATED_KEYS)) {
-                    p.setNString(1,b.name); p.setInt(2,b.category);
+                    p.setString(1,b.name); p.setInt(2,b.category);
                     if(b.publisher==0)p.setNull(3,Types.INTEGER);else p.setInt(3,b.publisher);
                     if(b.isbn.isBlank())p.setNull(4,Types.VARCHAR);else p.setString(4,b.isbn);
                     if(b.year==0)p.setNull(5,Types.INTEGER);else p.setInt(5,b.year);
-                    p.setBigDecimal(6,b.price);p.setInt(7,b.stock);p.setNString(8,b.description);p.setNString(9,b.image);p.setBoolean(10,b.active);
+                    p.setBigDecimal(6,b.price);p.setInt(7,b.stock);p.setString(8,b.description);p.setString(9,b.image);p.setBoolean(10,b.active);
                     if(edit)p.setInt(11,id);
                     if(p.executeUpdate()!=1)throw new SQLException("Không tìm thấy sách cần lưu.");
                     if(!edit)try(ResultSet r=p.getGeneratedKeys()){if(!r.next())throw new SQLException("Không lấy được mã sách.");id=r.getInt(1);}

@@ -54,7 +54,7 @@ private void setup() {
 
             } catch (SQLException ex) {
 
-                if (ex.getErrorCode() == 547) {
+                if (ex.getErrorCode() == 1451) {
 
                     Ui.warn(this,
                         "Không thể xóa thể loại đang có sách.");
@@ -162,8 +162,7 @@ private void save(boolean edit) {
 
     } catch (SQLException ex) {
 
-        if (ex.getErrorCode() == 2627
-                || ex.getErrorCode() == 2601) {
+        if (ex.getErrorCode() == 1062) {
 
             Ui.warn(this, "Tên thể loại đã tồn tại.");
 

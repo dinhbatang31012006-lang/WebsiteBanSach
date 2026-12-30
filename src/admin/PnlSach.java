@@ -41,7 +41,7 @@ public class PnlSach extends javax.swing.JPanel implements Reloadable {
         try {
             SachDAO.delete(id);
         } catch (SQLException ex) {
-            Ui.warn(this, ex.getErrorCode() == 547
+            Ui.warn(this, ex.getErrorCode() == 1451
                     ? "Sách đang có trong đơn hàng, giỏ hàng hoặc đánh giá. Hãy dùng Ngừng bán."
                     : "Không thể xóa sách: " + ex.getMessage());
             return;
@@ -299,8 +299,7 @@ public void reload() {
 
     } catch (SQLException ex) {
 
-        if (ex.getErrorCode() == 2627
-                || ex.getErrorCode() == 2601) {
+        if (ex.getErrorCode() == 1062) {
 
             Ui.warn(this, "ISBN bị trùng. Hãy nhập ISBN khác.");
 

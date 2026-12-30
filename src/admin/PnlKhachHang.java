@@ -119,8 +119,7 @@ public class PnlKhachHang extends javax.swing.JPanel implements Reloadable {
 
         } catch (java.sql.SQLException ex) {
 
-            if (ex.getErrorCode() == 2627 ||
-                    ex.getErrorCode() == 2601) {
+            if (ex.getErrorCode() == 1062) {
 
                 Ui.warn(this, "Email đã tồn tại hoặc bị trùng.");
 

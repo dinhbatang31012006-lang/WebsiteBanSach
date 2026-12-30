@@ -48,8 +48,8 @@ public class TheLoaiDAO {
         try (Connection conn = ConnectDB.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setNString(1, ten);
-            ps.setNString(2, mota);
+            ps.setString(1, ten);
+            ps.setString(2, mota);
 
             ps.executeUpdate();
         }
@@ -66,8 +66,8 @@ public class TheLoaiDAO {
         try (Connection conn = ConnectDB.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setNString(1, ten);
-            ps.setNString(2, mota);
+            ps.setString(1, ten);
+            ps.setString(2, mota);
             ps.setInt(3, ma);
 
             ps.executeUpdate();

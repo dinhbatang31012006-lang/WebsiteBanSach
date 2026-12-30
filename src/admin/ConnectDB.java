@@ -1,4 +1,3 @@
-
 package admin;
 
 import java.sql.Connection;
@@ -7,33 +6,62 @@ import java.sql.SQLException;
 
 public class ConnectDB {
 
+    // Đường dẫn kết nối MySQL
     private static final String URL =
-        "jdbc:sqlserver://localhost:1433;"
-        + "databaseName=WebsiteBanSach;"
-        + "encrypt=true;"
-        + "trustServerCertificate=true;";
+            "jdbc:mysql://127.0.0.1:3306/WebsiteBanSach"
+            + "?characterEncoding=UTF-8"
+            + "&sslMode=REQUIRED"
+            + "&connectTimeout=5000";
 
-    private static final String USER = "sa";
+    // Tên tài khoản MySQL
+    private static final String USER = "bookapp";
 
-    private static final String PASSWORD = "123456";
+    // Mật khẩu lấy từ biến môi trường
+    private static final String PASSWORD =
+            System.getenv("BOOK_DB_PASSWORD");
 
-    public static Connection getConnection() throws SQLException {
+    // Hàm kết nối
+    public static Connection getConnection()
+            throws SQLException {
+
         return DriverManager.getConnection(
-            URL, USER, PASSWORD
+                URL, USER, PASSWORD
         );
     }
 
+    // Hàm kiểm tra kết nối
     public static void main(String[] args) {
 
-        try (Connection conn = getConnection()) {
+        try {
 
-            System.out.println("Ket noi SQL Server thanh cong!");
+            Class.forName("com.mysql.cj.jdbc.Driver");
 
-        } catch (SQLException e) {
+            System.out.println("Đã nhận MySQL JDBC Driver!");
 
-            System.out.println("Ket noi that bai!");
-            e.printStackTrace();
+            try (Connection conn = getConnection()) {
 
+                System.out.println(
+                        "Kết nối MySQL thành công!"
+                );
+
+                System.out.println(
+                        "Tên CSDL: " + conn.getCatalog()
+                );
+            }
+
+        } catch (ClassNotFoundException ex) {
+
+            System.out.println(
+                    "Chưa thêm thư viện MySQL JDBC!"
+            );
+
+            ex.printStackTrace();
+
+        } catch (SQLException ex) {
+
+            System.out.println("Kết nối thất bại!");
+
+            ex.printStackTrace();
         }
     }
 }

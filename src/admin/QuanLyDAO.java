@@ -185,16 +185,16 @@ public class QuanLyDAO {
         try (Connection conn = ConnectDB.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setNString(1, ten);
+            ps.setString(1, ten);
 
             if (email.isBlank()) {
-                ps.setNull(2, Types.NVARCHAR);
+                ps.setNull(2, Types.VARCHAR);
             } else {
-                ps.setNString(2, email);
+                ps.setString(2, email);
             }
 
             ps.setString(3, sdt);
-            ps.setNString(4, diaChi);
+            ps.setString(4, diaChi);
 
             if (ngaySinh.isBlank()) {
                 ps.setNull(5, Types.DATE);
@@ -202,7 +202,7 @@ public class QuanLyDAO {
                 ps.setDate(5, java.sql.Date.valueOf(ngaySinh));
             }
 
-            ps.setNString(6, gioiTinh);
+            ps.setString(6, gioiTinh);
             ps.setInt(7, ma);
 
             if (ps.executeUpdate() != 1) {
@@ -222,7 +222,7 @@ public class QuanLyDAO {
         String sql = "UPDATE TaiKhoan "
                 + "SET TrangThai = ? "
                 + "WHERE MaTaiKhoan = ? "
-                + "AND VaiTro = N'KhachHang'";
+                + "AND VaiTro = 'KhachHang'";
 
         try (Connection conn = ConnectDB.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -251,7 +251,7 @@ public class QuanLyDAO {
         try (Connection conn = ConnectDB.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setNString(1, trangThaiSQL(trangThai));
+            ps.setString(1, trangThaiSQL(trangThai));
             ps.setInt(2, ma);
 
             if (ps.executeUpdate() != 1) {
