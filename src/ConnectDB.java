@@ -7,37 +7,28 @@
  *
  * @author PC
  */
-
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConnectDB {
 
-    private static final String URL =
-        "jdbc:sqlserver://LAPTOP-J7:1433;"
-        + "databaseName=WebsiteBanSach;"
-        + "encrypt=true;"
-        + "trustServerCertificate=true;";
+    public static Connection getConnection()
+            throws SQLException {
 
-    private static final String USER = "sa";
-    private static final String PASSWORD = "123456";
+        String url = "jdbc:mysql://127.0.0.1:3306/WebsiteBanSach";
+        String user = "root";
+        String password = "Hoanganh@2k6";
 
-    public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        return DriverManager.getConnection(
+                url, user, password);
     }
 
     public static void main(String[] args) {
         try (Connection conn = getConnection()) {
-
-            System.out.println("Kết nối database thành công!");
-
+            System.out.println("Ket noi thanh cong!");
         } catch (SQLException e) {
-
-            System.out.println("Kết nối database thất bại!");
-            e.printStackTrace();
-
+            System.out.println("Loi: " + e.getMessage());
         }
     }
 }
