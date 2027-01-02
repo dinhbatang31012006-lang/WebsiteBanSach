@@ -9,11 +9,81 @@
  */
 public class ThongTin extends javax.swing.JPanel {
 
-    /**
-     * Creates new form ThongTin
-     */
+    private javax.swing.JPanel dangHien;
+    private final Lichsumuahang pnLichSu = new Lichsumuahang();
+
     public ThongTin() {
         initComponents();
+
+        dangHien = jPanel3;
+        pnLichSu.setPreferredSize(jPanel3.getPreferredSize());
+        jButton3.addActionListener(e -> doiNoiDung(pnLichSu)); // Lịch sử mua hàng
+        jButton2.addActionListener(e -> doiNoiDung(jPanel3));  // Thông tin cá nhân
+
+        goiY(jTextField2);
+        goiY(jTextField3);
+        goiY(jTextField4);
+        goiY(jTextField6);
+        goiY(jTextField7);
+        goiY(jTextField8);
+
+        jTextField1.setEditable(false);
+        jTextField1.setFocusable(false);
+        jButton5.addActionListener(e -> dangXuat());
+        setPreferredSize(null); // để cửa sổ đủ cao, không che nút Đăng xuất
+    }
+     private void dangXuat() {
+        int chon = javax.swing.JOptionPane.showConfirmDialog(this,
+                "Bạn có chắc muốn đăng xuất?", "Đăng xuất",
+                javax.swing.JOptionPane.YES_NO_OPTION);
+
+        if (chon == javax.swing.JOptionPane.YES_OPTION) {
+            javax.swing.JFrame frame = (javax.swing.JFrame) javax.swing.SwingUtilities.getWindowAncestor(this);
+            frame.setContentPane(new DangNhap());
+            frame.setTitle("Đăng nhập");
+            frame.pack();
+            frame.setLocationRelativeTo(null);
+        }
+    }
+    private void doiNoiDung(javax.swing.JPanel moi) {
+        if (moi == dangHien) return;
+        javax.swing.GroupLayout layout = (javax.swing.GroupLayout) getLayout();
+        layout.replace(dangHien, moi);
+        dangHien = moi;
+        revalidate();
+        repaint();
+    }
+
+    private void goiY(javax.swing.JTextField o) {
+        String chuMo = o.getText();
+        o.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (o.getText().equals(chuMo)) {
+                    o.setText("");
+                    o.setForeground(java.awt.Color.BLACK);
+                }
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (o.getText().isEmpty()) {
+                    o.setText(chuMo);
+                    o.setForeground(new java.awt.Color(153, 153, 153));
+                }
+            }
+        });
+    }
+
+    public static void main(String[] args) {
+        java.awt.EventQueue.invokeLater(() -> {
+            javax.swing.JFrame frame = new javax.swing.JFrame("Thông tin");
+            frame.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
+            frame.setContentPane(new ThongTin());
+            frame.pack();
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
+        });
     }
 
     /**
@@ -124,25 +194,27 @@ public class ThongTin extends javax.swing.JPanel {
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jButton3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 48, Short.MAX_VALUE))
             .addComponent(jButton2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(49, 49, 49)
-                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(49, 49, 49)
+                        .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(42, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(11, 11, 11)
+                .addGap(17, 17, 17)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(12, 12, 12)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 410, Short.MAX_VALUE)
                 .addComponent(jButton5)
                 .addGap(25, 25, 25))
         );
