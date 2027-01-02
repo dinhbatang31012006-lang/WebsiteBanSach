@@ -1,4 +1,4 @@
-package admin;
+import java.sql.SQLException;
 import javax.swing.*;
 import java.awt.*;
 import java.util.*;
@@ -6,12 +6,12 @@ import java.time.*;
 import java.math.*;
 import javax.swing.table.*;
 
-public class PnlTaiKhoan extends javax.swing.JPanel implements Reloadable {
+public class PnlTheLoai extends javax.swing.JPanel implements Reloadable {
 
     private final AdminData data;
     private int selected=-1;
-    public PnlTaiKhoan() {this(new AdminData());}
-    public PnlTaiKhoan(AdminData data) {
+    public PnlTheLoai() {this(new AdminData());}
+    public PnlTheLoai(AdminData data) {
         this.data=data;
         initComponents(); Ui.stylePage(this);
         Ui.table(tblData);
@@ -21,99 +21,158 @@ public class PnlTaiKhoan extends javax.swing.JPanel implements Reloadable {
         setup();
         reload();
     }
-    private static final String[] COLS = new String[]{"Mã TK","Tên đăng nhập","Vai trò","Trạng thái"};
+    private static final String[] COLS = new String[]{"Mã","Tên thể loại","Mô tả","Số sách"};
 
-    private void setup() {
+    
+private void setup() {
 
-    txtMa.setEditable(false);
-    txtTen.setEditable(false);
+    btnAdd.addActionListener(e -> save(false));
 
-    // Giữ nguyên vai trò hiện tại
-    cboVaiTro.setEnabled(false);
+    btnEdit.addActionListener(e -> save(true));
 
     btnClear.addActionListener(e -> clear());
 
-    btnUpdate.addActionListener(e -> {
+    btnDelete.addActionListener(e -> {
 
-        AdminData.Account account =
-                data.accounts.get(selected);
-
-        if (account == null) {
-
-            Ui.warn(this, "Hãy chọn tài khoản.");
+        if (selected == -1) {
+            Ui.warn(this, "Hãy chọn thể loại.");
             return;
         }
 
-        if (account.role.equals("Admin")) {
+        if (Ui.confirm(this, "Bạn có muốn xóa thể loại này?")) {
 
-            Ui.warn(this, "Không được khóa tài khoản Admin.");
-            return;
-        }
+            try {
 
-        boolean trangThai =
-                cboTrangThai.getSelectedIndex() == 0;
+                TheLoaiDAO.delete(selected);
 
-        if (!Ui.confirm(this,
-                "Bạn có muốn cập nhật tài khoản này?")) {
+                JOptionPane.showMessageDialog(
+                    this, "Xóa thể loại thành công!"
+                );
 
-            return;
-        }
+                reload();
 
-        try {
+            } catch (SQLException ex) {
 
-            QuanLyDAO.updateTaiKhoan(
-                    selected,
-                    trangThai
-            );
+                if (ex.getErrorCode() == 1451) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Cập nhật tài khoản thành công!"
-            );
+                    Ui.warn(this,
+                        "Không thể xóa thể loại đang có sách.");
 
-            reload();
+                } else {
 
-        } catch (java.sql.SQLException ex) {
+                    Ui.warn(this, ex.getMessage());
 
-            Ui.warn(this, "Lỗi SQL: " + ex.getMessage());
-
-            ex.printStackTrace();
+                }
+            }
         }
     });
 }
+
+    
 @Override
 public void reload() {
 
     try {
 
-        QuanLyDAO.load(data);
+        Object[][] rows = TheLoaiDAO.getAll();
 
-        Ui.rows(tblData, COLS,
-            data.accounts.values().stream()
-                .map(a -> new Object[]{
-                    a.id,
-                    a.username,
-                    a.role,
-                    a.active
-                        ? "Hoạt động"
-                        : "Bị khóa"
-                })
-                .toArray(Object[][]::new)
-        );
+        data.categories.clear();
+
+        for (Object[] row : rows) {
+
+            int id = ((Number) row[0]).intValue();
+
+            String name = (String) row[1];
+
+            String description = (String) row[2];
+
+            data.categories.put(id,
+                new AdminData.Category(
+                    id, name, description
+                )
+            );
+        }
+
+        Ui.rows(tblData, COLS, rows);
 
         clear();
 
         Ui.filter(txtSearch, tblData);
 
-    } catch (java.sql.SQLException ex) {
+    } catch (SQLException ex) {
 
         Ui.warn(this,
-                "Lỗi tải tài khoản: " + ex.getMessage());
+            "Lỗi tải dữ liệu: " + ex.getMessage());
 
-        ex.printStackTrace();
     }
-}    private void clear(){selected=-1;tblData.clearSelection();txtMa.setText("");txtTen.setText("");cboVaiTro.setSelectedIndex(0);cboTrangThai.setSelectedIndex(0);}
-    private void loadSelected(){AdminData.Account a=data.accounts.get(selected);if(a!=null){txtMa.setText(""+a.id);txtTen.setText(a.username);cboVaiTro.setSelectedItem(a.role);cboTrangThai.setSelectedIndex(a.active?0:1);}}
+}
+
+    private void clear(){selected=-1;tblData.clearSelection();txtTen.setText("");txtMoTa.setText("");}
+    private void loadSelected(){AdminData.Category c=data.categories.get(selected);if(c!=null){txtTen.setText(c.name);txtMoTa.setText(c.description);}}
+    
+private void save(boolean edit) {
+
+    try {
+
+        if (edit && selected == -1) {
+
+            Ui.warn(this, "Hãy chọn thể loại cần sửa.");
+
+            return;
+        }
+
+        String ten = txtTen.getText().trim();
+
+        String mota = txtMoTa.getText().trim();
+
+        if (ten.isEmpty()) {
+
+            Ui.warn(this, "Tên thể loại không được để trống.");
+
+            return;
+        }
+
+        if (ten.length() > 100 || mota.length() > 500) {
+
+            Ui.warn(this, "Tên hoặc mô tả quá dài.");
+
+            return;
+        }
+
+        if (edit) {
+
+            TheLoaiDAO.update(selected, ten, mota);
+
+            JOptionPane.showMessageDialog(
+                this, "Cập nhật thể loại thành công!"
+            );
+
+        } else {
+
+            TheLoaiDAO.insert(ten, mota);
+
+            JOptionPane.showMessageDialog(
+                this, "Thêm thể loại thành công!"
+            );
+
+        }
+
+        reload();
+
+    } catch (SQLException ex) {
+
+        if (ex.getErrorCode() == 1062) {
+
+            Ui.warn(this, "Tên thể loại đã tồn tại.");
+
+        } else {
+
+            Ui.warn(this, "Lỗi: " + ex.getMessage());
+
+        }
+    }
+}
+
 
 
     @SuppressWarnings("unchecked")
@@ -134,20 +193,17 @@ public void reload() {
         spFields = new javax.swing.JScrollPane();
         pnlFieldsHolder = new javax.swing.JPanel();
         pnlFields = new javax.swing.JPanel();
-        rowMa = new javax.swing.JPanel();
-        lblMa = new javax.swing.JLabel();
-        txtMa = new javax.swing.JTextField();
         rowTen = new javax.swing.JPanel();
         lblTen = new javax.swing.JLabel();
         txtTen = new javax.swing.JTextField();
-        rowVaiTro = new javax.swing.JPanel();
-        lblVaiTro = new javax.swing.JLabel();
-        cboVaiTro = new javax.swing.JComboBox <>();
-        rowTrangThai = new javax.swing.JPanel();
-        lblTrangThai = new javax.swing.JLabel();
-        cboTrangThai = new javax.swing.JComboBox <>();
+        rowMoTa = new javax.swing.JPanel();
+        lblMoTa = new javax.swing.JLabel();
+        spDesc = new javax.swing.JScrollPane();
+        txtMoTa = new javax.swing.JTextArea();
         pnlActions = new javax.swing.JPanel();
-        btnUpdate = new javax.swing.JButton();
+        btnAdd = new javax.swing.JButton();
+        btnEdit = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
         this.setBackground(new java.awt.Color(245, 247, 250));
         this.setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 18, 18, 18));
@@ -156,11 +212,11 @@ public void reload() {
         pnlHeading.setLayout(new java.awt.BorderLayout(0, 5));
         pnlTitles.setBackground(new java.awt.Color(245, 247, 250));
         pnlTitles.setLayout(new java.awt.GridLayout(2, 1, 0, 0));
-        lblTitle.setText("Quản lý tài khoản");
+        lblTitle.setText("Quản lý thể loại");
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 25));
         lblTitle.setForeground(new java.awt.Color(30, 46, 65));
         pnlTitles.add(lblTitle);
-        lblSubtitle.setText("Theo dõi vai trò và trạng thái tài khoản");
+        lblSubtitle.setText("Phân nhóm sách theo danh mục");
         lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13));
         lblSubtitle.setForeground(new java.awt.Color(96, 112, 130));
         pnlTitles.add(lblSubtitle);
@@ -186,7 +242,7 @@ public void reload() {
         pnlSearch.add(btnRefresh);
         pnlHeading.add(pnlSearch, java.awt.BorderLayout.SOUTH);
         this.add(pnlHeading, java.awt.BorderLayout.NORTH);
-        tblData.setModel(new javax.swing.table.DefaultTableModel(new Object[][]{}, new String[]{"Mã TK", "Tên đăng nhập", "Vai trò", "Trạng thái"}) { public boolean isCellEditable(int r,int c){return false;} });
+        tblData.setModel(new javax.swing.table.DefaultTableModel(new Object[][]{}, new String[]{"Mã", "Tên thể loại", "Mô tả", "Số sách"}) { public boolean isCellEditable(int r,int c){return false;} });
         tblData.setRowHeight(32);
         tblData.setFont(new java.awt.Font("Segoe UI", 0, 13));
         tblData.setAutoCreateRowSorter(true);
@@ -206,22 +262,11 @@ public void reload() {
         pnlFieldsHolder.setBackground(new java.awt.Color(255, 255, 255));
         pnlFieldsHolder.setLayout(new java.awt.BorderLayout(0, 0));
         pnlFields.setBackground(new java.awt.Color(255, 255, 255));
-        pnlFields.setPreferredSize(new java.awt.Dimension(252, 224));
-        pnlFields.setLayout(new java.awt.GridLayout(4, 1, 0, 5));
-        rowMa.setBackground(new java.awt.Color(255, 255, 255));
-        rowMa.setLayout(new java.awt.BorderLayout(0, 3));
-        lblMa.setText("Mã tài khoản");
-        lblMa.setFont(new java.awt.Font("Segoe UI", 1, 13));
-        lblMa.setForeground(new java.awt.Color(96, 112, 130));
-        rowMa.add(lblMa, java.awt.BorderLayout.NORTH);
-        txtMa.setText("");
-        txtMa.setColumns(18);
-        txtMa.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        rowMa.add(txtMa, java.awt.BorderLayout.CENTER);
-        pnlFields.add(rowMa);
+        pnlFields.setPreferredSize(new java.awt.Dimension(252, 152));
+        pnlFields.setLayout(new java.awt.GridLayout(2, 1, 0, 5));
         rowTen.setBackground(new java.awt.Color(255, 255, 255));
         rowTen.setLayout(new java.awt.BorderLayout(0, 3));
-        lblTen.setText("Tên đăng nhập");
+        lblTen.setText("Tên thể loại");
         lblTen.setFont(new java.awt.Font("Segoe UI", 1, 13));
         lblTen.setForeground(new java.awt.Color(96, 112, 130));
         rowTen.add(lblTen, java.awt.BorderLayout.NORTH);
@@ -230,41 +275,53 @@ public void reload() {
         txtTen.setFont(new java.awt.Font("Segoe UI", 0, 14));
         rowTen.add(txtTen, java.awt.BorderLayout.CENTER);
         pnlFields.add(rowTen);
-        rowVaiTro.setBackground(new java.awt.Color(255, 255, 255));
-        rowVaiTro.setLayout(new java.awt.BorderLayout(0, 3));
-        lblVaiTro.setText("Vai trò");
-        lblVaiTro.setFont(new java.awt.Font("Segoe UI", 1, 13));
-        lblVaiTro.setForeground(new java.awt.Color(96, 112, 130));
-        rowVaiTro.add(lblVaiTro, java.awt.BorderLayout.NORTH);
-        cboVaiTro.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        cboVaiTro.setModel(new javax.swing.DefaultComboBoxModel<String>(new String[]{"Admin", "KhachHang"}));
-        rowVaiTro.add(cboVaiTro, java.awt.BorderLayout.CENTER);
-        pnlFields.add(rowVaiTro);
-        rowTrangThai.setBackground(new java.awt.Color(255, 255, 255));
-        rowTrangThai.setLayout(new java.awt.BorderLayout(0, 3));
-        lblTrangThai.setText("Trạng thái");
-        lblTrangThai.setFont(new java.awt.Font("Segoe UI", 1, 13));
-        lblTrangThai.setForeground(new java.awt.Color(96, 112, 130));
-        rowTrangThai.add(lblTrangThai, java.awt.BorderLayout.NORTH);
-        cboTrangThai.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        cboTrangThai.setModel(new javax.swing.DefaultComboBoxModel<String>(new String[]{"Hoạt động", "Bị khóa"}));
-        rowTrangThai.add(cboTrangThai, java.awt.BorderLayout.CENTER);
-        pnlFields.add(rowTrangThai);
+        rowMoTa.setBackground(new java.awt.Color(255, 255, 255));
+        rowMoTa.setLayout(new java.awt.BorderLayout(0, 3));
+        lblMoTa.setText("Mô tả");
+        lblMoTa.setFont(new java.awt.Font("Segoe UI", 1, 13));
+        lblMoTa.setForeground(new java.awt.Color(96, 112, 130));
+        rowMoTa.add(lblMoTa, java.awt.BorderLayout.NORTH);
+        txtMoTa.setRows(3);
+        txtMoTa.setColumns(19);
+        txtMoTa.setLineWrap(true);
+        txtMoTa.setWrapStyleWord(true);
+        txtMoTa.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        spDesc.setViewportView(txtMoTa);
+        rowMoTa.add(spDesc, java.awt.BorderLayout.CENTER);
+        pnlFields.add(rowMoTa);
         pnlFieldsHolder.add(pnlFields, java.awt.BorderLayout.NORTH);
         spFields.setViewportView(pnlFieldsHolder);
         pnlDetail.add(spFields, java.awt.BorderLayout.CENTER);
         pnlActions.setBackground(new java.awt.Color(255, 255, 255));
         pnlActions.setLayout(new java.awt.GridLayout(0, 2, 8, 8));
-        btnUpdate.setText("Cập nhật");
-        btnUpdate.setFont(new java.awt.Font("Segoe UI", 1, 14));
-        btnUpdate.setForeground(new java.awt.Color(255, 255, 255));
-        btnUpdate.setBackground(new java.awt.Color(39, 91, 160));
-        btnUpdate.setFocusPainted(false);
-        btnUpdate.setOpaque(true);
-        btnUpdate.setBorderPainted(false);
-        btnUpdate.setPreferredSize(new java.awt.Dimension(126, 36));
-        pnlActions.add(btnUpdate);
-        btnClear.setText("Bỏ chọn");
+        btnAdd.setText("Thêm");
+        btnAdd.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        btnAdd.setForeground(new java.awt.Color(255, 255, 255));
+        btnAdd.setBackground(new java.awt.Color(39, 91, 160));
+        btnAdd.setFocusPainted(false);
+        btnAdd.setOpaque(true);
+        btnAdd.setBorderPainted(false);
+        btnAdd.setPreferredSize(new java.awt.Dimension(126, 36));
+        pnlActions.add(btnAdd);
+        btnEdit.setText("Cập nhật");
+        btnEdit.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnEdit.setForeground(new java.awt.Color(30, 46, 65));
+        btnEdit.setBackground(new java.awt.Color(237, 242, 249));
+        btnEdit.setFocusPainted(false);
+        btnEdit.setOpaque(true);
+        btnEdit.setBorderPainted(false);
+        btnEdit.setPreferredSize(new java.awt.Dimension(126, 36));
+        pnlActions.add(btnEdit);
+        btnDelete.setText("Xóa");
+        btnDelete.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnDelete.setForeground(new java.awt.Color(30, 46, 65));
+        btnDelete.setBackground(new java.awt.Color(237, 242, 249));
+        btnDelete.setFocusPainted(false);
+        btnDelete.setOpaque(true);
+        btnDelete.setBorderPainted(false);
+        btnDelete.setPreferredSize(new java.awt.Dimension(126, 36));
+        pnlActions.add(btnDelete);
+        btnClear.setText("Nhập mới");
         btnClear.setFont(new java.awt.Font("Segoe UI", 0, 14));
         btnClear.setForeground(new java.awt.Color(30, 46, 65));
         btnClear.setBackground(new java.awt.Color(237, 242, 249));
@@ -293,20 +350,17 @@ public void reload() {
     private javax.swing.JScrollPane spFields;
     private javax.swing.JPanel pnlFieldsHolder;
     private javax.swing.JPanel pnlFields;
-    private javax.swing.JPanel rowMa;
-    private javax.swing.JLabel lblMa;
-    private javax.swing.JTextField txtMa;
     private javax.swing.JPanel rowTen;
     private javax.swing.JLabel lblTen;
     private javax.swing.JTextField txtTen;
-    private javax.swing.JPanel rowVaiTro;
-    private javax.swing.JLabel lblVaiTro;
-    private javax.swing.JComboBox<String> cboVaiTro;
-    private javax.swing.JPanel rowTrangThai;
-    private javax.swing.JLabel lblTrangThai;
-    private javax.swing.JComboBox<String> cboTrangThai;
+    private javax.swing.JPanel rowMoTa;
+    private javax.swing.JLabel lblMoTa;
+    private javax.swing.JScrollPane spDesc;
+    private javax.swing.JTextArea txtMoTa;
     private javax.swing.JPanel pnlActions;
-    private javax.swing.JButton btnUpdate;
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnEdit;
+    private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnClear;
     // End of variables declaration//GEN-END:variables
 }
