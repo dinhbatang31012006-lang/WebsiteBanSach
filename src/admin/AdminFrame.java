@@ -12,6 +12,11 @@ public class AdminFrame extends javax.swing.JFrame {
     private final Map<String,JPanel> pages = new LinkedHashMap<>();
     private JButton[] menuButtons;
     public AdminFrame() {
+        this(null);
+    }
+
+    // Truyền hàm xóa phiên và mở lại form đăng nhập nếu ứng dụng có quản lý phiên.
+    public AdminFrame(Runnable onLogout) {
         initComponents();
         Ui.stylePage(getContentPane());
         setMinimumSize(new Dimension(1050,700));
@@ -28,6 +33,23 @@ public class AdminFrame extends javax.swing.JFrame {
         menuButtons = new JButton[]{btnTongQuan,btnSach,btnTheLoai,btnDonHang,btnKhachHang,btnDoanhThu,btnTaiKhoan};
         for(int i=0;i<menuButtons.length;i++) Ui.navButton(menuButtons[i],i);
         int i=0; for(String key:pages.keySet()){ final int index=i; menuButtons[i++].addActionListener(e->showPage(key,index)); }
+        btnDangXuat.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        btnDangXuat.setOpaque(true);
+        btnDangXuat.setForeground(Color.WHITE);
+        btnDangXuat.setBackground(new Color(150,45,63));
+        btnDangXuat.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btnDangXuat.setMnemonic(java.awt.event.KeyEvent.VK_X);
+        btnDangXuat.addActionListener(e -> {
+            String message = "Bạn muốn đăng xuất khỏi trang quản trị?\nCác thay đổi chưa lưu sẽ bị mất.";
+            Object[] options = {"Đăng xuất", "Hủy"};
+            int choice = JOptionPane.showOptionDialog(this, message, "Xác nhận đăng xuất",
+                    JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE,
+                    null, options, options[1]);
+            if (choice != 0) return;
+            btnDangXuat.setEnabled(false);
+            dispose();
+            if (onLogout != null) onLogout.run();
+        });
         showPage("tongquan",0);
     }
     private void showPage(String key,int index) {
@@ -59,7 +81,7 @@ public class AdminFrame extends javax.swing.JFrame {
         btnKhachHang = new javax.swing.JButton();
         btnDoanhThu = new javax.swing.JButton();
         btnTaiKhoan = new javax.swing.JButton();
-        lblMode = new javax.swing.JLabel();
+        btnDangXuat = new javax.swing.JButton();
         pnlBody = new javax.swing.JPanel();
         pnlHeader = new javax.swing.JPanel();
         lblHeader = new javax.swing.JLabel();
@@ -160,10 +182,12 @@ public class AdminFrame extends javax.swing.JFrame {
         pnlNav.add(btnTaiKhoan);
         pnlNavHolder.add(pnlNav, java.awt.BorderLayout.NORTH);
         pnlMenu.add(pnlNavHolder, java.awt.BorderLayout.CENTER);
-        lblMode.setText("Dữ liệu mẫu  •  Admin");
-        lblMode.setFont(new java.awt.Font("Segoe UI", 1, 11));
-        lblMode.setForeground(new java.awt.Color(166, 187, 214));
-        pnlMenu.add(lblMode, java.awt.BorderLayout.SOUTH);
+        btnDangXuat.setText("Đăng xuất");
+        btnDangXuat.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        btnDangXuat.setForeground(new java.awt.Color(255, 255, 255));
+        btnDangXuat.setBackground(new java.awt.Color(150, 45, 63));
+        btnDangXuat.setPreferredSize(new java.awt.Dimension(190, 44));
+        pnlMenu.add(btnDangXuat, java.awt.BorderLayout.SOUTH);
         getContentPane().add(pnlMenu, java.awt.BorderLayout.WEST);
         pnlBody.setBackground(new java.awt.Color(245, 247, 250));
         pnlBody.setLayout(new java.awt.BorderLayout(0, 0));
@@ -206,7 +230,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnKhachHang;
     private javax.swing.JButton btnDoanhThu;
     private javax.swing.JButton btnTaiKhoan;
-    private javax.swing.JLabel lblMode;
+    private javax.swing.JButton btnDangXuat;
     private javax.swing.JPanel pnlBody;
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JLabel lblHeader;

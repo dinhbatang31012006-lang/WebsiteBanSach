@@ -6,12 +6,12 @@ import java.time.*;
 import java.math.*;
 import javax.swing.table.*;
 
-public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
+public class PnlTaiKhoan extends javax.swing.JPanel implements Reloadable {
 
     private final AdminData data;
     private int selected=-1;
-    public PnlDonHang() {this(new AdminData());}
-    public PnlDonHang(AdminData data) {
+    public PnlTaiKhoan() {this(new AdminData());}
+    public PnlTaiKhoan(AdminData data) {
         this.data=data;
         initComponents(); Ui.stylePage(this);
         Ui.table(tblData);
@@ -21,16 +21,99 @@ public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
         setup();
         reload();
     }
-    private static final String[] COLS = new String[]{"Mã đơn","Khách hàng","Ngày đặt","Tổng tiền (đ)","Trạng thái"};
+    private static final String[] COLS = new String[]{"Mã TK","Tên đăng nhập","Vai trò","Trạng thái"};
 
-    private void setup(){
-        for(JTextField f:new JTextField[]{txtMa,txtKH,txtSDT,txtDiaChi,txtTien,txtThanhToan})f.setEditable(false);
-        cboFilter.addActionListener(e->reload());
-        btnUpdate.addActionListener(e->{AdminData.Order o=data.orders.get(selected);if(o==null){Ui.warn(this,"Chọn đơn hàng.");return;}o.status=(String)cboTrangThai.getSelectedItem();reload();});
-        btnDetail.addActionListener(e->{if(!data.orders.containsKey(selected)){Ui.warn(this,"Chọn đơn hàng.");return;}Ui.showRows(this,"Chi tiết đơn hàng #"+selected,new String[]{"Tên sách","Số lượng","Đơn giá (đ)","Thành tiền (đ)"},data.details(selected));});
+    private void setup() {
+
+    txtMa.setEditable(false);
+    txtTen.setEditable(false);
+
+    // Giữ nguyên vai trò hiện tại
+    cboVaiTro.setEnabled(false);
+
+    btnClear.addActionListener(e -> clear());
+
+    btnUpdate.addActionListener(e -> {
+
+        AdminData.Account account =
+                data.accounts.get(selected);
+
+        if (account == null) {
+
+            Ui.warn(this, "Hãy chọn tài khoản.");
+            return;
+        }
+
+        if (account.role.equals("Admin")) {
+
+            Ui.warn(this, "Không được khóa tài khoản Admin.");
+            return;
+        }
+
+        boolean trangThai =
+                cboTrangThai.getSelectedIndex() == 0;
+
+        if (!Ui.confirm(this,
+                "Bạn có muốn cập nhật tài khoản này?")) {
+
+            return;
+        }
+
+        try {
+
+            QuanLyDAO.updateTaiKhoan(
+                    selected,
+                    trangThai
+            );
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Cập nhật tài khoản thành công!"
+            );
+
+            reload();
+
+        } catch (java.sql.SQLException ex) {
+
+            Ui.warn(this, "Lỗi SQL: " + ex.getMessage());
+
+            ex.printStackTrace();
+        }
+    });
+}
+@Override
+public void reload() {
+
+    try {
+
+        QuanLyDAO.load(data);
+
+        Ui.rows(tblData, COLS,
+            data.accounts.values().stream()
+                .map(a -> new Object[]{
+                    a.id,
+                    a.username,
+                    a.role,
+                    a.active
+                        ? "Hoạt động"
+                        : "Bị khóa"
+                })
+                .toArray(Object[][]::new)
+        );
+
+        clear();
+
+        Ui.filter(txtSearch, tblData);
+
+    } catch (java.sql.SQLException ex) {
+
+        Ui.warn(this,
+                "Lỗi tải tài khoản: " + ex.getMessage());
+
+        ex.printStackTrace();
     }
-    public void reload(){String status=(String)cboFilter.getSelectedItem();Ui.rows(tblData,COLS,data.orders.values().stream().filter(o->cboFilter.getSelectedIndex()==0||o.status.equals(status)).map(o->new Object[]{o.id,data.customerName(o.customer),o.date.toString(),o.total,o.status}).toArray(Object[][]::new));selected=-1;for(JTextField f:new JTextField[]{txtMa,txtKH,txtSDT,txtDiaChi,txtTien,txtThanhToan})f.setText("");Ui.filter(txtSearch,tblData);}
-    private void loadSelected(){AdminData.Order o=data.orders.get(selected);if(o==null)return;txtMa.setText(""+o.id);txtKH.setText(data.customerName(o.customer));txtSDT.setText(o.phone);txtDiaChi.setText(o.address);txtTien.setText(o.total.toPlainString());txtThanhToan.setText(o.payment);cboTrangThai.setSelectedItem(o.status);}
+}    private void clear(){selected=-1;tblData.clearSelection();txtMa.setText("");txtTen.setText("");cboVaiTro.setSelectedIndex(0);cboTrangThai.setSelectedIndex(0);}
+    private void loadSelected(){AdminData.Account a=data.accounts.get(selected);if(a!=null){txtMa.setText(""+a.id);txtTen.setText(a.username);cboVaiTro.setSelectedItem(a.role);cboTrangThai.setSelectedIndex(a.active?0:1);}}
 
 
     @SuppressWarnings("unchecked")
@@ -44,7 +127,6 @@ public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
         lblSearch = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
         btnRefresh = new javax.swing.JButton();
-        cboFilter = new javax.swing.JComboBox <>();
         spTable = new javax.swing.JScrollPane();
         tblData = new javax.swing.JTable();
         pnlDetail = new javax.swing.JPanel();
@@ -55,27 +137,18 @@ public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
         rowMa = new javax.swing.JPanel();
         lblMa = new javax.swing.JLabel();
         txtMa = new javax.swing.JTextField();
-        rowKH = new javax.swing.JPanel();
-        lblKH = new javax.swing.JLabel();
-        txtKH = new javax.swing.JTextField();
-        rowSDT = new javax.swing.JPanel();
-        lblSDT = new javax.swing.JLabel();
-        txtSDT = new javax.swing.JTextField();
-        rowDiaChi = new javax.swing.JPanel();
-        lblDiaChi = new javax.swing.JLabel();
-        txtDiaChi = new javax.swing.JTextField();
-        rowTien = new javax.swing.JPanel();
-        lblTien = new javax.swing.JLabel();
-        txtTien = new javax.swing.JTextField();
-        rowThanhToan = new javax.swing.JPanel();
-        lblThanhToan = new javax.swing.JLabel();
-        txtThanhToan = new javax.swing.JTextField();
+        rowTen = new javax.swing.JPanel();
+        lblTen = new javax.swing.JLabel();
+        txtTen = new javax.swing.JTextField();
+        rowVaiTro = new javax.swing.JPanel();
+        lblVaiTro = new javax.swing.JLabel();
+        cboVaiTro = new javax.swing.JComboBox <>();
         rowTrangThai = new javax.swing.JPanel();
         lblTrangThai = new javax.swing.JLabel();
         cboTrangThai = new javax.swing.JComboBox <>();
         pnlActions = new javax.swing.JPanel();
         btnUpdate = new javax.swing.JButton();
-        btnDetail = new javax.swing.JButton();
+        btnClear = new javax.swing.JButton();
         this.setBackground(new java.awt.Color(245, 247, 250));
         this.setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 18, 18, 18));
         this.setLayout(new java.awt.BorderLayout(14, 14));
@@ -83,11 +156,11 @@ public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
         pnlHeading.setLayout(new java.awt.BorderLayout(0, 5));
         pnlTitles.setBackground(new java.awt.Color(245, 247, 250));
         pnlTitles.setLayout(new java.awt.GridLayout(2, 1, 0, 0));
-        lblTitle.setText("Quản lý đơn hàng");
+        lblTitle.setText("Quản lý tài khoản");
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 25));
         lblTitle.setForeground(new java.awt.Color(30, 46, 65));
         pnlTitles.add(lblTitle);
-        lblSubtitle.setText("Theo dõi đơn hàng và cập nhật trạng thái xử lý");
+        lblSubtitle.setText("Theo dõi vai trò và trạng thái tài khoản");
         lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13));
         lblSubtitle.setForeground(new java.awt.Color(96, 112, 130));
         pnlTitles.add(lblSubtitle);
@@ -111,12 +184,9 @@ public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
         btnRefresh.setBorderPainted(false);
         btnRefresh.setPreferredSize(new java.awt.Dimension(126, 36));
         pnlSearch.add(btnRefresh);
-        cboFilter.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        cboFilter.setModel(new javax.swing.DefaultComboBoxModel<String>(new String[]{"Tất cả trạng thái", "Chờ xác nhận", "Đã xác nhận", "Đang giao", "Hoàn thành", "Đã hủy"}));
-        pnlSearch.add(cboFilter);
         pnlHeading.add(pnlSearch, java.awt.BorderLayout.SOUTH);
         this.add(pnlHeading, java.awt.BorderLayout.NORTH);
-        tblData.setModel(new javax.swing.table.DefaultTableModel(new Object[][]{}, new String[]{"Mã đơn", "Khách hàng", "Ngày đặt", "Tổng tiền (đ)", "Trạng thái"}) { public boolean isCellEditable(int r,int c){return false;} });
+        tblData.setModel(new javax.swing.table.DefaultTableModel(new Object[][]{}, new String[]{"Mã TK", "Tên đăng nhập", "Vai trò", "Trạng thái"}) { public boolean isCellEditable(int r,int c){return false;} });
         tblData.setRowHeight(32);
         tblData.setFont(new java.awt.Font("Segoe UI", 0, 13));
         tblData.setAutoCreateRowSorter(true);
@@ -136,11 +206,11 @@ public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
         pnlFieldsHolder.setBackground(new java.awt.Color(255, 255, 255));
         pnlFieldsHolder.setLayout(new java.awt.BorderLayout(0, 0));
         pnlFields.setBackground(new java.awt.Color(255, 255, 255));
-        pnlFields.setPreferredSize(new java.awt.Dimension(252, 385));
-        pnlFields.setLayout(new java.awt.GridLayout(7, 1, 0, 5));
+        pnlFields.setPreferredSize(new java.awt.Dimension(252, 224));
+        pnlFields.setLayout(new java.awt.GridLayout(4, 1, 0, 5));
         rowMa.setBackground(new java.awt.Color(255, 255, 255));
         rowMa.setLayout(new java.awt.BorderLayout(0, 3));
-        lblMa.setText("Mã đơn");
+        lblMa.setText("Mã tài khoản");
         lblMa.setFont(new java.awt.Font("Segoe UI", 1, 13));
         lblMa.setForeground(new java.awt.Color(96, 112, 130));
         rowMa.add(lblMa, java.awt.BorderLayout.NORTH);
@@ -149,61 +219,27 @@ public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
         txtMa.setFont(new java.awt.Font("Segoe UI", 0, 14));
         rowMa.add(txtMa, java.awt.BorderLayout.CENTER);
         pnlFields.add(rowMa);
-        rowKH.setBackground(new java.awt.Color(255, 255, 255));
-        rowKH.setLayout(new java.awt.BorderLayout(0, 3));
-        lblKH.setText("Khách hàng");
-        lblKH.setFont(new java.awt.Font("Segoe UI", 1, 13));
-        lblKH.setForeground(new java.awt.Color(96, 112, 130));
-        rowKH.add(lblKH, java.awt.BorderLayout.NORTH);
-        txtKH.setText("");
-        txtKH.setColumns(18);
-        txtKH.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        rowKH.add(txtKH, java.awt.BorderLayout.CENTER);
-        pnlFields.add(rowKH);
-        rowSDT.setBackground(new java.awt.Color(255, 255, 255));
-        rowSDT.setLayout(new java.awt.BorderLayout(0, 3));
-        lblSDT.setText("SĐT người nhận");
-        lblSDT.setFont(new java.awt.Font("Segoe UI", 1, 13));
-        lblSDT.setForeground(new java.awt.Color(96, 112, 130));
-        rowSDT.add(lblSDT, java.awt.BorderLayout.NORTH);
-        txtSDT.setText("");
-        txtSDT.setColumns(18);
-        txtSDT.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        rowSDT.add(txtSDT, java.awt.BorderLayout.CENTER);
-        pnlFields.add(rowSDT);
-        rowDiaChi.setBackground(new java.awt.Color(255, 255, 255));
-        rowDiaChi.setLayout(new java.awt.BorderLayout(0, 3));
-        lblDiaChi.setText("Địa chỉ giao hàng");
-        lblDiaChi.setFont(new java.awt.Font("Segoe UI", 1, 13));
-        lblDiaChi.setForeground(new java.awt.Color(96, 112, 130));
-        rowDiaChi.add(lblDiaChi, java.awt.BorderLayout.NORTH);
-        txtDiaChi.setText("");
-        txtDiaChi.setColumns(18);
-        txtDiaChi.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        rowDiaChi.add(txtDiaChi, java.awt.BorderLayout.CENTER);
-        pnlFields.add(rowDiaChi);
-        rowTien.setBackground(new java.awt.Color(255, 255, 255));
-        rowTien.setLayout(new java.awt.BorderLayout(0, 3));
-        lblTien.setText("Tổng tiền (đ)");
-        lblTien.setFont(new java.awt.Font("Segoe UI", 1, 13));
-        lblTien.setForeground(new java.awt.Color(96, 112, 130));
-        rowTien.add(lblTien, java.awt.BorderLayout.NORTH);
-        txtTien.setText("");
-        txtTien.setColumns(18);
-        txtTien.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        rowTien.add(txtTien, java.awt.BorderLayout.CENTER);
-        pnlFields.add(rowTien);
-        rowThanhToan.setBackground(new java.awt.Color(255, 255, 255));
-        rowThanhToan.setLayout(new java.awt.BorderLayout(0, 3));
-        lblThanhToan.setText("Thanh toán");
-        lblThanhToan.setFont(new java.awt.Font("Segoe UI", 1, 13));
-        lblThanhToan.setForeground(new java.awt.Color(96, 112, 130));
-        rowThanhToan.add(lblThanhToan, java.awt.BorderLayout.NORTH);
-        txtThanhToan.setText("");
-        txtThanhToan.setColumns(18);
-        txtThanhToan.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        rowThanhToan.add(txtThanhToan, java.awt.BorderLayout.CENTER);
-        pnlFields.add(rowThanhToan);
+        rowTen.setBackground(new java.awt.Color(255, 255, 255));
+        rowTen.setLayout(new java.awt.BorderLayout(0, 3));
+        lblTen.setText("Tên đăng nhập");
+        lblTen.setFont(new java.awt.Font("Segoe UI", 1, 13));
+        lblTen.setForeground(new java.awt.Color(96, 112, 130));
+        rowTen.add(lblTen, java.awt.BorderLayout.NORTH);
+        txtTen.setText("");
+        txtTen.setColumns(18);
+        txtTen.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        rowTen.add(txtTen, java.awt.BorderLayout.CENTER);
+        pnlFields.add(rowTen);
+        rowVaiTro.setBackground(new java.awt.Color(255, 255, 255));
+        rowVaiTro.setLayout(new java.awt.BorderLayout(0, 3));
+        lblVaiTro.setText("Vai trò");
+        lblVaiTro.setFont(new java.awt.Font("Segoe UI", 1, 13));
+        lblVaiTro.setForeground(new java.awt.Color(96, 112, 130));
+        rowVaiTro.add(lblVaiTro, java.awt.BorderLayout.NORTH);
+        cboVaiTro.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        cboVaiTro.setModel(new javax.swing.DefaultComboBoxModel<String>(new String[]{"Admin", "KhachHang"}));
+        rowVaiTro.add(cboVaiTro, java.awt.BorderLayout.CENTER);
+        pnlFields.add(rowVaiTro);
         rowTrangThai.setBackground(new java.awt.Color(255, 255, 255));
         rowTrangThai.setLayout(new java.awt.BorderLayout(0, 3));
         lblTrangThai.setText("Trạng thái");
@@ -211,7 +247,7 @@ public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
         lblTrangThai.setForeground(new java.awt.Color(96, 112, 130));
         rowTrangThai.add(lblTrangThai, java.awt.BorderLayout.NORTH);
         cboTrangThai.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        cboTrangThai.setModel(new javax.swing.DefaultComboBoxModel<String>(new String[]{"Chờ xác nhận", "Đã xác nhận", "Đang giao", "Hoàn thành", "Đã hủy"}));
+        cboTrangThai.setModel(new javax.swing.DefaultComboBoxModel<String>(new String[]{"Hoạt động", "Bị khóa"}));
         rowTrangThai.add(cboTrangThai, java.awt.BorderLayout.CENTER);
         pnlFields.add(rowTrangThai);
         pnlFieldsHolder.add(pnlFields, java.awt.BorderLayout.NORTH);
@@ -228,15 +264,15 @@ public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
         btnUpdate.setBorderPainted(false);
         btnUpdate.setPreferredSize(new java.awt.Dimension(126, 36));
         pnlActions.add(btnUpdate);
-        btnDetail.setText("Chi tiết sách");
-        btnDetail.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        btnDetail.setForeground(new java.awt.Color(30, 46, 65));
-        btnDetail.setBackground(new java.awt.Color(237, 242, 249));
-        btnDetail.setFocusPainted(false);
-        btnDetail.setOpaque(true);
-        btnDetail.setBorderPainted(false);
-        btnDetail.setPreferredSize(new java.awt.Dimension(126, 36));
-        pnlActions.add(btnDetail);
+        btnClear.setText("Bỏ chọn");
+        btnClear.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnClear.setForeground(new java.awt.Color(30, 46, 65));
+        btnClear.setBackground(new java.awt.Color(237, 242, 249));
+        btnClear.setFocusPainted(false);
+        btnClear.setOpaque(true);
+        btnClear.setBorderPainted(false);
+        btnClear.setPreferredSize(new java.awt.Dimension(126, 36));
+        pnlActions.add(btnClear);
         pnlDetail.add(pnlActions, java.awt.BorderLayout.SOUTH);
         this.add(pnlDetail, java.awt.BorderLayout.EAST);
     }// </editor-fold>//GEN-END:initComponents
@@ -250,7 +286,6 @@ public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
     private javax.swing.JLabel lblSearch;
     private javax.swing.JTextField txtSearch;
     private javax.swing.JButton btnRefresh;
-    private javax.swing.JComboBox<String> cboFilter;
     private javax.swing.JScrollPane spTable;
     private javax.swing.JTable tblData;
     private javax.swing.JPanel pnlDetail;
@@ -261,26 +296,17 @@ public class PnlDonHang extends javax.swing.JPanel implements Reloadable {
     private javax.swing.JPanel rowMa;
     private javax.swing.JLabel lblMa;
     private javax.swing.JTextField txtMa;
-    private javax.swing.JPanel rowKH;
-    private javax.swing.JLabel lblKH;
-    private javax.swing.JTextField txtKH;
-    private javax.swing.JPanel rowSDT;
-    private javax.swing.JLabel lblSDT;
-    private javax.swing.JTextField txtSDT;
-    private javax.swing.JPanel rowDiaChi;
-    private javax.swing.JLabel lblDiaChi;
-    private javax.swing.JTextField txtDiaChi;
-    private javax.swing.JPanel rowTien;
-    private javax.swing.JLabel lblTien;
-    private javax.swing.JTextField txtTien;
-    private javax.swing.JPanel rowThanhToan;
-    private javax.swing.JLabel lblThanhToan;
-    private javax.swing.JTextField txtThanhToan;
+    private javax.swing.JPanel rowTen;
+    private javax.swing.JLabel lblTen;
+    private javax.swing.JTextField txtTen;
+    private javax.swing.JPanel rowVaiTro;
+    private javax.swing.JLabel lblVaiTro;
+    private javax.swing.JComboBox<String> cboVaiTro;
     private javax.swing.JPanel rowTrangThai;
     private javax.swing.JLabel lblTrangThai;
     private javax.swing.JComboBox<String> cboTrangThai;
     private javax.swing.JPanel pnlActions;
     private javax.swing.JButton btnUpdate;
-    private javax.swing.JButton btnDetail;
+    private javax.swing.JButton btnClear;
     // End of variables declaration//GEN-END:variables
 }
