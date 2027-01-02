@@ -7,8 +7,39 @@
  *
  * @author PC
  */
+import BUS.SachBUS;
+import DTO.SachDTO;
+import java.util.List;
+import javax.swing.BoxLayout;
+
+import BUS.MaGiamGiaBUS;
+import DTO.MaGiamGiaDTO;
+import java.awt.Component;
+import java.math.BigDecimal;
+import java.text.NumberFormat;
+import java.util.Locale;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import java.math.RoundingMode;
+import database.DBConnection;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.awt.Color;
+import java.awt.Font;
+import javax.swing.JToggleButton;
+import java.util.ArrayList;
+import java.sql.Statement;
 public class Giohang extends javax.swing.JFrame {
-    
+
+    private final MaGiamGiaBUS maGiamGiaBUS =
+            new MaGiamGiaBUS();
+
+    private BigDecimal phanTramGiam = BigDecimal.ZERO;
+
+    private String maDangApDung = null;
+
+    private int maTaiKhoan = 2;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Giohang.class.getName());
 
     /**
@@ -16,7 +47,110 @@ public class Giohang extends javax.swing.JFrame {
      */
     public Giohang() {
         initComponents();
+        tglCOD.setSelected(true);
+        capNhatNutThanhToan();
+        pnlDanhSachSP.setLayout(
+    new BoxLayout(pnlDanhSachSP, BoxLayout.Y_AXIS)
+);
+    
+try {
+    SachBUS bus = new SachBUS();
+
+    List<SachDTO> danhSach = bus.layDanhSachSach();
+
+    if (!danhSach.isEmpty()) {
+
+       GioHangItem item = new GioHangItem(
+    danhSach.get(0),
+    2,
+    this::capNhatTongTien
+);
+
+pnlDanhSachSP.add(item);
+
+capNhatTongTien();
     }
+
+    pnlDanhSachSP.revalidate();
+    pnlDanhSachSP.repaint();
+
+} catch (Exception e) {
+    e.printStackTrace();
+}
+    }
+  private void capNhatTongTien() {
+
+    BigDecimal tamTinh = BigDecimal.ZERO;
+    int tongSoLuong = 0;
+
+    // Tinh tien cac sach duoc tich chon
+    for (Component c : pnlDanhSachSP.getComponents()) {
+
+        if (c instanceof GioHangItem) {
+
+            GioHangItem item = (GioHangItem) c;
+
+            if (item.isSelected()) {
+
+                tamTinh = tamTinh.add(
+                    item.getThanhTien()
+                );
+
+                tongSoLuong += item.getSoLuong();
+            }
+        }
+    }
+
+    // Tinh tien giam gia
+    BigDecimal tienGiam =
+        maGiamGiaBUS.tinhTienGiam(
+            tamTinh, phanTramGiam
+        );
+
+    // So tien sau khi giam gia
+    BigDecimal tienSauGiam =
+            tamTinh.subtract(tienGiam);
+
+    // Tinh thue
+    BigDecimal tienThue = tienSauGiam
+            .multiply(THUE_SUAT)
+            .setScale(0, RoundingMode.HALF_UP);
+
+    // Tong tien thanh toan
+    BigDecimal tongTien =
+            tienSauGiam.add(tienThue);
+
+    // Cap nhat giao dien ben phai
+    lblSoSanPham.setText(
+        tongSoLuong + " sản phẩm"
+    );
+
+    lblTienTamTinh.setText(
+        dinhDangTien(tamTinh)
+    );
+
+    lblTienGiamGia.setText(
+        tienGiam.signum() > 0
+            ? "-" + dinhDangTien(tienGiam)
+            : "0 đ"
+    );
+
+    lblTienThue.setText(
+        dinhDangTien(tienThue)
+    );
+
+    lblTongTien.setText(
+        dinhDangTien(tongTien)
+    );
+}
+  private static final BigDecimal THUE_SUAT =
+        new BigDecimal("0.08");
+  private String dinhDangTien(BigDecimal tien) {
+
+    return NumberFormat.getNumberInstance(
+        Locale.forLanguageTag("vi-VN")
+    ).format(tien) + " đ";
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -43,16 +177,10 @@ public class Giohang extends javax.swing.JFrame {
         sepTongTien = new javax.swing.JSeparator();
         lblTongCong = new javax.swing.JLabel();
         lblTongTien = new javax.swing.JLabel();
-        pnlDiaChi = new javax.swing.JPanel();
-        lblDiaChi = new javax.swing.JLabel();
-        btnChinhSuaDiaChi = new javax.swing.JButton();
-        btnLuuDiaChi = new javax.swing.JButton();
-        txtHoTen = new javax.swing.JTextField();
-        txtDiaChi = new javax.swing.JTextField();
         pnlThanhToan = new javax.swing.JPanel();
         lblThanhToan = new javax.swing.JLabel();
         tglThe = new javax.swing.JToggleButton();
-        tglChuyenKhoan = new javax.swing.JToggleButton();
+        tglCOD = new javax.swing.JToggleButton();
         tglViDienTu = new javax.swing.JToggleButton();
         btnMuaSamTiep = new javax.swing.JButton();
         btnThanhToan = new javax.swing.JButton();
@@ -60,6 +188,7 @@ public class Giohang extends javax.swing.JFrame {
         txtMaGiamGia = new javax.swing.JTextField();
         btnApDung = new javax.swing.JButton();
         lblTrangThaiMa = new javax.swing.JLabel();
+        btnHuyMaGiamGia = new javax.swing.JButton();
         pnlGioHang1 = new javax.swing.JPanel();
         scrDanhSach = new javax.swing.JScrollPane();
         pnlDanhSachSP = new javax.swing.JPanel();
@@ -140,14 +269,14 @@ public class Giohang extends javax.swing.JFrame {
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lblTongTien, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(sepTongTien, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(126, Short.MAX_VALUE))
+                .addContainerGap(178, Short.MAX_VALUE))
         );
         pnlThongTinDonHangLayout.setVerticalGroup(
             pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlThongTinDonHangLayout.createSequentialGroup()
                 .addGroup(pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlThongTinDonHangLayout.createSequentialGroup()
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap(29, Short.MAX_VALUE)
                         .addGroup(pnlThongTinDonHangLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(lblTomTat, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblSoSanPham, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -178,95 +307,38 @@ public class Giohang extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        pnlDiaChi.setBackground(new java.awt.Color(255, 255, 255));
-
-        lblDiaChi.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblDiaChi.setText("Địa chỉ giao hàng");
-
-        btnChinhSuaDiaChi.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnChinhSuaDiaChi.setText("Chỉnh sửa");
-
-        btnLuuDiaChi.setBackground(new java.awt.Color(30, 30, 30));
-        btnLuuDiaChi.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnLuuDiaChi.setForeground(new java.awt.Color(255, 255, 255));
-        btnLuuDiaChi.setText("Lưu địa chỉ");
-        btnLuuDiaChi.setBorder(null);
-        btnLuuDiaChi.setBorderPainted(false);
-        btnLuuDiaChi.setFocusPainted(false);
-
-        txtHoTen.setBackground(new java.awt.Color(245, 246, 248));
-        txtHoTen.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtHoTen.setForeground(new java.awt.Color(30, 30, 30));
-        txtHoTen.setText("jTextField1");
-
-        txtDiaChi.setBackground(new java.awt.Color(245, 246, 248));
-        txtDiaChi.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtDiaChi.setForeground(new java.awt.Color(30, 30, 30));
-        txtDiaChi.setText("jTextField2");
-
-        javax.swing.GroupLayout pnlDiaChiLayout = new javax.swing.GroupLayout(pnlDiaChi);
-        pnlDiaChi.setLayout(pnlDiaChiLayout);
-        pnlDiaChiLayout.setHorizontalGroup(
-            pnlDiaChiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlDiaChiLayout.createSequentialGroup()
-                .addGap(61, 61, 61)
-                .addGroup(pnlDiaChiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlDiaChiLayout.createSequentialGroup()
-                        .addComponent(btnLuuDiaChi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(112, 112, 112))
-                    .addGroup(pnlDiaChiLayout.createSequentialGroup()
-                        .addGroup(pnlDiaChiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(txtDiaChi)
-                            .addComponent(txtHoTen)
-                            .addGroup(pnlDiaChiLayout.createSequentialGroup()
-                                .addGap(23, 23, 23)
-                                .addComponent(lblDiaChi, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 106, Short.MAX_VALUE)
-                                .addComponent(btnChinhSuaDiaChi)))
-                        .addContainerGap(103, Short.MAX_VALUE))))
-        );
-        pnlDiaChiLayout.setVerticalGroup(
-            pnlDiaChiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlDiaChiLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(pnlDiaChiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblDiaChi)
-                    .addComponent(btnChinhSuaDiaChi))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtHoTen, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtDiaChi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnLuuDiaChi, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
-
         pnlThanhToan.setBackground(new java.awt.Color(255, 255, 255));
 
         lblThanhToan.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblThanhToan.setText("Thanh toán");
 
         tglThe.setBackground(new java.awt.Color(245, 246, 248));
+        grpThanhToan.add(tglThe);
         tglThe.setForeground(new java.awt.Color(30, 30, 30));
         tglThe.setSelected(true);
         tglThe.setText("Thẻ");
         tglThe.setFocusPainted(false);
         tglThe.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         tglThe.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        tglThe.addActionListener(this::tglTheActionPerformed);
 
-        tglChuyenKhoan.setBackground(new java.awt.Color(245, 246, 248));
-        tglChuyenKhoan.setForeground(new java.awt.Color(30, 30, 30));
-        tglChuyenKhoan.setText("Chuyển khoản");
-        tglChuyenKhoan.setFocusPainted(false);
-        tglChuyenKhoan.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        tglChuyenKhoan.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        tglCOD.setBackground(new java.awt.Color(245, 246, 248));
+        grpThanhToan.add(tglCOD);
+        tglCOD.setForeground(new java.awt.Color(30, 30, 30));
+        tglCOD.setText("Thanh toán khi nhận hàng");
+        tglCOD.setFocusPainted(false);
+        tglCOD.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        tglCOD.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        tglCOD.addActionListener(this::tglCODActionPerformed);
 
         tglViDienTu.setBackground(new java.awt.Color(245, 246, 248));
+        grpThanhToan.add(tglViDienTu);
         tglViDienTu.setForeground(new java.awt.Color(30, 30, 30));
-        tglViDienTu.setText("Ví điện tử");
+        tglViDienTu.setText("Quét mã QR");
         tglViDienTu.setFocusPainted(false);
         tglViDienTu.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         tglViDienTu.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        tglViDienTu.addActionListener(this::tglViDienTuActionPerformed);
 
         btnMuaSamTiep.setText("Tiếp tục mua sắm");
         btnMuaSamTiep.setBorderPainted(false);
@@ -279,42 +351,7 @@ public class Giohang extends javax.swing.JFrame {
         btnThanhToan.setText("Thanh toán →");
         btnThanhToan.setBorderPainted(false);
         btnThanhToan.setFocusPainted(false);
-
-        javax.swing.GroupLayout pnlThanhToanLayout = new javax.swing.GroupLayout(pnlThanhToan);
-        pnlThanhToan.setLayout(pnlThanhToanLayout);
-        pnlThanhToanLayout.setHorizontalGroup(
-            pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlThanhToanLayout.createSequentialGroup()
-                .addGap(42, 42, 42)
-                .addGroup(pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(pnlThanhToanLayout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addComponent(tglThe, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(29, 29, 29)
-                        .addComponent(tglChuyenKhoan)
-                        .addGap(44, 44, 44)
-                        .addComponent(tglViDienTu))
-                    .addComponent(lblThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnThanhToan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnMuaSamTiep, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(201, Short.MAX_VALUE))
-        );
-        pnlThanhToanLayout.setVerticalGroup(
-            pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlThanhToanLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(lblThanhToan)
-                .addGap(10, 10, 10)
-                .addGroup(pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(tglViDienTu, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE)
-                    .addComponent(tglChuyenKhoan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(tglThe, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
-                .addComponent(btnThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnMuaSamTiep)
-                .addContainerGap(17, Short.MAX_VALUE))
-        );
+        btnThanhToan.addActionListener(this::btnThanhToanActionPerformed);
 
         txtMaGiamGia.setBackground(new java.awt.Color(245, 246, 248));
         txtMaGiamGia.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -324,30 +361,98 @@ public class Giohang extends javax.swing.JFrame {
         btnApDung.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnApDung.setForeground(new java.awt.Color(255, 255, 255));
         btnApDung.setText("Áp dụng");
+        btnApDung.addActionListener(this::btnApDungActionPerformed);
+
+        btnHuyMaGiamGia.setText("Hủy");
+        btnHuyMaGiamGia.addActionListener(this::btnHuyMaGiamGiaActionPerformed);
 
         javax.swing.GroupLayout pnlMaGiamGiaLayout = new javax.swing.GroupLayout(pnlMaGiamGia);
         pnlMaGiamGia.setLayout(pnlMaGiamGiaLayout);
         pnlMaGiamGiaLayout.setHorizontalGroup(
             pnlMaGiamGiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMaGiamGiaLayout.createSequentialGroup()
-                .addGap(65, 65, 65)
                 .addGroup(pnlMaGiamGiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlMaGiamGiaLayout.createSequentialGroup()
-                        .addComponent(txtMaGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 281, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnApDung, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(lblTrangThaiMa, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addContainerGap(42, Short.MAX_VALUE)
+                        .addComponent(txtMaGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 358, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlMaGiamGiaLayout.createSequentialGroup()
+                        .addGap(65, 65, 65)
+                        .addComponent(lblTrangThaiMa, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addGap(11, 11, 11)
+                .addComponent(btnApDung, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnHuyMaGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(19, 19, 19))
         );
         pnlMaGiamGiaLayout.setVerticalGroup(
             pnlMaGiamGiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMaGiamGiaLayout.createSequentialGroup()
-                .addGap(14, 14, 14)
+                .addGap(13, 13, 13)
                 .addGroup(pnlMaGiamGiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtMaGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnApDung, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(lblTrangThaiMa, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlMaGiamGiaLayout.createSequentialGroup()
+                        .addComponent(btnHuyMaGiamGia, javax.swing.GroupLayout.DEFAULT_SIZE, 45, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblTrangThaiMa, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlMaGiamGiaLayout.createSequentialGroup()
+                        .addGroup(pnlMaGiamGiaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnApDung, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtMaGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))))
+        );
+
+        javax.swing.GroupLayout pnlThanhToanLayout = new javax.swing.GroupLayout(pnlThanhToan);
+        pnlThanhToan.setLayout(pnlThanhToanLayout);
+        pnlThanhToanLayout.setHorizontalGroup(
+            pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlThanhToanLayout.createSequentialGroup()
+                .addGroup(pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlThanhToanLayout.createSequentialGroup()
+                        .addContainerGap(26, Short.MAX_VALUE)
+                        .addComponent(pnlMaGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlThanhToanLayout.createSequentialGroup()
+                        .addGroup(pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlThanhToanLayout.createSequentialGroup()
+                                .addGap(58, 58, 58)
+                                .addGroup(pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(btnThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, 512, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(pnlThanhToanLayout.createSequentialGroup()
+                                        .addGap(103, 103, 103)
+                                        .addGroup(pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(btnMuaSamTiep, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGroup(pnlThanhToanLayout.createSequentialGroup()
+                                                .addGap(61, 61, 61)
+                                                .addComponent(tglCOD)
+                                                .addGap(40, 40, 40)
+                                                .addComponent(tglViDienTu, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                    .addComponent(tglThe, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(pnlThanhToanLayout.createSequentialGroup()
+                                .addGap(81, 81, 81)
+                                .addComponent(lblThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        pnlThanhToanLayout.setVerticalGroup(
+            pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlThanhToanLayout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(pnlMaGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(lblThanhToan)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlThanhToanLayout.createSequentialGroup()
+                        .addGroup(pnlThanhToanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(tglCOD, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(tglThe, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
+                        .addComponent(btnThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnMuaSamTiep)
+                        .addContainerGap(37, Short.MAX_VALUE))
+                    .addGroup(pnlThanhToanLayout.createSequentialGroup()
+                        .addComponent(tglViDienTu, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
 
         javax.swing.GroupLayout pnlTomTatLayout = new javax.swing.GroupLayout(pnlTomTat);
@@ -358,32 +463,17 @@ public class Giohang extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(pnlThongTinDonHang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(27, 27, 27))
-            .addGroup(pnlTomTatLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(pnlTomTatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlTomTatLayout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addComponent(pnlDiaChi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(pnlTomTatLayout.createSequentialGroup()
-                        .addGroup(pnlTomTatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(pnlMaGiamGia, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addGroup(pnlTomTatLayout.createSequentialGroup()
-                                .addComponent(pnlThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 0, Short.MAX_VALUE)))
-                        .addContainerGap())))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTomTatLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(pnlThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         pnlTomTatLayout.setVerticalGroup(
             pnlTomTatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlTomTatLayout.createSequentialGroup()
-                .addComponent(pnlThongTinDonHang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pnlMaGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(12, 12, 12)
-                .addComponent(pnlDiaChi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnlThongTinDonHang, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(pnlThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addGap(60, 60, 60))
         );
 
         pnlGioHang1.setBackground(new java.awt.Color(255, 255, 255));
@@ -402,19 +492,21 @@ public class Giohang extends javax.swing.JFrame {
         btnLuuGioHang.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnLuuGioHang.setForeground(new java.awt.Color(255, 255, 255));
         btnLuuGioHang.setText("Lưu giỏ hàng");
+        btnLuuGioHang.addActionListener(this::btnLuuGioHangActionPerformed);
 
         btnXoaTatCa.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnXoaTatCa.setForeground(new java.awt.Color(30, 30, 30));
         btnXoaTatCa.setText("Xóa hết");
+        btnXoaTatCa.addActionListener(this::btnXoaTatCaActionPerformed);
 
         javax.swing.GroupLayout pnlNutDuoiLayout = new javax.swing.GroupLayout(pnlNutDuoi);
         pnlNutDuoi.setLayout(pnlNutDuoiLayout);
         pnlNutDuoiLayout.setHorizontalGroup(
             pnlNutDuoiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlNutDuoiLayout.createSequentialGroup()
-                .addGap(261, 261, 261)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnLuuGioHang)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(26, 26, 26)
                 .addComponent(btnXoaTatCa)
                 .addGap(134, 134, 134))
         );
@@ -435,15 +527,17 @@ public class Giohang extends javax.swing.JFrame {
             .addGroup(pnlGioHang1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlGioHang1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(scrDanhSach)
-                    .addComponent(pnlNutDuoi, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(pnlNutDuoi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(pnlGioHang1Layout.createSequentialGroup()
+                        .addComponent(scrDanhSach, javax.swing.GroupLayout.PREFERRED_SIZE, 741, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 31, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         pnlGioHang1Layout.setVerticalGroup(
             pnlGioHang1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlGioHang1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(scrDanhSach, javax.swing.GroupLayout.PREFERRED_SIZE, 401, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(scrDanhSach, javax.swing.GroupLayout.PREFERRED_SIZE, 417, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(pnlNutDuoi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -500,23 +594,730 @@ public class Giohang extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnlGioHang1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(pnlGioHang1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addComponent(pnlTieuDeGioHang, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pnlTomTat, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE))
+                .addComponent(pnlTomTat, javax.swing.GroupLayout.PREFERRED_SIZE, 646, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addComponent(pnlTieuDeGioHang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(pnlGioHang1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addComponent(pnlTomTat, javax.swing.GroupLayout.PREFERRED_SIZE, 650, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(pnlTomTat, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 650, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnApDungActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnApDungActionPerformed
+String maCode = txtMaGiamGia.getText().trim();
+
+try {
+
+    // De trong thi huy ma giam gia
+    if (maCode.isEmpty()) {
+
+        phanTramGiam = BigDecimal.ZERO;
+        maDangApDung = null;
+
+        capNhatTongTien();
+        return;
+    }
+
+    MaGiamGiaDTO ma = maGiamGiaBUS.kiemTraMa(
+        maTaiKhoan, maCode
+    );
+
+    // Kiem tra ma co ton tai khong
+    if (ma == null) {
+
+        phanTramGiam = BigDecimal.ZERO;
+        maDangApDung = null;
+
+        capNhatTongTien();
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Mã giảm giá không hợp lệ!",
+            "Thông báo",
+            JOptionPane.WARNING_MESSAGE
+        );
+
+        return;
+    }
+
+    // Kiem tra so luot con lai
+    if (ma.getSoLuotConLai() <= 0) {
+
+        phanTramGiam = BigDecimal.ZERO;
+        maDangApDung = null;
+
+        capNhatTongTien();
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Bạn đã hết lượt sử dụng mã này!",
+            "Thông báo",
+            JOptionPane.WARNING_MESSAGE
+        );
+
+        return;
+    }
+
+    // Ap dung ma thanh cong
+    phanTramGiam = ma.getPhanTram();
+    maDangApDung = ma.getMaCode();
+
+    capNhatTongTien();
+
+    JOptionPane.showMessageDialog(
+        this,
+        "Áp dụng thành công mã " + ma.getMaCode()
+        + "\nMức giảm: "
+        + ma.getPhanTram().stripTrailingZeros().toPlainString()
+        + "%"
+        + "\nSố lượt còn lại: "
+        + ma.getSoLuotConLai()
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+        this,
+        "Lỗi khi kiểm tra mã giảm giá!"
+    );
+
+    e.printStackTrace();
+}        // TODO add your handling code here:
+    }//GEN-LAST:event_btnApDungActionPerformed
+
+    private void btnLuuGioHangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLuuGioHangActionPerformed
+try (Connection conn = DBConnection.getConnection()) {
+
+    conn.setAutoCommit(false);
+
+    try {
+
+        String sqlGH =
+            "SELECT gh.MaGioHang FROM GioHang gh "
+            + "JOIN KhachHang kh "
+            + "ON gh.MaKhachHang = kh.MaKhachHang "
+            + "WHERE kh.MaTaiKhoan = ?";
+
+        int maGioHang;
+
+        try (PreparedStatement ps =
+                conn.prepareStatement(sqlGH)) {
+
+            ps.setInt(1, maTaiKhoan);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (!rs.next()) {
+                    throw new SQLException(
+                        "Không tìm thấy giỏ hàng!"
+                    );
+                }
+
+                maGioHang = rs.getInt("MaGioHang");
+            }
+        }
+
+        String sql =
+            "INSERT INTO ChiTietGioHang "
+            + "(MaGioHang, MaSach, SoLuong) "
+            + "VALUES (?, ?, ?) "
+            + "ON DUPLICATE KEY UPDATE SoLuong = ?";
+
+        try (PreparedStatement ps =
+                conn.prepareStatement(sql)) {
+
+            for (Component c : pnlDanhSachSP.getComponents()) {
+
+                if (c instanceof GioHangItem) {
+
+                    GioHangItem item = (GioHangItem) c;
+
+                    ps.setInt(1, maGioHang);
+                    ps.setInt(2, item.getMaSach());
+                    ps.setInt(3, item.getSoLuong());
+                    ps.setInt(4, item.getSoLuong());
+
+                    ps.executeUpdate();
+                }
+            }
+        }
+
+        conn.commit();
+
+        JOptionPane.showMessageDialog(
+            this, "Lưu giỏ hàng thành công!"
+        );
+
+    } catch (SQLException e) {
+        conn.rollback();
+        throw e;
+    }
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+        this, "Lỗi khi lưu giỏ hàng!"
+    );
+
+    e.printStackTrace();
+}        // TODO add your handling code here:
+    }//GEN-LAST:event_btnLuuGioHangActionPerformed
+
+    private void btnXoaTatCaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnXoaTatCaActionPerformed
+int chon = JOptionPane.showConfirmDialog(
+    this,
+    "Bạn có chắc chắn muốn xóa toàn bộ giỏ hàng?",
+    "Xác nhận",
+    JOptionPane.YES_NO_OPTION
+);
+
+if (chon != JOptionPane.YES_OPTION) {
+    return;
+}
+
+String sql =
+    "DELETE ct FROM ChiTietGioHang ct "
+    + "JOIN GioHang gh "
+    + "ON ct.MaGioHang = gh.MaGioHang "
+    + "JOIN KhachHang kh "
+    + "ON gh.MaKhachHang = kh.MaKhachHang "
+    + "WHERE kh.MaTaiKhoan = ?";
+
+try (Connection conn = DBConnection.getConnection();
+     PreparedStatement ps = conn.prepareStatement(sql)) {
+
+    ps.setInt(1, maTaiKhoan);
+    ps.executeUpdate();
+
+    pnlDanhSachSP.removeAll();
+    pnlDanhSachSP.revalidate();
+    pnlDanhSachSP.repaint();
+
+    phanTramGiam = BigDecimal.ZERO;
+    maDangApDung = null;
+    txtMaGiamGia.setText("");
+
+    capNhatTongTien();
+
+    JOptionPane.showMessageDialog(
+        this, "Đã xóa toàn bộ giỏ hàng!"
+    );
+
+} catch (SQLException e) {
+
+    JOptionPane.showMessageDialog(
+        this, "Lỗi khi xóa giỏ hàng!"
+    );
+
+    e.printStackTrace();
+}        // TODO add your handling code here:
+    }//GEN-LAST:event_btnXoaTatCaActionPerformed
+
+    private void btnThanhToanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnThanhToanActionPerformed
+// Kiem tra da tich chon sach chua
+boolean daChonSach = false;
+
+for (Component c : pnlDanhSachSP.getComponents()) {
+
+    if (c instanceof GioHangItem) {
+
+        GioHangItem item = (GioHangItem) c;
+
+        if (item.isSelected()) {
+            daChonSach = true;
+            break;
+        }
+    }
+}
+
+if (!daChonSach) {
+
+    JOptionPane.showMessageDialog(
+        this,
+        "Vui lòng chọn sách cần thanh toán!"
+    );
+
+    return;
+}
+
+// Kiem tra phuong thuc thanh toan
+String phuongThuc;
+
+if (tglThe.isSelected()) {
+
+    phuongThuc = "THE";
+
+} else if (tglCOD.isSelected()) {
+
+    phuongThuc = "COD";
+
+} else if (tglViDienTu.isSelected()) {
+
+    phuongThuc = "VI";
+
+} else {
+
+    JOptionPane.showMessageDialog(
+        this,
+        "Vui lòng chọn phương thức thanh toán!"
+    );
+
+    return;
+}
+
+// Mo giao dien thanh toan
+Thanhtoan_DonHang trangThanhToan =
+        new Thanhtoan_DonHang(phuongThuc,this);
+
+trangThanhToan.setLocationRelativeTo(null);
+trangThanhToan.setVisible(true);
+
+// An giao dien gio hang
+this.setVisible(false);        // TODO add your handling code here:
+    }//GEN-LAST:event_btnThanhToanActionPerformed
+
+    private void btnHuyMaGiamGiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHuyMaGiamGiaActionPerformed
+        // TODO add your handling code here:
+    // Xoa ma giam gia dang ap dung
+    maDangApDung = null;
+
+    // Dua phan tram giam ve 0
+    phanTramGiam = BigDecimal.ZERO;
+
+    // Xoa noi dung o nhap ma
+    txtMaGiamGia.setText("");
+
+    // Tinh lai tong tien va thue
+    capNhatTongTien();
+
+    JOptionPane.showMessageDialog(
+        this,
+        "Đã hủy mã giảm giá!"
+    );
+
+    }//GEN-LAST:event_btnHuyMaGiamGiaActionPerformed
+
+    private void tglTheActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tglTheActionPerformed
+        // TODO add your handling code here:
+       
+
+    capNhatNutThanhToan();
+
+    }//GEN-LAST:event_tglTheActionPerformed
+
+    private void tglCODActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tglCODActionPerformed
+        // TODO add your handling code here:private void tglChuyenKhoanActionPerformed(
+        
+    capNhatNutThanhToan();
+
+        
+    }//GEN-LAST:event_tglCODActionPerformed
+
+    private void tglViDienTuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tglViDienTuActionPerformed
+        // TODO add your handling code here:
+        
+
+    capNhatNutThanhToan();
+
+    }//GEN-LAST:event_tglViDienTuActionPerformed
+private void capNhatNutThanhToan() {
+
+    JToggleButton[] danhSachNut = {
+        tglThe,
+        tglCOD,
+        tglViDienTu
+    };
+
+    for (JToggleButton nut : danhSachNut) {
+
+        nut.setContentAreaFilled(true);
+        nut.setOpaque(true);
+        nut.setFocusPainted(false);
+
+        if (nut.isSelected()) {
+
+            // Nut dang duoc chon
+            nut.setBackground(new Color(33, 33, 33));
+            nut.setForeground(Color.WHITE);
+            nut.setFont(new Font("Segoe UI", Font.BOLD, 14));
+
+        } else {
+
+            // Nut khong duoc chon
+            nut.setBackground(new Color(243, 244, 246));
+            nut.setForeground(new Color(33, 33, 33));
+            nut.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        }
+    }
+}
+//đồng bộ dữ liệu
+
+public int datHang(
+        String hoTen,
+        String email,
+        String sdt,
+        String diaChi,
+        String giaoHang,
+        String thanhToan,
+        int phiShip) throws SQLException {
+
+    List<GioHangItem> sachDaChon = new ArrayList<>();
+
+    BigDecimal tamTinh = BigDecimal.ZERO;
+
+    // Lay cac sach duoc tich chon
+    for (Component c : pnlDanhSachSP.getComponents()) {
+
+        if (c instanceof GioHangItem item
+                && item.isSelected()) {
+
+            sachDaChon.add(item);
+
+            tamTinh = tamTinh.add(
+                item.getThanhTien()
+            );
+        }
+    }
+
+    if (sachDaChon.isEmpty()) {
+        throw new SQLException(
+            "Chưa chọn sách cần đặt hàng!"
+        );
+    }
+
+    BigDecimal tienGiam =
+        maGiamGiaBUS.tinhTienGiam(
+            tamTinh, phanTramGiam
+        );
+
+    BigDecimal sauGiam =
+        tamTinh.subtract(tienGiam);
+
+    BigDecimal tienThue =
+        sauGiam.multiply(THUE_SUAT)
+            .setScale(0, RoundingMode.HALF_UP);
+
+    BigDecimal phiVanChuyen =
+        BigDecimal.valueOf(phiShip);
+
+    BigDecimal tongTien = sauGiam
+        .add(tienThue)
+        .add(phiVanChuyen);
+
+    int maDonHang;
+
+    try (Connection conn = DBConnection.getConnection()) {
+
+        conn.setAutoCommit(false);
+
+        try {
+
+            // Lay ma khach hang
+            int maKhachHang;
+
+            String sqlKH = """
+                SELECT MaKhachHang
+                FROM KhachHang
+                WHERE MaTaiKhoan = ?
+                """;
+
+            try (PreparedStatement ps =
+                    conn.prepareStatement(sqlKH)) {
+
+                ps.setInt(1, maTaiKhoan);
+
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    if (!rs.next()) {
+                        throw new SQLException(
+                            "Không tìm thấy khách hàng!"
+                        );
+                    }
+
+                    maKhachHang =
+                        rs.getInt("MaKhachHang");
+                }
+            }
+
+            // Kiem tra va tru luot ma giam gia
+            ghiNhanLuotMaGiamGia(conn);
+
+            // Tao don hang
+            String sqlDH = """
+                INSERT INTO DonHang (
+                    MaKhachHang,
+                    TenNguoiNhan,
+                    EmailNhan,
+                    DiaChiGiaoHang,
+                    SoDienThoaiNhan,
+                    PhuongThucGiaoHang,
+                    PhuongThucThanhToan,
+                    MaCode,
+                    TienTamTinh,
+                    TienGiamGia,
+                    TienThue,
+                    PhiVanChuyen,
+                    TongTien,
+                    TrangThai
+                )
+                VALUES (
+                    ?, ?, ?, ?, ?, ?, ?,
+                    ?, ?, ?, ?, ?, ?,
+                    'Cho xac nhan'
+                )
+                """;
+
+            try (PreparedStatement ps =
+                    conn.prepareStatement(
+                        sqlDH,
+                        Statement.RETURN_GENERATED_KEYS
+                    )) {
+
+                ps.setInt(1, maKhachHang);
+                ps.setString(2, hoTen);
+                ps.setString(3, email);
+                ps.setString(4, diaChi);
+                ps.setString(5, sdt);
+                ps.setString(6, giaoHang);
+                ps.setString(7, thanhToan);
+                ps.setString(8, maDangApDung);
+
+                ps.setBigDecimal(9, tamTinh);
+                ps.setBigDecimal(10, tienGiam);
+                ps.setBigDecimal(11, tienThue);
+                ps.setBigDecimal(12, phiVanChuyen);
+                ps.setBigDecimal(13, tongTien);
+
+                ps.executeUpdate();
+
+                try (ResultSet rs =
+                        ps.getGeneratedKeys()) {
+
+                    if (!rs.next()) {
+                        throw new SQLException(
+                            "Không tạo được mã đơn hàng!"
+                        );
+                    }
+
+                    maDonHang = rs.getInt(1);
+                }
+            }
+
+            // Luu danh sach sach vao chi tiet don hang
+            String sqlCT = """
+                INSERT INTO ChiTietDonHang
+                (MaDonHang, MaSach, SoLuong, DonGia)
+                VALUES (?, ?, ?, ?)
+                """;
+
+            String sqlTonKho = """
+                UPDATE Sach
+                SET SoLuongTon = SoLuongTon - ?
+                WHERE MaSach = ?
+                  AND SoLuongTon >= ?
+                  AND TrangThai = 1
+                  AND Gia = ?
+                """;
+
+            try (PreparedStatement ps =
+                    conn.prepareStatement(sqlCT);
+
+                 PreparedStatement psTon =
+                    conn.prepareStatement(sqlTonKho)) {
+
+                for (GioHangItem item : sachDaChon) {
+
+                    int soLuong = item.getSoLuong();
+
+                    if (soLuong <= 0) {
+                        throw new SQLException(
+                            "Số lượng sách không hợp lệ!"
+                        );
+                    }
+
+                    BigDecimal donGia =
+                        item.getThanhTien().divide(
+                            BigDecimal.valueOf(soLuong),
+                            2, RoundingMode.UNNECESSARY
+                        );
+
+                    // Cap nhat ton kho
+                    psTon.setInt(1, soLuong);
+                    psTon.setInt(2, item.getMaSach());
+                    psTon.setInt(3, soLuong);
+                    psTon.setBigDecimal(4, donGia);
+
+                    if (psTon.executeUpdate() != 1) {
+
+                        throw new SQLException(
+                            "Sách đã hết hàng hoặc thay đổi giá!"
+                        );
+                    }
+
+                    // Luu chi tiet
+                    ps.setInt(1, maDonHang);
+                    ps.setInt(2, item.getMaSach());
+                    ps.setInt(3, soLuong);
+                    ps.setBigDecimal(4, donGia);
+
+                    ps.executeUpdate();
+                }
+            }
+
+            // Xoa sach da dat khoi gio hang MySQL
+            String sqlXoa = """
+                DELETE ct FROM ChiTietGioHang ct
+                JOIN GioHang gh
+                    ON ct.MaGioHang = gh.MaGioHang
+                WHERE gh.MaKhachHang = ?
+                  AND ct.MaSach = ?
+                """;
+
+            try (PreparedStatement ps =
+                    conn.prepareStatement(sqlXoa)) {
+
+                for (GioHangItem item : sachDaChon) {
+
+                    ps.setInt(1, maKhachHang);
+                    ps.setInt(2, item.getMaSach());
+
+                    ps.executeUpdate();
+                }
+            }
+
+            conn.commit();
+
+        } catch (SQLException | RuntimeException e) {
+
+            conn.rollback();
+            throw e;
+        }
+    }
+
+    // Xoa sach da dat tren giao dien
+    for (GioHangItem item : sachDaChon) {
+
+        pnlDanhSachSP.remove(item);
+    }
+
+    // Huy ma giam gia sau khi dat thanh cong
+    maDangApDung = null;
+    phanTramGiam = BigDecimal.ZERO;
+
+    txtMaGiamGia.setText("");
+
+    capNhatTongTien();
+
+    pnlDanhSachSP.revalidate();
+    pnlDanhSachSP.repaint();
+
+    return maDonHang;
+}
+
+private void ghiNhanLuotMaGiamGia(
+        Connection conn) throws SQLException {
+
+    // Khong su dung ma thi bo qua
+    if (maDangApDung == null) {
+        return;
+    }
+
+    int gioiHan;
+
+    String sqlMa = """
+        SELECT PhanTram, GioiHan, TrangThai
+        FROM MaGiamGia
+        WHERE MaCode = ?
+        FOR UPDATE
+        """;
+
+    try (PreparedStatement ps =
+            conn.prepareStatement(sqlMa)) {
+
+        ps.setString(1, maDangApDung);
+
+        try (ResultSet rs = ps.executeQuery()) {
+
+            if (!rs.next()
+                    || !rs.getBoolean("TrangThai")) {
+
+                throw new SQLException(
+                    "Mã giảm giá không còn hợp lệ!"
+                );
+            }
+
+            if (rs.getBigDecimal("PhanTram")
+                    .compareTo(phanTramGiam) != 0) {
+
+                throw new SQLException(
+                    "Mức giảm giá đã thay đổi!"
+                );
+            }
+
+            gioiHan = rs.getInt("GioiHan");
+        }
+    }
+
+    int daDung = 0;
+
+    String sqlKT = """
+        SELECT SoLanDaDung
+        FROM LuotSuDungMaGiamGia
+        WHERE MaTaiKhoan = ?
+          AND MaCode = ?
+        FOR UPDATE
+        """;
+
+    try (PreparedStatement ps =
+            conn.prepareStatement(sqlKT)) {
+
+        ps.setInt(1, maTaiKhoan);
+        ps.setString(2, maDangApDung);
+
+        try (ResultSet rs = ps.executeQuery()) {
+
+            if (rs.next()) {
+
+                daDung = rs.getInt("SoLanDaDung");
+            }
+        }
+    }
+
+    if (daDung >= gioiHan) {
+
+        throw new SQLException(
+            "Bạn đã hết lượt sử dụng mã giảm giá!"
+        );
+    }
+
+    String sql = """
+        INSERT INTO LuotSuDungMaGiamGia
+        (MaTaiKhoan, MaCode, SoLanDaDung)
+        VALUES (?, ?, 1)
+        ON DUPLICATE KEY UPDATE
+        SoLanDaDung = SoLanDaDung + 1
+        """;
+
+    try (PreparedStatement ps =
+            conn.prepareStatement(sql)) {
+
+        ps.setInt(1, maTaiKhoan);
+        ps.setString(2, maDangApDung);
+
+        ps.executeUpdate();
+    }
+}
 
     /**
      * @param args the command line arguments
@@ -545,15 +1346,13 @@ public class Giohang extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnApDung;
-    private javax.swing.JButton btnChinhSuaDiaChi;
-    private javax.swing.JButton btnLuuDiaChi;
+    private javax.swing.JButton btnHuyMaGiamGia;
     private javax.swing.JButton btnLuuGioHang;
     private javax.swing.JButton btnMuaSamTiep;
     private javax.swing.JButton btnThanhToan;
     private javax.swing.JButton btnTiepTucMuaSam;
     private javax.swing.JButton btnXoaTatCa;
     private javax.swing.ButtonGroup grpThanhToan;
-    private javax.swing.JLabel lblDiaChi;
     private javax.swing.JLabel lblDuongDan;
     private javax.swing.JLabel lblGiamGia;
     private javax.swing.JLabel lblMoTa;
@@ -572,7 +1371,6 @@ public class Giohang extends javax.swing.JFrame {
     private javax.swing.JLabel lblTrangThaiMa;
     private javax.swing.JLabel lblVanChuyen;
     private javax.swing.JPanel pnlDanhSachSP;
-    private javax.swing.JPanel pnlDiaChi;
     private javax.swing.JPanel pnlGioHang1;
     private javax.swing.JPanel pnlMaGiamGia;
     private javax.swing.JPanel pnlNutDuoi;
@@ -582,11 +1380,9 @@ public class Giohang extends javax.swing.JFrame {
     private javax.swing.JPanel pnlTomTat;
     private javax.swing.JScrollPane scrDanhSach;
     private javax.swing.JSeparator sepTongTien;
-    private javax.swing.JToggleButton tglChuyenKhoan;
+    private javax.swing.JToggleButton tglCOD;
     private javax.swing.JToggleButton tglThe;
     private javax.swing.JToggleButton tglViDienTu;
-    private javax.swing.JTextField txtDiaChi;
-    private javax.swing.JTextField txtHoTen;
     private javax.swing.JTextField txtMaGiamGia;
     // End of variables declaration//GEN-END:variables
 }
