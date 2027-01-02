@@ -8,27 +8,27 @@
  * @author PC
  */
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
+import database.DBConnection;
 
 public class ConnectDB {
 
     public static Connection getConnection()
             throws SQLException {
 
-        String url = "jdbc:mysql://127.0.0.1:3306/WebsiteBanSach";
-        String user = "root";
-        String password = "Hoanganh@2k6";
-
-        return DriverManager.getConnection(
-                url, user, password);
+        return DBConnection.getConnection();
     }
 
     public static void main(String[] args) {
+
         try (Connection conn = getConnection()) {
-            System.out.println("Ket noi thanh cong!");
+
+            System.out.println("Ket noi MySQL thanh cong!");
+
         } catch (SQLException e) {
-            System.out.println("Loi: " + e.getMessage());
+
+            System.out.println("Ket noi that bai!");
+            e.printStackTrace();
         }
     }
 }
