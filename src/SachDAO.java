@@ -1,5 +1,3 @@
-package admin;
-
 import java.sql.*;
 import java.util.*;
 
@@ -11,7 +9,7 @@ public class SachDAO {
         AdminData temp = new AdminData();
         temp.categories.clear(); temp.publishers.clear(); temp.authors.clear();
         temp.books.clear(); temp.bookAuthors.clear();
-        try (Connection c = ConnectDB.getConnection(); Statement s = c.createStatement()) {
+        try (Connection c = AdminConnectDB.getConnection(); Statement s = c.createStatement()) {
             try (ResultSet r = s.executeQuery("SELECT * FROM TheLoai ORDER BY MaTheLoai")) {
                 while(r.next()) { int id=r.getInt("MaTheLoai"); temp.categories.put(id,new AdminData.Category(id,r.getString("TenTheLoai"),text(r,"MoTa"))); }
             }
@@ -36,7 +34,7 @@ public class SachDAO {
     }
     static void save(AdminData.Book b, Set<Integer> authors, boolean edit) throws SQLException {
         String sql=edit ? "UPDATE Sach SET TenSach=?,MaTheLoai=?,MaNXB=?,ISBN=?,NamXuatBan=?,Gia=?,SoLuongTon=?,MoTa=?,HinhAnh=?,TrangThai=? WHERE MaSach=?" : "INSERT INTO Sach(TenSach,MaTheLoai,MaNXB,ISBN,NamXuatBan,Gia,SoLuongTon,MoTa,HinhAnh,TrangThai) VALUES(?,?,?,?,?,?,?,?,?,?)";
-        try(Connection c=ConnectDB.getConnection()) {
+        try(Connection c=AdminConnectDB.getConnection()) {
             c.setAutoCommit(false);
             try {
                 int id=b.id;
@@ -59,14 +57,14 @@ public class SachDAO {
         }
     }
     static void stop(int id) throws SQLException {
-        try(Connection c=ConnectDB.getConnection();PreparedStatement p=c.prepareStatement("UPDATE Sach SET TrangThai=0 WHERE MaSach=?")){
+        try(Connection c=AdminConnectDB.getConnection();PreparedStatement p=c.prepareStatement("UPDATE Sach SET TrangThai=0 WHERE MaSach=?")){
             p.setInt(1,id);if(p.executeUpdate()!=1)throw new SQLException("Không tìm thấy sách.");
         }
     }
 
     // Các khóa ngoại của WebsiteBanSach chặn xóa nếu sách còn được tham chiếu.
     public static void delete(int id) throws SQLException {
-        try (Connection c = ConnectDB.getConnection()) {
+        try (Connection c = AdminConnectDB.getConnection()) {
             c.setAutoCommit(false);
             try {
                 try (PreparedStatement link = c.prepareStatement(

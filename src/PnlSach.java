@@ -1,4 +1,3 @@
-package admin;
 import java.sql.SQLException;
 import javax.swing.*;
 import java.awt.*;
